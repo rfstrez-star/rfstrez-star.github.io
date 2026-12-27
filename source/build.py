@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Fabrique le site. Usage : python3 source/build.py            (pages du site, à la racine du dépôt)
+                             python3 source/build.py apercu DIR  (aperçu en une seule page)"""
+import json, shutil, sys
+from html import escape
+from pathlib import Path
+from contenu import *
+from dessins import medaillon, minimap, symboles
+
+BASE = "https://rfstrez-star.github.io"
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parent
+APERCU = len(sys.argv) > 2 and sys.argv[1] == "apercu"
+CL = json.loads((ICI / "classes.json").read_text("utf8"))
+LG = ("fr", "en")
+
+
+def chemin(a, l):
+    return ("/" if l == 0 else "/en/") + (a["slug"][l] + "/" if a else "")
+
+
+def url(a, l):
+    return f"#{LG[l]}-{a['id'] if a else 'accueil'}" if APERCU else chemin(a, l)
+
+
+def fichier(p):
+    return ("" if APERCU else "/") + "assets/" + p
+
+
+def img(i, l, attr='loading="lazy"'):
+    n = i[0] if isinstance(i[0], str) else i[0][l]
+    return f'<img src="{fichier("images/" + n + ".webp")}" width="{i[1]}" height="{i[2]}" alt="{escape(i[3][l])}" {attr}>'
+
+
+def t(k, l):
+    return UI[k][l]
+
+
+def liste(l, sauf):
+    return '<div class="liste">' + "".join(
+        f'<a href="{url(a, l)}">{medaillon(a["icone"])}<div><h3>{a["nom"][l]}</h3><p>{a["court"][l]}</p></div></a>'
+        for a in ADDONS if a["id"] not in sauf) + "</div>"
+
+
+def etapes(e, l):
+    return '<ol class="et">' + "".join(f"<li>{x[l]}</li>" for x in e) + "</ol>"
+
+
+def contact(l):
+    return f'<section class="b jad"><div class="l"><h2>{t("contact", l)}</h2><p style="margin:.5rem 0 1rem">{t("contact_txt", l)}</p><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div></section>'
+
+
+def accueil(l):
+    ordre = [ADDONS[i] for i in (0, 1, 2, 4, 3)]
+    tr = ADDONS[0]
+    return f'''<section class="hero accueil b"><div class="l"><div><h1>{t("home_h1", l)}</h1><p class="i">{t("home_intro", l)}</p>
+<div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div></div>
+{minimap([(a["icone"], a["nom"][l], url(a, l)) for a in ordre], t("carte", l))}</div></section>
+<section class="b ard phare"><div class="l"><div class="duo">{medaillon("traduction")}<div><h2>{tr["h1"][l]}</h2><p>{tr["court"][l]}</p></div><a class="btn" href="{url(tr, l)}">{t("voir", l)}</a></div><div class="defile" tabindex="0">{img(tr["large"], l)}</div></div></section>
+<section class="b"><div class="l"><h2>{t("autres", l)}</h2>{liste(l, ["traduction"])}</div></section>
+<section class="b ard"><div class="l deux"><div><h2>{t("inst_titre", l)}</h2><p>{t("inst", l)}</p><div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a></div><p class="n">{EXE_NOTE[l]}</p></div>
+<div><h2>{t("main_titre", l)}</h2>{etapes(UI["main"], l)}<p class="n">{t("main_note", l)}</p></div></div></section>{contact(l)}'''
+
+
+def dessin(a, l):
+    if a["dessin"] == "buffs":
+        m, ok = (("Manque", "✓"), ("Missing", "✓"))[l]
+        lig = [("Aelwyn", "o", "o", "4:12", "o"), ("Brannoc", "o", "x", "o", "o"), ("Caldris", "1:38", "o", "o", "x"), ("Maelis", "o", "o", "o", "o"), ("Torvek", "x", "o", "3:05", "o")]
+        cel = lambda v: f'<span class="ok">{ok}</span>' if v == "o" else f'<span class="no">{m}</span>' if v == "x" else f'<span class="ex">{v}</span>'
+        tete = (("Endurance", "Force", "Esprit", "Armure"), ("Stamina", "Strength", "Spirit", "Armour"))[l]
+        c = '<div class="gr"><b></b>' + "".join(f"<small>{x}</small>" for x in tete) + "".join(f"<b>{r[0]}</b>" + "".join(map(cel, r[1:])) for r in lig) + "</div>"
+        nom = "CoA Buff Tracker"
+    else:
+        c = (("Barbare", "Actifs", "Passifs", "Talents", "Chercher un sort ou un mot…", "Niv."), ("Barbarian", "Active", "Passive", "Talents", "Search a spell or a word…", "Lv"))[l]
+        sorts = [("Ancestral Strike", 1), ("Crush", 2), ("Whirling Advance", 5), ("Throw Weapon", 7), ("War Cry", 7)]
+        c = f'<div class="cx"><div class="r"><span>{c[0]}</span><span class="a">{c[1]}</span><span>{c[2]}</span><span>{c[3]}</span></div><div class="q">{c[4]}</div><ul>' + "".join(f"<li>{n}<i>{c[5]} {v}</i></li>" for n, v in sorts) + "</ul></div>"
+        nom = "CoA Codex"
+    return f'<figure class="vue"><div class="fen"><div class="t"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{a["icone"]}"/></svg><span>{nom} by <b>Strez</b></span></div><div class="c">{c}</div></div><figcaption>{t("illus", l)}</figcaption></figure>'
+
+
+def classes(l):
+    m = lambda x: MOTS_FR[x] if l == 0 else x
+    th = UI["cl"][l]
+    rang = sorted(CL, key=lambda c: CLASSES_FR[c["en"]] if l == 0 else c["en"])
+    r = "".join(f'<tr><th scope="row">{CLASSES_FR[c["en"]] + " <small>(" + c["en"] + ")</small>" if l == 0 else c["en"]}</th><td data-l="{th[1]}">{", ".join(map(m, c["roles"]))}</td><td data-l="{th[2]}">{", ".join(map(m, c["arm"]))}</td><td data-l="{th[3]}">{", ".join(c["ten"])}</td></tr>' for c in rang)
+    return f'<section class="b"><div class="l"><h2>{t("cl_titre", l)}</h2><p style="margin-top:.6rem">{t("cl_intro", l)}</p><table class="classes"><thead><tr>{"".join(f"<th>{x}</th>" for x in th)}</tr></thead><tbody>{r}</tbody></table></div></section>'
+
+
+def page_addon(a, l):
+    vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, "")}</figure>'
+    bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
+    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd data-toc="{a["toc"]}">{a["version"]}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
+    grand = f'<section class="b ard grand"><div class="l"><h2 style="margin-bottom:1.3rem">{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div></div></section>' if "large" in a else ""
+    note = f'<p class="n">{a["note"][l]}</p>' if "note" in a else f'<p class="n">{t("main_note", l)}</p>'
+    return f'''<section class="hero ard b"><div class="l"><div><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> / {a["nom"][l]}</p><div class="tt">{medaillon(a["icone"])}<span>{a["nom"][l]} by Strez</span></div><h1>{a["h1"][l]}</h1><p class="i">{a["intro"][l]}</p><div class="bt">{bt}</div>{fiche}</div>{vue}</div></section>
+<section class="b"><div class="l"><h2>{t("faire", l)}</h2><div class="pts">{"".join(f"<div><h3>{x[l]}</h3><p>{y[l]}</p></div>" for x, y in a["points"])}</div></div></section>{grand}{classes(l) if a.get("classes") else ""}
+<section class="b{"" if "large" in a else " ard"}"><div class="l deux"><div><h2>{t("installer", l)}</h2>{etapes(a["etapes"], l)}{note}</div>
+<div><h2>{t("commandes", l)}</h2><table><tbody>{"".join(f"<tr><td><code>{escape(c)}</code></td><td>{d[l]}</td></tr>" for c, d in a["cmds"])}</tbody></table><div class="qr"><h2 style="margin-top:2.2rem">{t("savoir", l)}</h2>{"".join(f"<h3>{x[l]}</h3><p>{y[l]}</p>" for x, y in a["savoir"])}</div><p class="n"><a href="{a["depot"]}">{t("code", l)}</a></p></div></div></section>
+<section class="b"><div class="l"><h2>{t("autres", l)}</h2>{liste(l, [a["id"]])}</div></section>{contact(l)}'''
+
+
+def entete(a, l):
+    nav = "".join(f'<a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a>' for x in ADDONS)
+    marque = ("Addons CoA by <i>Strez</i>", "CoA addons by <i>Strez</i>")[l]
+    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><nav aria-label="{t("addons", l)}">{nav}</nav><a class="lang" href="{url(a, 1 - l)}" hreflang="{LG[1 - l]}" lang="{LG[1 - l]}">{("English", "Français")[l]}</a></div></header>'
+
+
+def pied(l):
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{GH.rstrip("/")}">GitHub</a></nav><p>{t("legal", l)}</p></div></footer>'
+
+
+def corps(a, l):
+    return entete(a, l) + '<main id="contenu">' + (page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
+
+
+def donnees(a, l):
+    u = BASE + chemin(a, l)
+    if not a:
+        d = {"@type": "WebSite", "name": t("site", l), "url": u, "inLanguage": LG[l], "description": t("home_meta", l)}
+        return {"@context": "https://schema.org", **d}
+    app = {"@type": "SoftwareApplication", "name": a["nom"][l] + " by Strez", "url": u, "description": a["meta"][l], "inLanguage": LG[l],
+           "applicationCategory": "GameApplication", "operatingSystem": "Windows", "downloadUrl": a["tel"][0][0],
+           "author": {"@type": "Person", "name": "Strez"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    fil = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
+        {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}
+    return {"@context": "https://schema.org", "@graph": [app, fil]}
+
+
+def html(a, l):
+    titre, meta = (a["titre"][l], a["meta"][l]) if a else (t("home_titre", l), t("home_meta", l))
+    u = BASE + chemin(a, l)
+    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a else "accueil"}.jpg'
+    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{chemin(a, i)}">\n' for h, i in (("fr", 0), ("en", 1), ("x-default", 1)))
+    return f'''<!DOCTYPE html>
+<html lang="{LG[l]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(titre)}</title>
+<meta name="description" content="{escape(meta)}">
+<link rel="canonical" href="{u}">
+{alt}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{t("site", l)}">
+<meta property="og:title" content="{escape(titre)}">
+<meta property="og:description" content="{escape(meta)}">
+<meta property="og:url" content="{u}">
+<meta property="og:locale" content="{("fr_FR", "en_US")[l]}">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a2430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/philosopher-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{json.dumps(donnees(a, l), ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="saut" href="#contenu">{t("aller", l)}</a>
+{symboles()}
+{corps(a, l)}
+{'<script src="/assets/version.js" defer></script>' if a else ""}
+</body>
+</html>
+'''
+
+
+def site():
+    urls = []
+    for l in (0, 1):
+        for a in [None, *ADDONS]:
+            f = RACINE / chemin(a, l).strip("/") / "index.html"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(html(a, l), "utf8")
+            urls.append((a, l))
+    shutil.copy(ICI / "style.css", RACINE / "assets/style.css")
+    shutil.copy(ICI / "version.js", RACINE / "assets/version.js")
+    from dessins import GLYPHES
+    s = symboles()
+    un = s.split('<symbol id="m-codex" viewBox="0 0 64 64">')[1].split("</symbol>")[0]
+    (RACINE / "favicon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{un}</svg>', "utf8")
+    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    for a, l in urls:
+        x += f"<url><loc>{BASE}{chemin(a, l)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in (0, 1)) + "</url>\n"
+    (RACINE / "sitemap.xml").write_text(x + "</urlset>\n", "utf8")
+    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
+    (RACINE / ".nojekyll").write_text("")
+    (RACINE / "404.html").write_text(f'''<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{UI["p404"][0]}</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>
+<body>{symboles()}<main class="b"><div class="l"><h1>{UI["p404"][0]}</h1>{liste(0, [])}<p class="n" lang="en">{UI["p404"][1]}. <a href="/en/">CoA addons by Strez</a></p></div></main></body></html>
+''', "utf8")
+
+
+def apercu(d):
+    d = Path(d)
+    shutil.copytree(RACINE / "assets", d / "assets", dirs_exist_ok=True)
+    css = (ICI / "style.css").read_text("utf8").replace("url(polices/", "url(assets/polices/")
+    pages = ""
+    for l in (0, 1):
+        for a in [None, *ADDONS]:
+            pages += f'<div class="page" data-p="{LG[l]}-{a["id"] if a else "accueil"}" lang="{LG[l]}" hidden>{corps(a, l).replace(" id=\"contenu\"", "")}</div>\n'
+    # Chaque dessin de minimap a ses propres dégradés : une page cachée ne peut pas les fournir.
+    pages = pages.split('<svg class="carte"')
+    pages = pages[0] + "".join('<svg class="carte"' + (p.replace('id="rond"', f'id="rond{i}"').replace("#rond)", f"#rond{i})").replace('id="mer"', f'id="mer{i}"').replace("#mer)", f"#mer{i})").replace('id="terre"', f'id="terre{i}"').replace("#terre)", f"#terre{i})").replace('id="ombre"', f'id="ombre{i}"').replace("#ombre)", f"#ombre{i})")) for i, p in enumerate(pages[1:]))
+    (d / "index.html").write_text(f'''<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Aperçu du site Addons CoA</title>
+<meta name="claude:search" content="Preview of a French and English website that promotes five free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head>
+<body>{symboles()}{pages}
+<script>{{
+const pages=[...document.querySelectorAll('.page')];
+const montre=()=>{{const h=location.hash.slice(1);const p=pages.find(x=>x.dataset.p===h)||pages[0];pages.forEach(x=>x.hidden=x!==p);document.documentElement.lang=p.lang;scrollTo(0,0)}};
+addEventListener('hashchange',montre);montre();
+}}</script></body></html>''', "utf8")
+
+
+if APERCU:
+    apercu(sys.argv[2])
+else:
+    site()
