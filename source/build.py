@@ -8,6 +8,7 @@ from contenu import *
 from dessins import medaillon, minimap, symboles
 
 BASE = "https://rfstrez-star.github.io"
+GOOGLE = "B4e2ViZoVBQJ6_CEohtr3i6wC01V2BlQTALl4OXlDMU"  # validation Google Search Console, à garder en place
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 APERCU = len(sys.argv) > 2 and sys.argv[1] == "apercu"
@@ -162,6 +163,7 @@ def html(a, l):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(meta)}">
+<meta name="google-site-verification" content="{GOOGLE}">
 <link rel="canonical" href="{u}">
 {alt}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{t("site", l)}">
