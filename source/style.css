@@ -1,6 +1,9 @@
-@font-face{font-family:Philosopher;font-weight:700;font-display:swap;src:url(polices/philosopher-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Philosopher;font-weight:700;font-display:swap;src:url(polices/philosopher-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:Philosopher;font-weight:700;font-display:swap;src:url(polices/philosopher-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(polices/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(polices/alegreya-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(polices/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(polices/alegreya-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{color-scheme:dark;--encre:#0e131b;--ardoise:#1a2430;--trait:#344656;--jade:#35d0a5;--fonce:#0c3b36;--texte:#eef3f6;--doux:#b3c2ce;--or:#f5b942}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--encre);color:var(--texte);font:400 1.125rem/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
@@ -14,8 +17,8 @@ code,kbd{font:.88em/1.4 Consolas,"DejaVu Sans Mono",monospace;background:#0a0e14
 header.site{background:var(--ardoise);border-bottom:2px solid var(--jade)}
 header.site .l{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:.45rem}
 .marque{font:700 1.3rem Philosopher,Georgia,serif;color:var(--texte);text-decoration:none;margin-right:auto;padding-block:.5rem}.marque i{font-style:normal;color:var(--jade)}
-header nav{display:flex;flex-wrap:wrap;gap:0 1.2rem}header nav a,.lang{color:var(--doux);text-decoration:none;padding-block:.6rem;font-size:1.02rem}
-header nav a:hover,.lang:hover,header nav a[aria-current]{color:var(--jade)}.lang{border:1px solid var(--trait);padding:.3rem .8rem}
+header nav{display:flex;flex-wrap:wrap;gap:0 1.2rem}header nav a,.lang summary{color:var(--doux);text-decoration:none;padding-block:.6rem;font-size:1.02rem}
+header nav a:hover,.lang summary:hover,header nav a[aria-current]{color:var(--jade)}.lang{position:relative}.lang summary{border:1px solid var(--trait);padding:.45rem .8rem;cursor:pointer}.lang ul{position:absolute;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:.3rem 0;background:var(--encre);border:1px solid var(--jade);min-width:11rem}.lang li a{display:block;padding:.5rem 1rem;color:var(--texte);text-decoration:none}.lang li a:hover,.lang li a[aria-current]{color:var(--jade);background:var(--ardoise)}
 .hero .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 .hero p.i{font-size:1.25rem;color:var(--doux);margin-top:1.1rem}.accueil{background:radial-gradient(circle at 74% 50%,#143c40 0,#0e131b 58%)}
 .bt{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
@@ -47,7 +50,9 @@ dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1.2rem;marg
 .cx .r{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}.cx .r span{border:1px solid var(--trait);background:var(--ardoise);padding:.15rem .6rem;font-size:.95rem}.cx .r .a{border-color:var(--jade);color:var(--jade)}
 .cx .q{border:1px solid var(--trait);background:#0a0e14;color:var(--doux);padding:.3rem .6rem;margin-bottom:.6rem}.cx ul{list-style:none;margin:0;padding:0}.cx li{display:flex;justify-content:space-between;gap:1rem;padding:.32rem .3rem;border-bottom:1px solid #223040}.cx li i{font-style:normal;color:var(--doux);white-space:nowrap}
 footer{background:#0a0e14;border-top:1px solid var(--trait);padding-block:2.2rem}footer .l{display:grid;gap:1.1rem}footer p{color:var(--doux);font-size:1rem;max-width:90ch}footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}footer nav a{color:var(--texte);padding-block:.4rem}
+h1,h2,h3{overflow-wrap:break-word}
+:lang(de) h1,:lang(ru) h1{font-size:clamp(1.9rem,4.2vw,3rem)}
 .mail{font:700 clamp(1.15rem,3.4vw,1.9rem) Philosopher,Georgia,serif;overflow-wrap:anywhere}
 @media(max-width:860px){.hero .l,.deux,.liste,.pts{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:auto minmax(0,1fr)}.duo .btn{grid-column:1/-1;justify-self:start}.phare .defile img{width:auto;max-width:none;height:270px}}
-@media(max-width:560px){.classes thead{display:none}.classes tr{display:grid;padding-block:.7rem;border-bottom:1px solid var(--trait)}.classes td,.classes th{border:0;padding:.05rem 0}.classes td::before{content:attr(data-l) " : ";color:var(--doux)}.classes th{font-size:1.2rem}header nav a{padding-block:.4rem}.liste a{gap:.9rem}}
+@media(max-width:560px){.classes thead{display:none}.classes tr{display:grid;padding-block:.7rem;border-bottom:1px solid var(--trait)}.classes td,.classes th{border:0;padding:.05rem 0}.classes td::before{content:attr(data-l) " : ";color:var(--doux)}.classes th{font-size:1.2rem}header nav a{padding-block:.4rem}header nav{order:3;width:100%}.liste a{gap:.9rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

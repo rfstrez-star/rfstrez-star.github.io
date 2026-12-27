@@ -16,9 +16,14 @@ GLYPHES = {
 }
 
 
-def symboles():
+def symboles(langue="fr"):
+    """Le médaillon de CoA Translate porte le code de la langue, comme en jeu."""
+    code = "FR" if langue in ("fr", "en") else langue.upper()
     s = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
     for n, g in GLYPHES.items():
+        if n == "traduction" and code != "FR":
+            g = g.split("<path", 2)
+            g = "<path" + g[1] + f'<text x="32" y="38" text-anchor="middle" font-family="Alegreya Sans,Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#0d131b">{code}</text>'
         s += (f'<symbol id="m-{n}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0a0f16"/><circle cx="32" cy="32" r="24" fill="#121b26"/>'
               f'<path d="{_arc(27.5, -35, 122)}" fill="none" stroke="#35d0a5" stroke-width="5"/><path d="{_arc(27.5, 145, 302)}" fill="none" stroke="#1f9482" stroke-width="5"/>{g}</symbol>')
     return s + "</defs></svg>"

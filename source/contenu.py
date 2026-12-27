@@ -1,4 +1,9 @@
-"""Tous les textes du site. Chaque texte est un couple (français, anglais)."""
+"""Tous les textes du site. Chaque texte est un couple (français, anglais).
+Les autres langues sont dans langues/<code>.json : texte anglais -> traduction."""
+
+LG = ("fr", "en", "de", "es", "ru", "it", "pt")
+NOMS = ("Français", "English", "Deutsch", "Español", "Русский", "Italiano", "Português")
+PAR_LANGUE = lambda debut: tuple(debut + c for c in LG)
 
 GH = "https://github.com/rfstrez-star/"
 RAW = "https://raw.githubusercontent.com/rfstrez-star/"
@@ -15,8 +20,16 @@ CLASSES_FR = {
     "Tinker": "Bricoleur", "Venomancer": "Venimancien", "Witch Doctor": "Féticheur",
     "Witch Hunter": "Chasseur de sorcières",
 }
-MOTS_FR = {"DPS": "Dégâts", "Healer": "Soins", "Support": "Soutien", "Tank": "Tank",
-           "Cloth": "Tissu", "Leather": "Cuir", "Mail": "Mailles", "Plate": "Plaques"}
+MOTS = {  # dans l'ordre de LG
+    "Tank": ("Tank", "Tank", "Tank", "Tanque", "Танк", "Difensore", "Tanque"),
+    "DPS": ("Dégâts", "DPS", "Schaden", "Daño", "Урон", "Danni", "Dano"),
+    "Healer": ("Soins", "Healer", "Heiler", "Sanador", "Лекарь", "Guaritore", "Curandeiro"),
+    "Support": ("Soutien", "Support", "Unterstützung", "Apoyo", "Поддержка", "Supporto", "Suporte"),
+    "Cloth": ("Tissu", "Cloth", "Stoff", "Tela", "Ткань", "Stoffa", "Tecido"),
+    "Leather": ("Cuir", "Leather", "Leder", "Cuero", "Кожа", "Cuoio", "Couro"),
+    "Mail": ("Mailles", "Mail", "Kettenrüstung", "Malla", "Кольчуга", "Maglia", "Malha"),
+    "Plate": ("Plaques", "Plate", "Platte", "Placas", "Латы", "Piastre", "Placas"),
+}
 
 EXE_NOTE = (
     "Programme Windows de 10 Mo, sans installation. Windows peut afficher « Windows a protégé votre ordinateur », car le programme n'est pas signé : cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Rangez-le en dehors du dossier du jeu, sur le Bureau par exemple, sinon le launcher d'Ascension le refuse. Il compte les installations de façon anonyme.",
@@ -36,26 +49,26 @@ def etapes_zip(zip_, dossier, nom_fr, nom_en, cmd):
 
 ADDONS = [
     dict(
-        id="traduction", icone="traduction", slug=("coa-translate", "coa-translate"),
+        id="traduction", icone="traduction", slug=("coa-translate",) * 7,
         nom=("CoA Translate", "CoA Translate"),
         titre=("Conquest of Azeroth en français : l'addon CoA Translate", "CoA Translate: Conquest of Azeroth in 6 languages"),
         h1=("Conquest of Azeroth en français", "Conquest of Azeroth in your language"),
         meta=("Jouez à Conquest of Azeroth en français avec l'addon gratuit CoA Translate : quêtes, dialogues, sorts, objets et interface. Aussi en allemand, espagnol, russe, italien et portugais.",
               "Free addon that translates Conquest of Azeroth (WoW Ascension) into French, German, Spanish, Russian, Italian and Portuguese: quests, dialogue, spells, items and interface."),
         court=("Le jeu en français : quêtes, dialogues, sorts, objets et interface. Aussi en allemand, espagnol, russe, italien et portugais.",
-               "The whole game in French, German, Spanish, Russian, Italian or Portuguese: quests, dialogue, spells, items and interface."),
+               "Quests, dialogue, spells, items and interface in French, German, Spanish, Russian and Portuguese. CoA's own content and the interface in Italian."),
         intro=("CoA Translate affiche les quêtes, les dialogues, les sorts, les objets et l'interface en français. Il reprend les textes officiels de Blizzard pour le contenu d'origine, et le contenu propre à CoA est traduit à la main.",
                "CoA Translate shows quests, dialogue, spells, items and the interface in French, German, Spanish, Russian, Italian or Portuguese. Original WoW content uses Blizzard's official texts where they exist, and CoA's own content is translated for the addon."),
         version="1.5.11", toc=RAW + "CoA-Traduction-FR-By-Strez/main/CoA_FR/CoA_FR.toc", depot=TRAD,
         langues=("Français, allemand, espagnol, russe, italien, portugais", "French, German, Spanish, Russian, Italian, Portuguese"),
         tel=[(EXE, ("Télécharger l'installateur Windows", "Download the Windows installer")),
              (TRAD + "/raw/main/Telechargement/CoA_FR.zip", ("Zip, toutes les langues (53 Mo)", "Zip, all languages (53 MB)"))],
-        image=("traduction-reglages", 464, 704, ("Fenêtre des réglages de CoA Translate, avec le choix de la langue et des textes à traduire", "CoA Translate settings window (shown in French), with the language buttons and the list of texts to translate")),
+        image=(("traduction-reglages",) * 2 + ("traduction-reglages-de",) + ("traduction-reglages",) * 4, 464, 704, ("Fenêtre des réglages de CoA Translate, avec le choix de la langue et des textes à traduire", "CoA Translate settings window (shown in French), with the language buttons and the list of texts to translate")),
         large=("traduction-langues", 1800, 433, ("Le même journal de quêtes de Conquest of Azeroth en français, en allemand et en russe", "The same Conquest of Azeroth quest log in French, German and Russian")),
         large_titre=("Le même journal de quêtes, en trois langues", "One quest log, three languages"),
         points=[
             (("Plus de 250 000 textes en français", "More than 250,000 texts in French"),
-             ("Quêtes, dialogues, infobulles, hauts faits, zones, livres et lettres, menus et messages de combat.", "Quests, dialogue, tooltips, achievements, zones, books and letters, menus and combat messages. The other languages follow the same content.")),
+             ("Quêtes, dialogues, infobulles, hauts faits, zones, livres et lettres, menus et messages de combat.", "Quests, dialogue, tooltips, achievements, zones, books and letters, menus and combat messages. The Italian version covers the interface and CoA's own content.")),
             (("L'anglais reste à portée de touche", "The English text is one key away"),
              ("Maintenez <kbd>ALT</kbd> pour revoir le texte d'origine dans les infobulles, les quêtes et les dialogues.", "Hold <kbd>ALT</kbd> to see the original text in tooltips, quests and dialogue.")),
             (("Un salon pour votre langue", "A chat channel for your language"),
@@ -83,7 +96,7 @@ ADDONS = [
              ("Désactivez-le : deux traductions en même temps se gênent. CoA Translate vous prévient s'il en détecte un.", "Turn it off: two translations get in each other's way. CoA Translate warns you if it finds one.")),
         ]),
     dict(
-        id="codex", icone="codex", slug=("coa-codex", "coa-codex"),
+        id="codex", icone="codex", slug=("coa-codex",) * 7,
         nom=("CoA Codex", "CoA Codex"),
         titre=("CoA Codex : les 21 classes de Conquest of Azeroth en jeu", "CoA Codex: all 21 Conquest of Azeroth classes in game"),
         h1=("Les 21 classes de CoA, consultables en jeu", "All 21 CoA classes, inside the game"),
@@ -122,7 +135,7 @@ ADDONS = [
              ('Des identifiants, niveaux et arbres de sorts publiés par ArmandBahi dans <a href="https://github.com/ArmandBahi/ascension-wow-database">ascension-wow-database</a>.', 'From the spell IDs, levels and trees published by ArmandBahi in <a href="https://github.com/ArmandBahi/ascension-wow-database">ascension-wow-database</a>.')),
         ], classes=True),
     dict(
-        id="buffs", icone="buffs", slug=("coa-buff-tracker", "coa-buff-tracker"),
+        id="buffs", icone="buffs", slug=("coa-buff-tracker",) * 7,
         nom=("CoA Buff Tracker", "CoA Buff Tracker"),
         titre=("CoA Buff Tracker : addon de buffs de raid pour CoA", "CoA Buff Tracker: group and raid buffs for CoA"),
         h1=("Vos buffs sur tout le raid, relancés en un clic", "Your buffs across the raid, renewed in one click"),
@@ -159,7 +172,7 @@ ADDONS = [
              ("Le jeu bloque les boutons de sort pendant le combat. Le changement se fait dès qu'il est fini.", "The game locks spell buttons during combat. The change is applied as soon as the fight ends.")),
         ]),
     dict(
-        id="jetons", icone="jetons", slug=("jetons-du-bazar", "bazaar-token"),
+        id="jetons", icone="jetons", slug=("jetons-du-bazar", "bazaar-token", "basarmarken", "fichas-del-bazar", "zhetony-bazara", "gettoni-del-bazar", "fichas-do-bazar"),
         nom=("Jetons du Bazar", "Bazaar Token"),
         titre=("Jetons du Bazar : compter ses jetons sur Conquest of Azeroth", "Bazaar Token: track Bazaar Tokens on Conquest of Azeroth"),
         h1=("Vos jetons du Bazar, tous personnages réunis", "Your Bazaar Tokens, across every character"),
@@ -196,7 +209,7 @@ ADDONS = [
              ("Trente jours, sur votre ordinateur, dans les données du jeu.", "Thirty days, on your computer, in the game's saved data.")),
         ]),
     dict(
-        id="pierres", icone="pierres", slug=("pierres-de-retraite", "stones-of-retreat"),
+        id="pierres", icone="pierres", slug=("pierres-de-retraite", "stones-of-retreat", "steine-des-rueckzugs", "piedras-de-retiro", "kamni-otstupleniya", "pietre-del-ritiro", "pedras-de-retiro"),
         nom=("Pierres de retraite", "Stones of Retreat"),
         titre=("Pierres de retraite de Conquest of Azeroth : liste et addon", "Stones of Retreat: Conquest of Azeroth list and addon"),
         h1=("Toutes vos pierres de retraite, prêtes à l'emploi", "All your Stones of Retreat, ready to use"),
@@ -209,8 +222,8 @@ ADDONS = [
         version="1.6", toc=RAW + "Stones-of-Retreat-CoA/main/PierresRetraite/PierresRetraite.toc", depot=GH + "Stones-of-Retreat-CoA",
         langues=("Français, anglais, allemand, espagnol, russe, italien, portugais", "English, French, German, Spanish, Russian, Italian, Portuguese"),
         tel=[(GH + "Stones-of-Retreat-CoA/raw/main/PierresRetraite.zip", ("Télécharger PierresRetraite.zip", "Download PierresRetraite.zip"))],
-        image=(("pierres-fenetre-fr", "pierres-fenetre-en"), 456, 581, ("Fenêtre de l'addon Pierres de retraite, avec l'état de chaque pierre", "Stones of Retreat window, with the status of each stone")),
-        large=(("pierres-langues-fr", "pierres-langues-en"), 1800, 1146, ("La fenêtre de l'addon Pierres de retraite dans ses sept langues", "The Stones of Retreat window in its seven languages")),
+        image=(PAR_LANGUE("pierres-fenetre-"), 456, 581, ("Fenêtre de l'addon Pierres de retraite, avec l'état de chaque pierre", "Stones of Retreat window, with the status of each stone")),
+        large=(("pierres-langues-fr",) + ("pierres-langues-en",) * 6, 1800, 1146, ("La fenêtre de l'addon Pierres de retraite dans ses sept langues", "The Stones of Retreat window in its seven languages")),
         large_titre=("Sept langues, noms de lieux compris", "Seven languages, place names included"),
         points=[
             (("83 pierres recensées", "83 stones listed"),
@@ -265,7 +278,14 @@ UI = dict(
     cl_titre=("Les 21 classes de Conquest of Azeroth", "The 21 Conquest of Azeroth classes"),
     cl_intro=("Rôles, armures et arbres de talents de chaque classe, tels que le Codex les présente. Les arbres gardent leur nom anglais.",
               "Roles, armour and talent trees for each class, as listed in the Codex."),
-    cl=(("Classe", "Rôles", "Armure", "Arbres"), ("Class", "Roles", "Armour", "Trees")),
+    cl=(("Classe", "Rôles", "Armure", "Arbres"), ("Class", "Roles", "Armour", "Trees"), ("Klasse", "Rollen", "Rüstung", "Bäume"), ("Clase", "Roles", "Armadura", "Árboles"),
+        ("Класс", "Роли", "Доспехи", "Ветки"), ("Classe", "Ruoli", "Armatura", "Rami"), ("Classe", "Funções", "Armadura", "Árvores")),
+    buffs=(("Manque", "Endurance", "Force", "Esprit", "Armure"), ("Missing", "Stamina", "Strength", "Spirit", "Armour"), ("Fehlt", "Ausdauer", "Stärke", "Willensk.", "Rüstung"),
+           ("Falta", "Aguante", "Fuerza", "Espíritu", "Armadura"), ("Нет", "Выносл.", "Сила", "Дух", "Броня"), ("Manca", "Tempra", "Forza", "Spirito", "Armatura"), ("Falta", "Vigor", "Força", "Espírito", "Armadura")),
+    codex=(("Barbare", "Actifs", "Passifs", "Talents", "Chercher un sort ou un mot…", "Niv."), ("Barbarian", "Active", "Passive", "Talents", "Search a spell or a word…", "Lv"),
+           ("Barbar", "Aktive", "Passive", "Talente", "Zauber oder Wort suchen…", "St."), ("Bárbaro", "Activos", "Pasivos", "Talentos", "Buscar un hechizo o palabra…", "Niv."),
+           ("Варвар", "Активные", "Пассивные", "Таланты", "Поиск заклинания или слова…", "Ур."), ("Barbaro", "Attivi", "Passivi", "Talenti", "Cerca un incantesimo o parola…", "Liv."),
+           ("Bárbaro", "Ativos", "Passivos", "Talentos", "Buscar feitiço ou palavra…", "Nív.")),
     contact=("Une question, un bug, une idée ?", "A question, a bug, an idea?"),
     contact_txt=("Écrivez en français ou en anglais.", "Write in English or French."),
     legal=("Addons gratuits et non officiels, sans lien avec Blizzard Entertainment ni avec l'équipe d'Ascension. World of Warcraft et Warcraft sont des marques de Blizzard Entertainment.",
