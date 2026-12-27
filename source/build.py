@@ -8,7 +8,7 @@ from contenu import *
 from dessins import medaillon, minimap, symboles
 
 BASE = "https://rfstrez-star.github.io"
-GOOGLE = "B4e2ViZoVBQJ6_CEohtr3i6wC01V2BlQTALl4OXlDMU"  # validation Google Search Console, à garder en place
+GOOGLE = "-RAC4kMC3Vtgqbz3Pczw_GjWkUYKaE8n0fF6MWDYagg"  # validation Google Search Console, à garder en place
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 APERCU = len(sys.argv) > 2 and sys.argv[1] == "apercu"
