@@ -14,6 +14,7 @@ GLYPHES = {
     "jetons": '<path d="M32 13l16.500 9.500v19L32 51l-16.500-9.500v-19z" fill="#f5b942"/><path d="M32 18.500l11.500 6.700v13.600L32 45.500l-11.500-6.700V25.200z" fill="none" stroke="#0d131b" stroke-width="2.400"/><path d="M32 23.500l5.500 8.500-5.500 8.500-5.500-8.500z" fill="#0d131b"/>',
     "pierres": '<rect x="19" y="14" width="26" height="36" rx="10" fill="#9cc0f0"/><path d="M19 40v0a10 10 0 0 0 10 10h6a10 10 0 0 0 10-10q-13 7-26 0z" fill="#7199d0"/><path d="M32 43V22m-7 8 7-8 7 8m-14 7 7-7 7 7" fill="none" stroke="#0d131b" stroke-width="3.200"/>',
     "stats": '<rect x="19" y="33" width="7.500" height="10" rx="1.200" fill="#c4a5ff"/><rect x="28.250" y="27" width="7.500" height="16" rx="1.200" fill="#9b72f2"/><rect x="37.500" y="20" width="7.500" height="23" rx="1.200" fill="#f5b942"/>',
+    "heritage": '<path d="M32 13l15 6v14q0 12-15 19-15-7-15-19V19z" fill="#f7d37a"/><path d="M32 18l10.500 4.200V33q0 8.500-10.500 13.700Q21.500 41.500 21.500 33V22.200z" fill="none" stroke="#0d131b" stroke-width="2"/><path d="M27.500 25v13M36.500 25v13M27.500 31.500h9" fill="none" stroke="#0d131b" stroke-width="3.200"/>',
 }
 
 
@@ -50,7 +51,7 @@ def minimap(liens, titre):
     s += '<g stroke="#9fd6e2" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"><path d="M160 300q9-7 18 0t18 0M176 380q9-7 18 0t18 0M206 452q9-7 18 0t18 0M150 230q9-7 18 0"/></g>'
     s += '<circle cx="350" cy="318" r="212" fill="url(#ombre)"/><path d="M372 292l15 36-15-9-15 9z" fill="#ffe27a" stroke="#4b3a08" stroke-width="3" stroke-linejoin="round"/></g>'
     s += '<circle cx="350" cy="318" r="219" fill="none" stroke="#0a0f16" stroke-width="20"/><circle cx="350" cy="318" r="219" fill="none" stroke="#344656" stroke-width="12"/><circle cx="350" cy="318" r="211" fill="none" stroke="#35d0a5" stroke-width="3"/>'
-    for (ic, nom, url), a in zip(liens, (-90, -30, 30, 90, 150, 210)):
+    for (ic, nom, url), a in zip(liens, (-90, -42, 8, 58, 122, 172, 222)):
         x, y = 350 + 222 * math.cos(math.radians(a)), 318 + 222 * math.sin(math.radians(a))
         s += f'<a href="{url}"><g class="m"><use href="#m-{ic}" x="{x - 50:.0f}" y="{y - 50:.0f}" width="100" height="100"/></g><text x="{x:.0f}" y="{y + 74:.0f}" text-anchor="middle">{nom}</text></a>'
     return s + "</svg>"

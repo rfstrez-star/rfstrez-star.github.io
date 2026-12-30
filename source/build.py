@@ -78,7 +78,7 @@ def contact(l):
 
 
 def accueil(l):
-    ordre = [ADDONS[i] for i in (0, 1, 2, 5, 4, 3)]
+    ordre = [ADDONS[i] for i in (0, 1, 2, 5, 6, 4, 3)]
     tr = ADDONS[0]
     return f'''<section class="hero accueil b"><div class="l"><div><h1>{t("home_h1", l)}</h1><p class="i">{t("home_intro", l)}</p>
 <div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div></div>
@@ -235,7 +235,7 @@ def apercu(d):
     pages = pages[0] + "".join('<svg class="carte"' + (p.replace('id="rond"', f'id="rond{i}"').replace("#rond)", f"#rond{i})").replace('id="mer"', f'id="mer{i}"').replace("#mer)", f"#mer{i})").replace('id="terre"', f'id="terre{i}"').replace("#terre)", f"#terre{i})").replace('id="ombre"', f'id="ombre{i}"').replace("#ombre)", f"#ombre{i})")) for i, p in enumerate(pages[1:]))
     (d / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Aperçu du site Addons CoA</title>
-<meta name="claude:search" content="Preview of a French and English website that promotes six free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
+<meta name="claude:search" content="Preview of a French and English website that promotes seven free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head>
 <body>{symboles()}{pages}
 <script>{{
