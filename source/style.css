@@ -42,6 +42,7 @@ ol.et li::before{content:counter(e);position:absolute;left:0;top:.2rem;width:2re
 dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1.2rem;margin:1.7rem 0 0;font-size:1.05rem}dl.f dt{color:var(--doux)}dl.f dd{margin:0}
 .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem clamp(2rem,5vw,4.5rem);margin-top:1.7rem}.pts p{color:var(--doux);margin-top:.35rem}
 .defile{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{text-align:left;padding:.55rem 1rem .55rem 0;border-bottom:1px solid var(--trait);vertical-align:top}thead th{color:var(--doux);font-weight:400}
+.tt .alpha,.alpha{display:inline-block;flex:none;font:700 .9rem/1.2 "Alegreya Sans","Segoe UI",sans-serif;color:var(--or);border:1px solid var(--or);padding:.15rem .5rem;vertical-align:middle;white-space:nowrap}.avis{border:1px solid var(--or);padding:.7rem 1rem;margin-top:1.2rem}.avis b{color:var(--or)}
 .qr h3{margin-top:1.3rem}.qr p{color:var(--doux);margin-top:.3rem}
 .fen{background:#0e131bf2;border:1px solid var(--trait);max-width:520px;margin-inline:auto;box-shadow:0 18px 50px #0008;font-size:1.02rem}
 .fen .t{display:flex;align-items:center;gap:.6rem;background:var(--ardoise);border-bottom:2px solid var(--jade);padding:.4rem .7rem;font-size:1.15rem}.fen .t svg{width:32px;height:32px}.fen .t b{color:var(--jade);font-weight:400}.fen .c{padding:.9rem}

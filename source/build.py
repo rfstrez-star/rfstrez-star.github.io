@@ -59,9 +59,13 @@ def t(k, l):
     return UI[k][l]
 
 
+def alpha(a, l):
+    return f' <span class="alpha">{t("alpha", l)}</span>' if a.get("alpha") else ""
+
+
 def liste(l, sauf):
     return '<div class="liste">' + "".join(
-        f'<a href="{url(a, l)}">{medaillon(a["icone"])}<div><h3>{a["nom"][l]}</h3><p>{a["court"][l]}</p></div></a>'
+        f'<a href="{url(a, l)}">{medaillon(a["icone"])}<div><h3>{a["nom"][l]}{alpha(a, l)}</h3><p>{a["court"][l]}</p></div></a>'
         for a in ADDONS if a["id"] not in sauf) + "</div>"
 
 
@@ -74,7 +78,7 @@ def contact(l):
 
 
 def accueil(l):
-    ordre = [ADDONS[i] for i in (0, 1, 2, 4, 3)]
+    ordre = [ADDONS[i] for i in (0, 1, 2, 5, 4, 3)]
     tr = ADDONS[0]
     return f'''<section class="hero accueil b"><div class="l"><div><h1>{t("home_h1", l)}</h1><p class="i">{t("home_intro", l)}</p>
 <div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div></div>
@@ -112,10 +116,11 @@ def classes(l):
 def page_addon(a, l):
     vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, "")}</figure>'
     bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
-    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd data-toc="{a["toc"]}">{a["version"]}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
+    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
     grand = f'<section class="b ard grand"><div class="l"><h2 style="margin-bottom:1.3rem">{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div></div></section>' if "large" in a else ""
     note = f'<p class="n">{a["note"][l]}</p>' if "note" in a else f'<p class="n">{t("main_note", l)}</p>'
-    return f'''<section class="hero ard b"><div class="l"><div><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> / {a["nom"][l]}</p><div class="tt">{medaillon(a["icone"])}<span>{a["nom"][l]} by Strez</span></div><h1>{a["h1"][l]}</h1><p class="i">{a["intro"][l]}</p><div class="bt">{bt}</div>{fiche}</div>{vue}</div></section>
+    avis = f'<p class="avis"><b>{t("alpha", l)}.</b> {t("alpha_txt", l)} <a href="mailto:{MAIL}">{MAIL}</a></p>' if a.get("alpha") else ""
+    return f'''<section class="hero ard b"><div class="l"><div><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> / {a["nom"][l]}</p><div class="tt">{medaillon(a["icone"])}<span>{a["nom"][l]} by Strez</span>{alpha(a, l)}</div><h1>{a["h1"][l]}</h1><p class="i">{a["intro"][l]}</p>{avis}<div class="bt">{bt}</div>{fiche}</div>{vue}</div></section>
 <section class="b"><div class="l"><h2>{t("faire", l)}</h2><div class="pts">{"".join(f"<div><h3>{x[l]}</h3><p>{y[l]}</p></div>" for x, y in a["points"])}</div></div></section>{grand}{classes(l) if a.get("classes") else ""}
 <section class="b{"" if "large" in a else " ard"}"><div class="l deux"><div><h2>{t("installer", l)}</h2>{etapes(a["etapes"], l)}{note}</div>
 <div><h2>{t("commandes", l)}</h2><table><tbody>{"".join(f"<tr><td><code>{escape(c)}</code></td><td>{d[l]}</td></tr>" for c, d in a["cmds"])}</tbody></table><div class="qr"><h2 style="margin-top:2.2rem">{t("savoir", l)}</h2>{"".join(f"<h3>{x[l]}</h3><p>{y[l]}</p>" for x, y in a["savoir"])}</div><p class="n"><a href="{a["depot"]}">{t("code", l)}</a></p></div></div></section>
@@ -230,7 +235,7 @@ def apercu(d):
     pages = pages[0] + "".join('<svg class="carte"' + (p.replace('id="rond"', f'id="rond{i}"').replace("#rond)", f"#rond{i})").replace('id="mer"', f'id="mer{i}"').replace("#mer)", f"#mer{i})").replace('id="terre"', f'id="terre{i}"').replace("#terre)", f"#terre{i})").replace('id="ombre"', f'id="ombre{i}"').replace("#ombre)", f"#ombre{i})")) for i, p in enumerate(pages[1:]))
     (d / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Aperçu du site Addons CoA</title>
-<meta name="claude:search" content="Preview of a French and English website that promotes five free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
+<meta name="claude:search" content="Preview of a French and English website that promotes six free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head>
 <body>{symboles()}{pages}
 <script>{{

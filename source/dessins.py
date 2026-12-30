@@ -13,6 +13,7 @@ GLYPHES = {
     "buffs": '<path d="M32 15 47 30v8L32 24 17 38v-8z" fill="#ff6f6b"/><path d="M32 30 47 45v8L32 39 17 53v-8z" fill="#ffb9b3" transform="translate(0 -3)"/>',
     "jetons": '<path d="M32 13l16.500 9.500v19L32 51l-16.500-9.500v-19z" fill="#f5b942"/><path d="M32 18.500l11.500 6.700v13.600L32 45.500l-11.500-6.700V25.200z" fill="none" stroke="#0d131b" stroke-width="2.400"/><path d="M32 23.500l5.500 8.500-5.500 8.500-5.500-8.500z" fill="#0d131b"/>',
     "pierres": '<rect x="19" y="14" width="26" height="36" rx="10" fill="#9cc0f0"/><path d="M19 40v0a10 10 0 0 0 10 10h6a10 10 0 0 0 10-10q-13 7-26 0z" fill="#7199d0"/><path d="M32 43V22m-7 8 7-8 7 8m-14 7 7-7 7 7" fill="none" stroke="#0d131b" stroke-width="3.200"/>',
+    "stats": '<rect x="19" y="33" width="7.500" height="10" rx="1.200" fill="#c4a5ff"/><rect x="28.250" y="27" width="7.500" height="16" rx="1.200" fill="#9b72f2"/><rect x="37.500" y="20" width="7.500" height="23" rx="1.200" fill="#f5b942"/>',
 }
 
 
@@ -34,7 +35,7 @@ def medaillon(n):
 
 
 def minimap(liens, titre):
-    """liens : liste de (icone, nom, url), dans l'ordre haut, droite, bas droite, bas gauche, gauche."""
+    """liens : liste de (icone, nom, url), dans l'ordre des aiguilles d'une montre, en partant du haut."""
     pin = lambda x, y, k=1: f'<g transform="translate({x} {y}) scale({k})"><path d="M0-26 13 4H-13z" fill="#1c6b57"/><path d="M0-26 13 4H0z" fill="#14503f"/><path d="M0-12 16 18H-16z" fill="#23806a"/><path d="M0-12 16 18H0z" fill="#185c4a"/><path d="M-3 18h6v7h-6z" fill="#3d2c22"/></g>'
     mont = lambda x, y, k: f'<g transform="translate({x} {y}) scale({k})"><path d="M-60 40-14-42 8-14 22-32 66 40z" fill="#8795a3"/><path d="M-14-42 8-14 4 40H66L22-32 8-14z" fill="#5d6b7a"/><path d="M-14-42-30-14l9 5 8-8 9 7 5-6z" fill="#eef3f6"/><path d="M22-32 11-17l8 5 6-5 8 3z" fill="#d3dee6"/></g>'
     s = f'<svg class="carte" viewBox="0 0 700 640" role="group" aria-label="{titre}">'
@@ -49,7 +50,7 @@ def minimap(liens, titre):
     s += '<g stroke="#9fd6e2" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"><path d="M160 300q9-7 18 0t18 0M176 380q9-7 18 0t18 0M206 452q9-7 18 0t18 0M150 230q9-7 18 0"/></g>'
     s += '<circle cx="350" cy="318" r="212" fill="url(#ombre)"/><path d="M372 292l15 36-15-9-15 9z" fill="#ffe27a" stroke="#4b3a08" stroke-width="3" stroke-linejoin="round"/></g>'
     s += '<circle cx="350" cy="318" r="219" fill="none" stroke="#0a0f16" stroke-width="20"/><circle cx="350" cy="318" r="219" fill="none" stroke="#344656" stroke-width="12"/><circle cx="350" cy="318" r="211" fill="none" stroke="#35d0a5" stroke-width="3"/>'
-    for (ic, nom, url), a in zip(liens, (-90, -18, 50, 130, 198)):
+    for (ic, nom, url), a in zip(liens, (-90, -30, 30, 90, 150, 210)):
         x, y = 350 + 222 * math.cos(math.radians(a)), 318 + 222 * math.sin(math.radians(a))
         s += f'<a href="{url}"><g class="m"><use href="#m-{ic}" x="{x - 50:.0f}" y="{y - 50:.0f}" width="100" height="100"/></g><text x="{x:.0f}" y="{y + 74:.0f}" text-anchor="middle">{nom}</text></a>'
     return s + "</svg>"
