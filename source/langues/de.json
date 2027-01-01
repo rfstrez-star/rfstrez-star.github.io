@@ -88,7 +88,7 @@
  "Free Conquest of Azeroth addon: Bazaar Token balance of all your characters, tokens per hour, per day and 7-day average. Available in seven languages.": "Kostenloses Addon für Conquest of Azeroth: Basarmarken aller Charaktere, Einnahmen pro Stunde und Tag, 7-Tage-Durchschnitt. In sieben Sprachen.",
  "The token balance of all your characters, with your gains per hour and per day.": "Der Markenstand aller Charaktere, mit Euren Einnahmen pro Stunde und pro Tag.",
  "The addon counts the Bazaar Tokens of each of your characters and works out what you earn: last hour, last 24 hours, today and the 7-day average.": "Das Addon zählt die Basarmarken jedes Charakters und berechnet, was Ihr verdient: letzte Stunde, letzte 24 Stunden, heute und im 7-Tage-Durchschnitt.",
- "Bazaar Token window (shown in French): balance, recent gains and character list": "Fenster von Basarmarken (hier auf Französisch): Stand, letzte Einnahmen und Charakterliste",
+ "Bazaar Token window: balance, recent gains and character list": "Fenster von Basarmarken: Stand, letzte Einnahmen und Charakterliste",
  "All your characters in one list": "Alle Charaktere in einer Liste",
  "Balance, 24-hour gains and account total. Each character has to log in once.": "Stand, Einnahmen der letzten 24 Stunden und Summe des Accounts. Jeder Charakter muss sich einmal einloggen.",
  "Your current pace": "Euer aktuelles Tempo",
@@ -218,7 +218,7 @@
  "The heirlooms you own, delivered in one click, and where to buy the missing ones.": "Eure Erbstücke, mit einem Klick geliefert, und wo Ihr die fehlenden kauft.",
  "The addon lists the heirlooms, shows which ones are already on your account and delivers them in one click. For the others, it tells you where to buy them and for how much.": "Das Addon listet die Erbstücke auf, zeigt, welche Ihr schon im Account habt, und liefert sie mit einem Klick. Bei den anderen nennt es Verkäufer und Preis.",
  "Download HeritageCoA.zip": "HeritageCoA.zip herunterladen",
- "Heirlooms window (shown in French): items sorted by slot, with their status or price": "Fenster von Erbstücke (hier auf Französisch): Gegenstände nach Platz sortiert, mit Status oder Preis",
+ "Heirlooms window: items sorted by slot, with their status or price": "Fenster von Erbstücke: Gegenstände nach Platz sortiert, mit Status oder Preis",
  "122 items, sorted by slot": "122 Gegenstände, nach Platz sortiert",
  "With filters by status, slot and armour type. Items not currently for sale sit in their own group.": "Mit Filtern nach Status, Platz und Rüstungsart. Derzeit nicht verkäufliche Gegenstände stehen in einer eigenen Gruppe.",
  "The status of each item": "Der Status jedes Gegenstands",
@@ -242,5 +242,12 @@
  "Seven free addons for WoW Ascension, Conquest of Azeroth: game translation, classes, buffs, Bazaar Tokens, Stones of Retreat, stat priorities and heirlooms.": "Sieben kostenlose Addons für WoW Ascension, Conquest of Azeroth: deutsche Übersetzung, Klassen, Buffs, Basarmarken, Steine des Rückzugs, Werte und Erbstücke.",
  "Seven addons for Ascension's 3.3.5a client: play in your language, look up classes, track buffs, count tokens, travel faster, choose your gear and collect heirlooms.": "Sieben Addons für den 3.3.5a-Client von Ascension: auf Deutsch spielen, Klassen nachschlagen, Buffs verfolgen, Marken zählen, schneller reisen, Ausrüstung auswählen und Erbstücke sammeln.",
  "The seven addons, set around the minimap like their in-game buttons": "Die sieben Addons rund um die Minikarte, wie ihre Symbole im Spiel",
- "The Windows installer finds the game, installs CoA Translate in your language and also offers CoA Codex, CoA Buff Tracker, Bazaar Token and Stones of Retreat. Run it again to update them. CoA Stat Priority and Heirlooms, still in Alpha, are installed by hand.": "Der Windows-Installer findet das Spiel, installiert CoA Translate in Eurer Sprache und bietet auch CoA Codex, CoA Buff Tracker, Basarmarken und Steine des Rückzugs an. Startet ihn erneut, um sie zu aktualisieren. CoA Stat Priority und Erbstücke, noch in der Alpha, werden von Hand installiert."
+ "The Windows installer finds the game, installs CoA Translate in your language and also offers CoA Codex, CoA Buff Tracker, Bazaar Token and Stones of Retreat. Run it again to update them. CoA Stat Priority and Heirlooms, still in Alpha, are installed by hand.": "Der Windows-Installer findet das Spiel, installiert CoA Translate in Eurer Sprache und bietet auch CoA Codex, CoA Buff Tracker, Basarmarken und Steine des Rückzugs an. Startet ihn erneut, um sie zu aktualisieren. CoA Stat Priority und Erbstücke, noch in der Alpha, werden von Hand installiert.",
+ "Achievements too": "Erfolge gibt es auch auf Deutsch",
+ "Conquest of Azeroth achievements translated by CoA Translate": "Erfolge von Conquest of Azeroth, von CoA Translate ins Deutsche übersetzt",
+ "Necromancer spell list in CoA Codex, with the type and level of each spell": "Zauberliste des Nekromanten in CoA Codex, mit Art und Stufe jedes Zaubers",
+ "CoA Codex window: the 21 classes on the left, spells in the middle, description and linked spells on the right": "Fenster von CoA Codex: links die 21 Klassen, in der Mitte die Zauber, rechts Beschreibung und verknüpfte Zauber",
+ "The Codex in game": "Der Codex im Spiel",
+ "The settings in game": "Die Einstellungen im Spiel",
+ "CoA Buff Tracker settings (in French): profiles for each place, class buffs and buffs added by hand": "Einstellungen von CoA Buff Tracker (auf Französisch): Profile je Ort, Klassenbuffs und selbst hinzugefügte Buffs"
 }

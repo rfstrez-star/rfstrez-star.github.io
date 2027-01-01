@@ -26,7 +26,7 @@ header nav a:hover,.lang summary:hover,header nav a[aria-current]{color:var(--ja
 .btn:hover{background:#5be3bd}.btn.s{background:none;color:var(--texte);border-color:var(--trait)}.btn.s:hover{border-color:var(--jade);color:var(--jade)}
 .carte a{text-decoration:none}.carte text{font:700 23px "Alegreya Sans","Segoe UI",sans-serif;fill:#eef3f6;paint-order:stroke;stroke:#0e131b;stroke-width:6px;stroke-linejoin:round}
 .carte a .m{transition:transform .2s;transform-box:fill-box;transform-origin:center}.carte a:hover .m{transform:scale(1.1)}.carte a:hover text{fill:var(--jade)}
-.phare .l{display:grid;gap:1.6rem}.phare img,.grand img{width:100%;border:1px solid var(--trait)}
+.phare .l{display:grid;gap:1.6rem}.phare img{width:100%;border:1px solid var(--trait)}
 .duo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.2rem;align-items:center}.duo p{color:var(--doux);margin-top:.35rem}
 .med{width:72px;height:72px;flex:none}
 .liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.5rem;margin-top:1rem}
@@ -41,7 +41,7 @@ ol.et li::before{content:counter(e);position:absolute;left:0;top:.2rem;width:2re
 .vue{justify-self:center;width:100%}.vue img{margin-inline:auto;border:1px solid var(--trait);box-shadow:0 18px 50px #0008}.vue figcaption{color:var(--doux);font-size:1rem;margin-top:.7rem;text-align:center}figure{margin:0}
 dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1.2rem;margin:1.7rem 0 0;font-size:1.05rem}dl.f dt{color:var(--doux)}dl.f dd{margin:0}
 .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem clamp(2rem,5vw,4.5rem);margin-top:1.7rem}.pts p{color:var(--doux);margin-top:.35rem}
-.defile{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{text-align:left;padding:.55rem 1rem .55rem 0;border-bottom:1px solid var(--trait);vertical-align:top}thead th{color:var(--doux);font-weight:400}
+.defile{overflow-x:auto}.grand h2{margin-bottom:1.3rem}.grand h2~h2{margin-top:3rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{text-align:left;padding:.55rem 1rem .55rem 0;border-bottom:1px solid var(--trait);vertical-align:top}thead th{color:var(--doux);font-weight:400}
 .tt .alpha,.alpha{display:inline-block;flex:none;font:700 .9rem/1.2 "Alegreya Sans","Segoe UI",sans-serif;color:var(--or);border:1px solid var(--or);padding:.15rem .5rem;vertical-align:middle;white-space:nowrap}.avis{border:1px solid var(--or);padding:.7rem 1rem;margin-top:1.2rem}.avis b{color:var(--or)}
 .qr h3{margin-top:1.3rem}.qr p{color:var(--doux);margin-top:.3rem}
 .fen{background:#0e131bf2;border:1px solid var(--trait);max-width:520px;margin-inline:auto;box-shadow:0 18px 50px #0008;font-size:1.02rem}

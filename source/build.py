@@ -90,18 +90,12 @@ def accueil(l):
 
 
 def dessin(a, l):
-    if a["dessin"] == "buffs":
-        m, ok = UI["buffs"][l][0], "✓"
-        lig = [("Aelwyn", "o", "o", "4:12", "o"), ("Brannoc", "o", "x", "o", "o"), ("Caldris", "1:38", "o", "o", "x"), ("Maelis", "o", "o", "o", "o"), ("Torvek", "x", "o", "3:05", "o")]
-        cel = lambda v: f'<span class="ok">{ok}</span>' if v == "o" else f'<span class="no">{m}</span>' if v == "x" else f'<span class="ex">{v}</span>'
-        tete = UI["buffs"][l][1:]
-        c = '<div class="gr"><b></b>' + "".join(f"<small>{x}</small>" for x in tete) + "".join(f"<b>{r[0]}</b>" + "".join(map(cel, r[1:])) for r in lig) + "</div>"
-        nom = "CoA Buff Tracker"
-    else:
-        c = UI["codex"][l]
-        sorts = [("Ancestral Strike", 1), ("Crush", 2), ("Whirling Advance", 5), ("Throw Weapon", 7), ("War Cry", 7)]
-        c = f'<div class="cx"><div class="r"><span>{c[0]}</span><span class="a">{c[1]}</span><span>{c[2]}</span><span>{c[3]}</span></div><div class="q">{c[4]}</div><ul>' + "".join(f"<li>{n}<i>{c[5]} {v}</i></li>" for n, v in sorts) + "</ul></div>"
-        nom = "CoA Codex"
+    m, ok = UI["buffs"][l][0], "✓"
+    lig = [("Aelwyn", "o", "o", "4:12", "o"), ("Brannoc", "o", "x", "o", "o"), ("Caldris", "1:38", "o", "o", "x"), ("Maelis", "o", "o", "o", "o"), ("Torvek", "x", "o", "3:05", "o")]
+    cel = lambda v: f'<span class="ok">{ok}</span>' if v == "o" else f'<span class="no">{m}</span>' if v == "x" else f'<span class="ex">{v}</span>'
+    tete = UI["buffs"][l][1:]
+    c = '<div class="gr"><b></b>' + "".join(f"<small>{x}</small>" for x in tete) + "".join(f"<b>{r[0]}</b>" + "".join(map(cel, r[1:])) for r in lig) + "</div>"
+    nom = "CoA Buff Tracker"
     return f'<figure class="vue"><div class="fen"><div class="t"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{a["icone"]}"/></svg><span>{nom} by <b>Strez</b></span></div><div class="c">{c}</div></div><figcaption>{t("illus", l)}</figcaption></figure>'
 
 
@@ -117,12 +111,17 @@ def page_addon(a, l):
     vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, "")}</figure>'
     bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
     fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
-    grand = f'<section class="b ard grand"><div class="l"><h2 style="margin-bottom:1.3rem">{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div></div></section>' if "large" in a else ""
+    blocs = []
+    if "large" in a:
+        blocs.append(f'<h2>{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div>')
+    if "vue2" in a and (isinstance(a["vue2"][0], str) or a["vue2"][0][l]):  # None : pas d'image dans cette langue
+        blocs.append(f'<h2>{a["vue2_titre"][l]}</h2><figure class="vue">{img(a["vue2"], l)}</figure>')
+    grand = f'<section class="b ard grand"><div class="l">{"".join(blocs)}</div></section>' if blocs else ""
     note = f'<p class="n">{a["note"][l]}</p>' if "note" in a else f'<p class="n">{t("main_note", l)}</p>'
     avis = f'<p class="avis"><b>{t("alpha", l)}.</b> {t("alpha_txt", l)} <a href="mailto:{MAIL}">{MAIL}</a></p>' if a.get("alpha") else ""
     return f'''<section class="hero ard b"><div class="l"><div><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> / {a["nom"][l]}</p><div class="tt">{medaillon(a["icone"])}<span>{a["nom"][l]} by Strez</span>{alpha(a, l)}</div><h1>{a["h1"][l]}</h1><p class="i">{a["intro"][l]}</p>{avis}<div class="bt">{bt}</div>{fiche}</div>{vue}</div></section>
 <section class="b"><div class="l"><h2>{t("faire", l)}</h2><div class="pts">{"".join(f"<div><h3>{x[l]}</h3><p>{y[l]}</p></div>" for x, y in a["points"])}</div></div></section>{grand}{classes(l) if a.get("classes") else ""}
-<section class="b{"" if "large" in a else " ard"}"><div class="l deux"><div><h2>{t("installer", l)}</h2>{etapes(a["etapes"], l)}{note}</div>
+<section class="b{"" if grand else " ard"}"><div class="l deux"><div><h2>{t("installer", l)}</h2>{etapes(a["etapes"], l)}{note}</div>
 <div><h2>{t("commandes", l)}</h2><table><tbody>{"".join(f"<tr><td><code>{escape(c)}</code></td><td>{d[l]}</td></tr>" for c, d in a["cmds"])}</tbody></table><div class="qr"><h2 style="margin-top:2.2rem">{t("savoir", l)}</h2>{"".join(f"<h3>{x[l]}</h3><p>{y[l]}</p>" for x, y in a["savoir"])}</div><p class="n"><a href="{a["depot"]}">{t("code", l)}</a></p></div></div></section>
 <section class="b"><div class="l"><h2>{t("autres", l)}</h2>{liste(l, [a["id"]])}</div></section>{contact(l)}'''
 
