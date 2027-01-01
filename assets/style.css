@@ -87,3 +87,18 @@ h1,h2,h3{overflow-wrap:break-word}
 @media(max-width:560px){.guilde.avec-image{grid-template-columns:64px minmax(0,1fr)}.guilde .blason{width:64px;height:64px}}
 .apercu[hidden]{display:none}
 .compte .mini{width:1.35rem;height:1.35rem;border-radius:50%;object-fit:cover;border:2px solid var(--c,#35d0a5);margin:-.15rem 0}
+.vitrine{background:linear-gradient(135deg,#0c3b36 0,#0e131b 70%);border-block:1px solid #1e5a50}
+.vitrine .l{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.vitrine .badge{display:inline-block;font:700 .85rem/1 "Alegreya Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#06231c;background:var(--or);padding:.35rem .7rem;margin-bottom:.9rem}
+.vitrine .vt>p{color:var(--doux);margin-top:.9rem;font-size:1.15rem}
+.coches{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.5rem}.coches li{position:relative;padding-left:1.8rem}
+.coches li::before{content:"";position:absolute;left:.15rem;top:.45em;width:.55rem;height:.9rem;border:solid var(--jade);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.maquette{display:grid;gap:.7rem;background:#0e131bcc;border:1px solid var(--trait);padding:1.1rem;box-shadow:0 18px 50px #0008;transform:rotate(1.5deg);transition:transform .25s;text-decoration:none}
+.maquette:hover{transform:rotate(0) scale(1.02)}
+.mf{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.2rem}.mf span{font-size:.85rem;color:var(--doux);border:1px solid var(--trait);background:var(--ardoise);padding:.12rem .6rem}.mf span.on{color:var(--jade);border-color:var(--jade);background:#123a33}
+.mc{display:grid;grid-template-columns:54px minmax(0,1fr);gap:.8rem;align-items:center;background:var(--ardoise);border:1px solid var(--trait);border-left:4px solid var(--jade);padding:.7rem .8rem}
+.mc.al{border-left-color:#4a8fe0}.mc.ho{border-left-color:#e2575d}
+.mc i{width:54px;height:54px;border:1px solid var(--trait);background:radial-gradient(circle at 50% 45%,var(--or) 0 30%,transparent 31%),#243a64}.mc.ho i{background:radial-gradient(circle at 50% 45%,#f0e6d2 0 26%,transparent 27%),#6e1d1d}.mc.nz i{background:linear-gradient(135deg,#35d0a5 0 50%,#0c3b36 50%)}
+.mc div{display:grid;gap:.4rem}.mc b,.mc u{display:block;height:.7rem;background:#3a4d5f;border-radius:2px;text-decoration:none}.mc b{height:.95rem;background:#eef3f6cc}.mc u{width:92%}
+@media(max-width:860px){.vitrine .l{grid-template-columns:minmax(0,1fr)}.maquette{transform:none}}
+@media(prefers-reduced-motion:reduce){.maquette,.maquette:hover{transform:none}}

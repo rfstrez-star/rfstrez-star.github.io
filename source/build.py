@@ -86,6 +86,7 @@ def accueil(l):
     return f'''<section class="hero accueil b"><div class="l"><div><h1>{t("home_h1", l)}</h1><p class="i">{t("home_intro", l)}</p>
 <div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div></div>
 {minimap([(a["icone"], a["nom"][l], url(a, l)) for a in ordre], t("carte", l))}</div></section>
+{vitrine_guildes(l)}
 <section class="b ard phare"><div class="l"><div class="duo">{medaillon("traduction")}<div><h2>{tr["h1"][l]}</h2><p>{tr["court"][l]}</p></div><a class="btn" href="{url(tr, l)}">{t("voir", l)}</a></div><div class="defile" tabindex="0">{img(tr["large"], l)}</div></div></section>
 <section class="b"><div class="l"><h2>{t("autres", l)}</h2>{liste(l, ["traduction"])}</div></section>
 <section class="b ard"><div class="l deux"><div><h2>{t("inst_titre", l)}</h2><p>{t("inst", l)}</p><div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a></div><p class="n">{EXE_NOTE[l]}</p></div>
@@ -239,6 +240,35 @@ def page_inscription(l):
 
 
 NOMS_PARLEES = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "ru": "Русский", "it": "Italiano", "pt": "Português"}
+
+
+# Mise en avant de la recherche de guilde sur l'accueil.
+TA = {
+    "nouveau": ("Nouveau", "New", "Neu", "Novedad", "Новое", "Novità", "Novidade"),
+    "titre": ("Trouvez votre guilde", "Find your guild", "Findet Eure Gilde", "Encuentra tu hermandad", "Найдите свою гильдию", "Trova la tua gilda", "Encontre sua guilda"),
+    "texte": ("La recherche de guilde rassemble les guildes de Conquest of Azeroth qui recrutent, dans toutes les langues. Filtrez par faction, langue et style de jeu, puis contactez leur recruteur.",
+              "Guild search brings together the Conquest of Azeroth guilds that are recruiting, in every language. Filter by faction, language and play style, then contact their recruiter.",
+              "Die Gildensuche sammelt die Gilden von Conquest of Azeroth, die Mitglieder suchen, in allen Sprachen. Filtert nach Fraktion, Sprache und Spielstil und schreibt dann ihren Rekrutierer an.",
+              "La búsqueda de hermandad reúne las hermandades de Conquest of Azeroth que reclutan, en todos los idiomas. Filtra por facción, idioma y estilo de juego y contacta con su reclutador.",
+              "Поиск гильдии собирает гильдии Conquest of Azeroth, которые набирают игроков, на всех языках. Фильтруйте по фракции, языку и стилю игры и пишите рекрутеру.",
+              "La ricerca di gilde riunisce le gilde di Conquest of Azeroth che reclutano, in tutte le lingue. Filtra per fazione, lingua e stile di gioco, poi contatta il reclutatore.",
+              "A busca de guildas reúne as guildas do Conquest of Azeroth que estão recrutando, em todos os idiomas. Filtre por facção, idioma e estilo de jogo e fale com o recrutador."),
+    "p1": ("Filtres combinables : JcJ, raids, jeu de rôle, détente…", "Combine filters: PvP, raids, roleplay, casual…", "Kombinierbare Filter: PvP, Schlachtzüge, Rollenspiel, entspannt…", "Filtros combinables: JcJ, bandas, rol, relajado…", "Сочетаемые фильтры: PvP, рейды, ролевая игра, без напряга…", "Filtri combinabili: PvP, incursioni, gioco di ruolo, rilassato…", "Filtros combináveis: PvP, raides, roleplay, casual…"),
+    "p2": ("Chaque guilde avec son blason, sa présentation et son Discord", "Every guild with its emblem, description and Discord", "Jede Gilde mit Wappen, Beschreibung und Discord", "Cada hermandad con su emblema, su presentación y su Discord", "У каждой гильдии — герб, описание и Discord", "Ogni gilda con il suo stemma, la presentazione e il Discord", "Cada guilda com seu brasão, sua apresentação e seu Discord"),
+    "p3": ("Aussi dans le lanceur CoA Translate", "Also in the CoA Translate launcher", "Auch im CoA-Translate-Starter", "También en el lanzador de CoA Translate", "Также в лаунчере CoA Translate", "Anche nel launcher di CoA Translate", "Também no lançador do CoA Translate"),
+    "chercher": ("Chercher une guilde", "Find a guild", "Gilde suchen", "Buscar hermandad", "Найти гильдию", "Cerca una gilda", "Buscar guilda"),
+}
+
+
+def vitrine_guildes(l):
+    a = lambda k: escape(TA[k][l])
+    g = lambda k: escape(TG[k][l])
+    puces = "".join(f'<span class="{"on" if i in (1, 3) else ""}">{g("s_" + s)}</span>' for i, s in enumerate(("pve", "pvp", "rp", "raid", "detente")))
+    cartes = "".join(f'<div class="mc {c}"><i></i><div><b style="width:{w}%"></b><u></u><u style="width:{v}%"></u></div></div>' for c, w, v in (("al", 62, 80), ("ho", 48, 66), ("nz", 70, 54)))
+    return f'''<section class="b vitrine"><div class="l"><div class="vt"><span class="badge">{a("nouveau")}</span><h2>{a("titre")}</h2><p>{a("texte")}</p>
+<ul class="coches">{"".join(f"<li>{a(k)}</li>" for k in ("p1", "p2", "p3"))}</ul>
+<div class="bt"><a class="btn" href="{url(GUILDE, l)}">{a("chercher")}</a><a class="btn s" href="{url(INSCRIPTION, l)}">{g("inscrire")}</a></div></div>
+<a class="maquette" href="{url(GUILDE, l)}" aria-hidden="true" tabindex="-1"><div class="mf">{puces}</div>{cartes}</a></div></section>'''
 
 
 def page_guildes(l):
