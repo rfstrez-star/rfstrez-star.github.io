@@ -61,3 +61,15 @@ h1,h2,h3{overflow-wrap:break-word}
 .lang summary{list-style:none;display:flex;align-items:center;gap:.45rem}.lang summary::-webkit-details-marker{display:none}.lang summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}.lang[open] summary{color:var(--jade);border-color:var(--jade)}.addons ul{min-width:15rem}header.site .outils nav{display:block}
 .outils .compte,.outils summary{padding:.45rem .8rem;line-height:1.4;font-size:1rem;box-sizing:border-box}.compte span{max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:560px){header.site .outils{margin-left:0;width:100%;gap:.4rem}header.site .outils nav{order:0;width:auto}.outils .compte,.outils summary{padding:.4rem .6rem;font-size:.95rem}.compte span{max-width:7rem}}
+.outils .rub{color:var(--doux);text-decoration:none;border:1px solid var(--trait);padding:.45rem .8rem;line-height:1.4;font-size:1rem}.outils .rub:hover,.outils .rub[aria-current]{color:var(--jade);border-color:var(--jade)}
+.guildes .i{font-size:1.2rem;color:var(--doux);margin-top:1rem}.filtres{display:grid;gap:.7rem;margin-top:2.2rem}
+.filtre{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.filtre span{color:var(--doux);min-width:8.5rem;font-size:1rem}
+.filtre button{font:inherit;font-size:.98rem;color:var(--texte);background:var(--ardoise);border:1px solid var(--trait);padding:.25rem .8rem;cursor:pointer}.filtre button:hover{border-color:var(--jade)}.filtre button[aria-pressed=true]{border-color:var(--jade);color:var(--jade);background:#123a33}
+.compteur{color:var(--doux);font-size:1rem;margin-top:1.6rem;min-height:1.5em}
+.cartes-guildes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.8rem}.cartes-guildes .vide{grid-column:1/-1;color:var(--doux);border:1px dashed var(--trait);padding:1.5rem;text-align:center;max-width:none}
+.guilde{background:var(--ardoise);border:1px solid var(--trait);border-left:4px solid var(--jade);padding:1rem 1.2rem;display:grid;gap:.7rem;align-content:start}.guilde.f-alliance{border-left-color:#4a8fe0}.guilde.f-horde{border-left-color:#e2575d}
+.guilde .tete{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.guilde h2{font-size:1.4rem}.guilde .fac{color:var(--doux);font-size:.95rem;white-space:nowrap}
+.guilde .puces{display:flex;flex-wrap:wrap;gap:.35rem}.guilde .puces span{font-size:.9rem;border:1px solid var(--trait);padding:.1rem .55rem}.guilde .puces .lg{border-color:var(--or);color:var(--or)}
+.guilde .desc{color:var(--doux);white-space:pre-line}.guilde .pied{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;font-size:1rem}.guilde .discord{border:1px solid var(--jade);padding:.2rem .8rem;text-decoration:none}
+@media(max-width:860px){.cartes-guildes{grid-template-columns:minmax(0,1fr)}.filtre span{min-width:100%}}
+@media(max-width:560px){.outils .rub{padding:.4rem .6rem;font-size:.95rem}}

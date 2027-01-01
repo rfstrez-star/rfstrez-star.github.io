@@ -21,3 +21,50 @@ try {
   const nom = localStorage.getItem("strez_jeton") && localStorage.getItem("strez_nom");
   if (compte && nom) { compte.querySelector("span").textContent = nom; compte.classList.add("connecte"); }
 } catch {}
+
+// Recherche de guilde : liste des guildes validées, filtrée par faction, langue et style (comme dans le lanceur).
+const zone = document.querySelector("[data-guildes]");
+if (zone) {
+  const T = JSON.parse(zone.dataset.textes);
+  const filtres = { faction: "", langue: "", style: "" };
+  const compteur = document.querySelector(".compteur");
+  let toutes = [];
+  const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
+  const garde = (g) => (!filtres.faction || g.faction === filtres.faction || g.faction === "deux")
+    && (!filtres.langue || g.langue === filtres.langue)
+    && (!filtres.style || (g.styles || []).includes(filtres.style));
+  const afficher = () => {
+    const vues = toutes.filter(garde);
+    zone.replaceChildren();
+    compteur.textContent = toutes.length ? T.n.replace("{a}", vues.length).replace("{b}", toutes.length) : "";
+    if (!vues.length) { zone.append(el("p", "vide", T.aucune)); return; }
+    for (const g of vues) {
+      const c = el("article", "guilde f-" + g.faction);
+      const tete = el("div", "tete");
+      tete.append(el("h2", null, g.nom), el("span", "fac", g.faction === "deux" ? T.deux : g.faction === "horde" ? "Horde" : "Alliance"));
+      const puces = el("div", "puces");
+      puces.append(el("span", "lg", T.langues[g.langue] || g.langue));
+      for (const s of g.styles || []) puces.append(el("span", null, T.styles[s] || s));
+      c.append(tete, puces);
+      if (g.description) c.append(el("p", "desc", g.description));
+      const pied = el("div", "pied");
+      if (g.recruteur) { const p = el("p", null, T.contact + " : "); p.append(el("b", null, g.recruteur)); pied.append(p); }
+      if (/^https:\/\/(discord\.gg|discord\.com\/invite)\//.test(g.discord || "")) {
+        const a = el("a", "discord", "Discord"); a.href = g.discord; a.target = "_blank"; a.rel = "noopener nofollow"; pied.append(a);
+      }
+      c.append(pied);
+      zone.append(c);
+    }
+  };
+  document.querySelectorAll(".filtre button").forEach((b) => b.addEventListener("click", () => {
+    filtres[b.dataset.f] = b.dataset.v;
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    afficher();
+  }));
+  fetch(zone.dataset.guildes).then((r) => r.ok ? r.json() : Promise.reject())
+    .then((d) => {
+      toutes = (d.guildes || []).map((g) => ({ ...g, styles: Array.isArray(g.styles) ? g.styles : String(g.styles || "").split(",").filter(Boolean) }));
+      afficher();
+    })
+    .catch(() => zone.replaceChildren(el("p", "vide", T.erreur)));
+}

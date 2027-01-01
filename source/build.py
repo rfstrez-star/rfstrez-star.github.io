@@ -127,20 +127,81 @@ def page_addon(a, l):
 <section class="b"><div class="l"><h2>{t("autres", l)}</h2>{liste(l, [a["id"]])}</div></section>{contact(l)}'''
 
 
+# Recherche de guilde : page qui affiche les guildes inscrites (même liste que dans le lanceur).
+SERVICE_GUILDES = "https://coa-guildes.cartoparcours.workers.dev"
+GUILDE = {
+    "id": "guildes",
+    "slug": ("guildes", "guilds", "gilden", "hermandades", "gildii", "gilde", "guildas"),
+    "nom": ("Guildes", "Guilds", "Gilden", "Hermandades", "Гильдии", "Gilde", "Guildas"),
+    "titre": ("Recherche de guilde sur Conquest of Azeroth", "Find a guild on Conquest of Azeroth", "Gildensuche für Conquest of Azeroth", "Buscar hermandad en Conquest of Azeroth", "Поиск гильдии на Conquest of Azeroth", "Cerca una gilda su Conquest of Azeroth", "Buscar guilda no Conquest of Azeroth"),
+    "meta": ("Trouvez une guilde sur Conquest of Azeroth (Ascension) : filtrez par faction, langue et style de jeu, puis contactez son recruteur.",
+             "Find a guild on Conquest of Azeroth (Ascension): filter by faction, language and play style, then contact its recruiter.",
+             "Findet eine Gilde auf Conquest of Azeroth (Ascension): nach Fraktion, Sprache und Spielstil filtern und den Rekrutierer anschreiben.",
+             "Encuentra una hermandad en Conquest of Azeroth (Ascension): filtra por facción, idioma y estilo de juego y contacta con su reclutador.",
+             "Найдите гильдию на Conquest of Azeroth (Ascension): фильтр по фракции, языку и стилю игры, затем напишите рекрутеру.",
+             "Trova una gilda su Conquest of Azeroth (Ascension): filtra per fazione, lingua e stile di gioco, poi contatta il reclutatore.",
+             "Encontre uma guilda no Conquest of Azeroth (Ascension): filtre por facção, idioma e estilo de jogo e fale com o recrutador."),
+}
+TG = {
+    "intro": ("Les guildes s'inscrivent elles-mêmes avec le formulaire ; chaque inscription est vérifiée avant d'apparaître ici et dans le lanceur CoA Translate.",
+              "Guilds register themselves with the form; every entry is checked before it appears here and in the CoA Translate launcher.",
+              "Gilden tragen sich selbst über das Formular ein; jeder Eintrag wird geprüft, bevor er hier und im CoA-Translate-Starter erscheint.",
+              "Las hermandades se inscriben ellas mismas con el formulario; cada inscripción se revisa antes de aparecer aquí y en el lanzador de CoA Translate.",
+              "Гильдии сами добавляют себя через форму; каждая заявка проверяется, прежде чем появится здесь и в лаунчере CoA Translate.",
+              "Le gilde si iscrivono da sole con il modulo; ogni iscrizione viene verificata prima di apparire qui e nel launcher di CoA Translate.",
+              "As guildas se inscrevem pelo formulário; cada inscrição é verificada antes de aparecer aqui e no lançador do CoA Translate."),
+    "faction": ("Faction", "Faction", "Fraktion", "Facción", "Фракция", "Fazione", "Facção"),
+    "langue": ("Langue parlée", "Language", "Sprache", "Idioma", "Язык", "Lingua", "Idioma"),
+    "style": ("Style de jeu", "Play style", "Spielstil", "Estilo de juego", "Стиль игры", "Stile di gioco", "Estilo de jogo"),
+    "toutes": ("Toutes", "All", "Alle", "Todas", "Все", "Tutte", "Todas"),
+    "deux": ("Les deux factions", "Both factions", "Beide Fraktionen", "Ambas facciones", "Обе фракции", "Entrambe le fazioni", "Ambas as facções"),
+    "s_pve": ("JcE", "PvE", "PvE", "JcE", "PvE", "PvE", "PvE"),
+    "s_pvp": ("JcJ", "PvP", "PvP", "JcJ", "PvP", "PvP", "PvP"),
+    "s_rp": ("Jeu de rôle", "Roleplay", "Rollenspiel", "Rol", "Ролевая игра", "Gioco di ruolo", "Roleplay"),
+    "s_raid": ("Raids", "Raids", "Schlachtzüge", "Bandas", "Рейды", "Incursioni", "Raides"),
+    "s_detente": ("Détente", "Casual", "Entspannt", "Relajado", "Без напряга", "Rilassato", "Casual"),
+    "s_hardcore": ("Hardcore", "Hardcore", "Hardcore", "Hardcore", "Хардкор", "Hardcore", "Hardcore"),
+    "contact": ("Contact en jeu", "In-game contact", "Kontakt im Spiel", "Contacto en el juego", "Связь в игре", "Contatto in gioco", "Contato no jogo"),
+    "aucune": ("Aucune guilde ne correspond pour l'instant. Inscrivez la vôtre !", "No matching guild yet. Register yours!", "Noch keine passende Gilde. Tragt Eure ein!", "Aún no hay ninguna hermandad que coincida. ¡Inscribe la tuya!", "Пока нет подходящих гильдий. Добавьте свою!", "Ancora nessuna gilda corrispondente. Iscrivi la tua!", "Nenhuma guilda corresponde por enquanto. Inscreva a sua!"),
+    "charge": ("Chargement des guildes…", "Loading guilds…", "Gilden werden geladen…", "Cargando hermandades…", "Загрузка гильдий…", "Caricamento delle gilde…", "Carregando guildas…"),
+    "erreur": ("La liste des guildes ne répond pas. Réessayez dans un instant.", "The guild list is not responding. Try again in a moment.", "Die Gildenliste antwortet nicht. Versucht es gleich noch einmal.", "La lista de hermandades no responde. Inténtalo de nuevo en un momento.", "Список гильдий не отвечает. Попробуйте чуть позже.", "L'elenco delle gilde non risponde. Riprova tra poco.", "A lista de guildas não está respondendo. Tente novamente em instantes."),
+    "n": ("{a} guilde(s) affichée(s) sur {b}", "{a} of {b} guilds shown", "{a} von {b} Gilden angezeigt", "{a} de {b} hermandades mostradas", "Показано гильдий: {a} из {b}", "{a} gilde mostrate su {b}", "{a} de {b} guildas exibidas"),
+    "inscrire": ("Inscrire ma guilde", "Register my guild", "Meine Gilde eintragen", "Inscribir mi hermandad", "Добавить мою гильдию", "Iscrivi la mia gilda", "Inscrever minha guilda"),
+}
+NOMS_PARLEES = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "ru": "Русский", "it": "Italiano", "pt": "Português"}
+
+
+def page_guildes(l):
+    g = lambda k: TG[k][l]
+    puce = lambda filtre, v, texte, actif=False: f'<button type="button" data-f="{filtre}" data-v="{v}"{" aria-pressed=true" if actif else " aria-pressed=false"}>{escape(texte)}</button>'
+    ligne = lambda filtre, titre, choix: f'<div class="filtre"><span>{escape(titre)}</span>{puce(filtre, "", g("toutes"), True)}{"".join(puce(filtre, v, x) for v, x in choix)}</div>'
+    styles = ("pve", "pvp", "rp", "raid", "detente", "hardcore")
+    js = {"deux": g("deux"), "contact": g("contact"), "aucune": g("aucune"), "erreur": g("erreur"), "n": g("n"),
+          "styles": {s: g("s_" + s) for s in styles}, "langues": NOMS_PARLEES}
+    form = f'{SERVICE_GUILDES}/formulaire?l={LG[l]}'
+    return f'''<section class="b accueil"><div class="l guildes"><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> › {GUILDE["nom"][l]}</p>
+<h1>{GUILDE["titre"][l]}</h1><p class="i">{escape(g("intro"))}</p>
+<div class="bt"><a class="btn" href="{form}" target="_blank" rel="noopener">{escape(g("inscrire"))}</a></div>
+<div class="filtres">{ligne("faction", g("faction"), [("alliance", "Alliance"), ("horde", "Horde")])}{ligne("langue", g("langue"), list(NOMS_PARLEES.items()))}{ligne("style", g("style"), [(s, g("s_" + s)) for s in styles])}</div>
+<p class="compteur" aria-live="polite"></p>
+<div class="cartes-guildes" data-guildes="{SERVICE_GUILDES}/guildes" data-textes="{escape(json.dumps(js, ensure_ascii=False))}"><p class="vide">{escape(g("charge"))}</p></div>
+</div></section>'''
+
+
 def entete(a, l):
     nav = f'<details class="lang addons"><summary>{t("addons", l)}</summary><ul>' + "".join(f'<li><a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a></li>' for x in ADDONS) + "</ul></details>"
     marque = t("site", l).replace("Strez", "<i>Strez</i>")
     menu = f'<details class="lang"><summary aria-label="{t("langues", l)} : {NOMS[l]}">{LG[l].upper()}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
     compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
-    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
+    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><a class="rub" href="{url(GUILDE, l)}"{" aria-current=page" if a is GUILDE else ""}>{GUILDE["nom"][l]}</a><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
 
 
 def pied(l):
-    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{GH.rstrip("/")}">GitHub</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
 
 
 def corps(a, l):
-    return entete(a, l) + '<main id="contenu">' + (page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
+    return entete(a, l) + '<main id="contenu">' + (page_guildes(l) if a is GUILDE else page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
 
 
 def donnees(a, l):
@@ -148,6 +209,10 @@ def donnees(a, l):
     if not a:
         d = {"@type": "WebSite", "name": t("site", l), "url": u, "inLanguage": LG[l], "description": t("home_meta", l)}
         return {"@context": "https://schema.org", **d}
+    if a is GUILDE:
+        return {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": a["titre"][l], "url": u, "description": a["meta"][l], "inLanguage": LG[l]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
+                {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}]}
     app = {"@type": "SoftwareApplication", "name": a["nom"][l] + " by Strez", "url": u, "description": a["meta"][l], "inLanguage": LG[l],
            "applicationCategory": "GameApplication", "operatingSystem": "Windows", "downloadUrl": a["tel"][0][0],
            "author": {"@type": "Person", "name": "Strez"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
@@ -165,7 +230,7 @@ VERSION_JS = hashlib.sha256((ICI / "site.js").read_bytes()).hexdigest()[:8]
 def html(a, l):
     titre, meta = (a["titre"][l], a["meta"][l]) if a else (t("home_titre", l), t("home_meta", l))
     u = BASE + chemin(a, l)
-    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a else "accueil"}.jpg'
+    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a and a is not GUILDE else "accueil"}.jpg'
     alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{chemin(a, i)}">\n' for h, i in [*((LG[i], i) for i in TOUTES), ("x-default", 1)])
     return f'''<!DOCTYPE html>
 <html lang="{LG[l]}">
@@ -208,7 +273,7 @@ def site():
     plan = RACINE / "sitemap.xml"
     dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", plan.read_text("utf8"))) if plan.exists() else {}
     for l in TOUTES:
-        for a in [None, *ADDONS]:
+        for a in [None, *ADDONS, GUILDE]:
             f = RACINE / chemin(a, l).strip("/") / "index.html"
             f.parent.mkdir(parents=True, exist_ok=True)
             page, u = html(a, l), BASE + chemin(a, l)
