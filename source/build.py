@@ -131,7 +131,7 @@ def entete(a, l):
     nav = f'<details class="lang addons"><summary>{t("addons", l)}</summary><ul>' + "".join(f'<li><a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a></li>' for x in ADDONS) + "</ul></details>"
     marque = t("site", l).replace("Strez", "<i>Strez</i>")
     menu = f'<details class="lang"><summary aria-label="{t("langues", l)} : {NOMS[l]}">{LG[l].upper()}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
-    compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
+    compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
     return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
 
 
@@ -155,6 +155,11 @@ def donnees(a, l):
         {"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
         {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}
     return {"@context": "https://schema.org", "@graph": [app, fil]}
+
+
+import hashlib
+VERSION_CSS = hashlib.sha256((ICI / "style.css").read_bytes()).hexdigest()[:8]
+VERSION_JS = hashlib.sha256((ICI / "site.js").read_bytes()).hexdigest()[:8]
 
 
 def html(a, l):
@@ -184,14 +189,14 @@ def html(a, l):
 <meta name="theme-color" content="#1a2430">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/polices/philosopher-{"cyrillic" if LG[l] == "ru" else "latin"}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={VERSION_CSS}">
 <script type="application/ld+json">{json.dumps(donnees(a, l), ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="saut" href="#contenu">{t("aller", l)}</a>
 {symboles(LG[l])}
 {corps(a, l)}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={VERSION_JS}" defer></script>
 </body>
 </html>
 '''
@@ -218,7 +223,11 @@ def site():
         shutil.copy(ICI / "espace" / n, RACINE / "assets" / n)
     for n in ("compte", "backoffice"):
         (RACINE / n).mkdir(exist_ok=True)
-        shutil.copy(ICI / "espace" / (n + ".html"), RACINE / n / "index.html")
+        v = {f: hashlib.sha256((ICI / d / f).read_bytes()).hexdigest()[:8] for d, f in (("", "style.css"), ("espace", "espace.css"), ("espace", "espace.js"))}
+        page = (ICI / "espace" / (n + ".html")).read_text("utf8")
+        for f, h in v.items():
+            page = page.replace(f'/assets/{f}"', f'/assets/{f}?v={h}"')
+        (RACINE / n / "index.html").write_text(page, "utf8")
     from dessins import GLYPHES
     s = symboles()
     un = s.split('<symbol id="m-codex" viewBox="0 0 64 64">')[1].split("</symbol>")[0]
