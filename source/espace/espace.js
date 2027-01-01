@@ -32,7 +32,8 @@
   // ------------------------------------------------------------ Connexion
   const ERREURS = { identifiants: "Identifiant ou mot de passe incorrect.", trop: "Trop d'essais. Réessayez dans 15 minutes.",
     ancien: "L'ancien mot de passe est incorrect.", court: "Le nouveau mot de passe doit faire au moins 10 caractères.",
-    champs: "Vérifiez les champs (identifiant de 3 à 24 caractères, mot de passe d'au moins 10).", existe: "Cet identifiant existe déjà." };
+    champs: "Vérifiez les champs (identifiant de 3 à 24 caractères, mot de passe d'au moins 10).", existe: "Cet identifiant est déjà pris. Choisissez-en un autre.",
+    tropcomptes: "Trop de comptes créés depuis votre connexion aujourd'hui. Réessayez demain.", email: "Cette adresse e-mail n'est pas valide." };
   const texteErreur = (e) => ERREURS[e.code] || "Le service ne répond pas, réessayez dans un instant.";
 
   $("#f-connexion")?.addEventListener("submit", async (ev) => {
@@ -45,6 +46,22 @@
       f.reset();
       afficher(r.compte);
     } catch (e) { message($("#m-connexion"), texteErreur(e), true); }
+  });
+  $("#f-creer")?.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    if (f.motdepasse.value !== f.confirme.value) return message($("#m-creer"), "Les deux mots de passe ne sont pas identiques.", true);
+    const b = f.querySelector("button"); b.disabled = true;
+    try {
+      const r = await appel("/creer", { identifiant: f.identifiant.value.trim(), motdepasse: f.motdepasse.value, email: f.email.value.trim(), site: f.site.value });
+      jeton = r.jeton;
+      try { localStorage.setItem("strez_jeton", jeton); } catch { }
+      f.reset(); message($("#m-creer"), "");
+      afficher(r.compte);
+      message($("#m-bienvenue"), "Bienvenue ! Votre compte est créé. Complétez votre fiche ci-dessous, puis enregistrez.");
+      $("#f-profil")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) { message($("#m-creer"), texteErreur(e), true); }
+    b.disabled = false;
   });
   $("#b-deconnexion")?.addEventListener("click", () => deconnecter());
   $("#f-motdepasse")?.addEventListener("submit", async (ev) => {

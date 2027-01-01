@@ -54,3 +54,6 @@
 .galerie.seule{grid-template-columns:minmax(0,420px)}
 @media(max-width:760px){.profil{grid-template-columns:minmax(0,1fr)}.col-fiche{position:static}}
 .compte .mini{width:1.35rem;height:1.35rem;border-radius:50%;object-fit:cover;border:2px solid var(--c,#35d0a5)}
+.accueil-compte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:0 0 1.2rem}.accueil-compte .carte{margin:0}.accueil-compte.cache{display:none}
+.carte.nouveau{border-color:#2a9c7f;background:linear-gradient(180deg,#173130,#1a2430)}.esp .piege{position:absolute;left:-9999px}
+@media(max-width:760px){.accueil-compte{grid-template-columns:minmax(0,1fr)}}

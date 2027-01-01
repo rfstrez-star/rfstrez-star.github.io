@@ -6,12 +6,24 @@
 <!--ENTETE-->
 <main class="esp">
 <h1>Espace <span>membre</span></h1><p class="sous">Votre compte sur le site des addons de Strez.</p>
-<section class="carte" data-deconnecte>
+<div class="accueil-compte" data-deconnecte>
+<section class="carte">
 <h2>Connexion</h2>
 <form id="f-connexion"><label for="c-id">Identifiant</label><input id="c-id" name="identifiant" autocomplete="username" required>
 <label for="c-mdp">Mot de passe</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
 <button type="submit">Se connecter</button></form><div id="m-connexion"></div>
 </section>
+<section class="carte nouveau">
+<h2>Créer un compte</h2>
+<p class="aide">Gratuit. Créez votre fiche de joueur, choisissez un avatar et apparaissez dans la page des membres si vous le souhaitez.</p>
+<form id="f-creer"><label for="n-id">Identifiant <small>(3 à 24 caractères : lettres, chiffres, . _ -)</small></label><input id="n-id" name="identifiant" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]{3,24}" required>
+<label for="n-mdp">Mot de passe <small>(10 caractères minimum)</small></label><input id="n-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mdp2">Mot de passe, encore une fois</label><input id="n-mdp2" name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mail">Adresse e-mail <small>(facultative, jamais affichée)</small></label><input id="n-mail" name="email" type="email" maxlength="120" autocomplete="email">
+<label class="piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<button type="submit">Créer mon compte</button></form><div id="m-creer"></div>
+</section>
+</div>
 <section class="carte" data-connecte>
 <div class="entete"><div><h2 style="margin:0">Mon compte</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Se déconnecter</button></div>
 <p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
@@ -24,7 +36,7 @@
 <p class="lienpublic" id="lien-public"></p>
 </div>
 <form id="f-profil" class="carte">
-<h2>Mon profil</h2>
+<h2>Mon profil</h2><div id="m-bienvenue"></div>
 <fieldset><legend>Identité</legend>
 <div class="avatar-choix"><div class="avatar-zone" id="avatar-zone"></div>
 <div><label class="bouton-fichier">Choisir un avatar<input type="file" name="fichier" accept="image/jpeg,image/png,image/webp"></label>
