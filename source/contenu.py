@@ -373,6 +373,7 @@ UI = dict(
            ("Falta", "Aguante", "Fuerza", "Espíritu", "Armadura"), ("Нет", "Выносл.", "Сила", "Дух", "Броня"), ("Manca", "Tempra", "Forza", "Spirito", "Armatura"), ("Falta", "Vigor", "Força", "Espírito", "Armadura")),
     contact=("Une question, un bug, une idée ?", "A question, a bug, an idea?"),
     contact_txt=("Écrivez en français ou en anglais.", "Write in English or French."),
+    espace=("Espace membre", "Member area"),
     legal=("Addons gratuits et non officiels, sans lien avec Blizzard Entertainment ni avec l'équipe d'Ascension. World of Warcraft et Warcraft sont des marques de Blizzard Entertainment.",
            "Free, unofficial addons, not affiliated with Blizzard Entertainment or the Ascension team. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment."),
     aller=("Aller au contenu", "Skip to content"), accueil=("Accueil", "Home"),

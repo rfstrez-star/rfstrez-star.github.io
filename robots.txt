@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /source/
+Disallow: /compte/
+Disallow: /backoffice/
 
 Sitemap: https://rfstrez-star.github.io/sitemap.xml

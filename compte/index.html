@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mon compte — Addons CoA by Strez</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/espace.css">
+</head><body><main class="esp">
+<p><a href="/">← Addons CoA by Strez</a></p>
+<h1>Espace <span>membre</span></h1><p class="sous">Votre compte sur le site des addons de Strez.</p>
+<section class="carte" data-deconnecte>
+<h2>Connexion</h2>
+<form id="f-connexion"><label for="c-id">Identifiant</label><input id="c-id" name="identifiant" autocomplete="username" required>
+<label for="c-mdp">Mot de passe</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
+<button type="submit">Se connecter</button></form><div id="m-connexion"></div>
+</section>
+<section class="carte" data-connecte>
+<div class="entete"><div><h2 style="margin:0">Mon compte</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Se déconnecter</button></div>
+<p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
+</section>
+<section class="carte" data-connecte>
+<h2>Changer de mot de passe</h2>
+<form id="f-motdepasse"><label>Mot de passe actuel</label><input name="ancien" type="password" autocomplete="current-password" required>
+<label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">Changer</button></form><div id="m-motdepasse"></div>
+</section>
+</main><script src="/assets/espace.js" defer></script></body></html>

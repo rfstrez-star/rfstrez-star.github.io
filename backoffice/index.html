@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Back-office — Addons CoA by Strez</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/espace.css">
+</head><body><main class="esp">
+<p><a href="/">← Addons CoA by Strez</a></p>
+<div class="entete"><div><h1>Back-<span>office</span></h1><p class="sous" id="qui"></p></div><p data-connecte><a href="/compte/">Mon compte</a></p></div>
+<section class="carte" data-deconnecte>
+<h2>Connexion</h2>
+<form id="f-connexion"><label for="c-id">Identifiant</label><input id="c-id" name="identifiant" autocomplete="username" required>
+<label for="c-mdp">Mot de passe</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
+<button type="submit">Se connecter</button></form><div id="m-connexion"></div>
+</section>
+<section class="carte" data-connecte data-niveau="2" id="bo">
+<nav class="onglets"><button data-onglet="guildes">Inscriptions de guildes (<span id="n-attente">0</span> en attente)</button><button data-onglet="comptes" data-niveau="3">Comptes</button></nav>
+<div data-panneau="guildes">
+<nav class="onglets"><button data-filtre="attente" class="ici">En attente</button><button data-filtre="ok">Validées</button><button data-filtre="refus">Refusées</button><button data-filtre="toutes">Toutes</button></nav>
+<div id="l-guildes"></div>
+</div>
+<div data-panneau="comptes" class="cache">
+<div id="l-comptes"></div>
+<h2 style="margin-top:1.6rem">Créer un compte</h2>
+<form id="f-compte"><label>Identifiant</label><input name="identifiant" required pattern="[A-Za-z0-9_.-]{3,24}">
+<label>E-mail (facultatif)</label><input name="email" type="email">
+<label>Rôle</label><select name="role"><option value="membre">Membre</option><option value="moderateur">Modérateur (gère les inscriptions)</option><option value="admin">Administrateur (tout)</option></select>
+<label>Mot de passe provisoire (10 caractères minimum)</label><input name="motdepasse" minlength="10" required>
+<button type="submit">Créer le compte</button></form><div id="m-compte"></div>
+</div>
+</section>
+<section class="carte" data-connecte data-sous="2"><p id="pasacces" style="margin:0;color:#b3c2ce">Le back-office est réservé aux modérateurs et administrateurs.</p></section>
+</main><script src="/assets/espace.js" defer></script></body></html>

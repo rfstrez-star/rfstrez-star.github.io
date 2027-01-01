@@ -135,7 +135,7 @@ def entete(a, l):
 
 
 def pied(l):
-    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{GH.rstrip("/")}">GitHub</a></nav><p>{t("legal", l)}</p></div></footer>'
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{GH.rstrip("/")}">GitHub</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
 
 
 def corps(a, l):
@@ -212,6 +212,12 @@ def site():
             urls.append((a, l, u, list(dict.fromkeys(re.findall(r'<img src="(/assets/images/[^"]+)"', page)))))
     shutil.copy(ICI / "style.css", RACINE / "assets/style.css")
     shutil.copy(ICI / "site.js", RACINE / "assets/site.js")
+    # Espace membre et back-office (pages fixes, en français, non référencées).
+    for n in ("espace.css", "espace.js"):
+        shutil.copy(ICI / "espace" / n, RACINE / "assets" / n)
+    for n in ("compte", "backoffice"):
+        (RACINE / n).mkdir(exist_ok=True)
+        shutil.copy(ICI / "espace" / (n + ".html"), RACINE / n / "index.html")
     from dessins import GLYPHES
     s = symboles()
     un = s.split('<symbol id="m-codex" viewBox="0 0 64 64">')[1].split("</symbol>")[0]
@@ -221,7 +227,7 @@ def site():
         x += f"<url><loc>{u}</loc><lastmod>{dates[u]}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in TOUTES)
         x += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{chemin(a, 1)}"/>' + "".join(f"<image:image><image:loc>{BASE}{i}</image:loc></image:image>" for i in images) + "</url>\n"
     plan.write_text(x + "</urlset>\n", "utf8")
-    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
+    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\nDisallow: /compte/\nDisallow: /backoffice/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
     (RACINE / ".nojekyll").write_text("")
     (RACINE / "404.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{UI["p404"][0]}</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>
