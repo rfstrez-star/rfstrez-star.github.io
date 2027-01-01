@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fabrique le site. Usage : python3 source/build.py            (pages du site, à la racine du dépôt)
                              python3 source/build.py apercu DIR  (aperçu en une seule page)"""
-import json, shutil, sys
+import json, re, shutil, sys
+from datetime import date
 from html import escape
 from pathlib import Path
 from contenu import *
@@ -197,22 +198,29 @@ def html(a, l):
 
 def site():
     urls = []
+    # Une page garde sa date dans le plan du site tant que son contenu ne change pas.
+    plan = RACINE / "sitemap.xml"
+    dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", plan.read_text("utf8"))) if plan.exists() else {}
     for l in TOUTES:
         for a in [None, *ADDONS]:
             f = RACINE / chemin(a, l).strip("/") / "index.html"
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(html(a, l), "utf8")
-            urls.append((a, l))
+            page, u = html(a, l), BASE + chemin(a, l)
+            if u not in dates or not f.exists() or f.read_text("utf8") != page:
+                dates[u] = date.today().isoformat()
+            f.write_text(page, "utf8")
+            urls.append((a, l, u, list(dict.fromkeys(re.findall(r'<img src="(/assets/images/[^"]+)"', page)))))
     shutil.copy(ICI / "style.css", RACINE / "assets/style.css")
     shutil.copy(ICI / "site.js", RACINE / "assets/site.js")
     from dessins import GLYPHES
     s = symboles()
     un = s.split('<symbol id="m-codex" viewBox="0 0 64 64">')[1].split("</symbol>")[0]
     (RACINE / "favicon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{un}</svg>', "utf8")
-    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    for a, l in urls:
-        x += f"<url><loc>{BASE}{chemin(a, l)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in TOUTES) + "</url>\n"
-    (RACINE / "sitemap.xml").write_text(x + "</urlset>\n", "utf8")
+    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    for a, l, u, images in urls:
+        x += f"<url><loc>{u}</loc><lastmod>{dates[u]}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in TOUTES)
+        x += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{chemin(a, 1)}"/>' + "".join(f"<image:image><image:loc>{BASE}{i}</image:loc></image:image>" for i in images) + "</url>\n"
+    plan.write_text(x + "</urlset>\n", "utf8")
     (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
     (RACINE / ".nojekyll").write_text("")
     (RACINE / "404.html").write_text(f'''<!DOCTYPE html>
