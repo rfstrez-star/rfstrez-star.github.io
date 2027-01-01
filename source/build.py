@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from contenu import *
+from referencement import SEO
 from dessins import medaillon, minimap, symboles
 sys.path.insert(0, str(Path(__file__).resolve().parent / "espace"))
 from textes import T as TE, COMPTE, MEMBRES
@@ -37,6 +38,12 @@ def etendre(o):
 
 
 ADDONS, UI, EXE_NOTE = etendre(ADDONS), etendre(UI), etendre(EXE_NOTE)
+# Titres et descriptions pour les moteurs de recherche : ils remplacent ceux de contenu.py.
+for cle, champs in SEO.items():
+    if cle == "accueil":
+        UI["home_titre"], UI["home_meta"] = champs["titre"], champs["meta"]
+    else:
+        next(a for a in ADDONS if a["id"] == cle).update(champs)
 for c, x in sorted(MANQUE):
     print(f"À traduire dans langues/{c}.json (anglais affiché en attendant) : {x}", file=sys.stderr)
 
@@ -155,7 +162,7 @@ def classes(l):
 
 
 def page_addon(a, l):
-    vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, "")}</figure>'
+    vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, 'fetchpriority="high"')}</figure>'
     bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
     fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)<br>{lien_jeu(l)}</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
     blocs = []
@@ -347,22 +354,42 @@ def corps(a, l):
     return entete(a, l) + '<main id="contenu">' + (page_guildes(l) if a is GUILDE else page_inscription(l) if a is INSCRIPTION else page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
 
 
+def partage(a, l):
+    """Image montrée quand la page est partagée (1200 x 630)."""
+    return f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a and a not in (GUILDE, INSCRIPTION) else "accueil"}.jpg'
+
+
 def donnees(a, l):
-    u = BASE + chemin(a, l)
+    """Données structurées (schema.org) : ce que la page présente, écrit pour les moteurs de recherche."""
+    u, racine = BASE + chemin(a, l), BASE + chemin(None, l)
+    strez = {"@type": "Person", "@id": BASE + "/#strez", "name": "Strez", "url": BASE + "/", "sameAs": [GH.rstrip("/")]}
+    site = {"@type": "WebSite", "@id": BASE + "/#site", "name": "Addons CoA by Strez", "alternateName": ["CoA addons by Strez", "Addons Conquest of Azeroth"],
+            "url": BASE + "/", "inLanguage": list(LG), "publisher": {"@id": BASE + "/#strez"}}
+    titre, meta = (a["titre"][l], a["meta"][l]) if a else (t("home_titre", l), t("home_meta", l))
+    page = {"@type": "WebPage", "@id": u, "url": u, "name": titre, "description": meta, "inLanguage": LG[l],
+            "isPartOf": {"@id": BASE + "/#site"}, "primaryImageOfPage": {"@type": "ImageObject", "url": partage(a, l), "width": 1200, "height": 630}}
+    g = [site, strez, page]
     if not a:
-        d = {"@type": "WebSite", "name": t("site", l), "url": u, "inLanguage": LG[l], "description": t("home_meta", l)}
-        return {"@context": "https://schema.org", **d}
-    if a in (GUILDE, INSCRIPTION):
-        return {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": a["titre"][l], "url": u, "description": a["meta"][l], "inLanguage": LG[l]},
-            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
-                {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}]}
-    app = {"@type": "SoftwareApplication", "name": a["nom"][l] + " by Strez", "url": u, "description": a["meta"][l], "inLanguage": LG[l],
-           "applicationCategory": "GameApplication", "operatingSystem": "Windows", "downloadUrl": a["tel"][0][0],
-           "author": {"@type": "Person", "name": "Strez"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
-    fil = {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
-        {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}
-    return {"@context": "https://schema.org", "@graph": [app, fil]}
+        page["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(ADDONS), "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": x["nom"][l], "url": BASE + chemin(x, l)} for n, x in enumerate(ADDONS, 1)]}
+        return {"@context": "https://schema.org", "@graph": g}
+    etapes_fil = [(t("accueil", l), racine)] + ([(GUILDE["nom"][l], BASE + chemin(GUILDE, l))] if a is INSCRIPTION else [])
+    etapes_fil.append((TG["inscrire"][l] if a is INSCRIPTION else a["nom"][l], u))
+    page["breadcrumb"] = {"@id": u + "#fil"}
+    g.append({"@type": "BreadcrumbList", "@id": u + "#fil", "itemListElement": [{"@type": "ListItem", "position": n, "name": x, "item": y} for n, (x, y) in enumerate(etapes_fil, 1)]})
+    if a not in (GUILDE, INSCRIPTION):
+        page["mainEntity"] = {"@id": u + "#addon"}
+        app = {"@type": "SoftwareApplication", "@id": u + "#addon", "name": a["nom"][l] + " by Strez", "url": u, "description": meta, "inLanguage": LG[l],
+               "applicationCategory": "GameApplication", "operatingSystem": "Windows", "softwareRequirements": "World of Warcraft 3.3.5a (Ascension, Conquest of Azeroth)",
+               "featureList": [re.sub("<[^>]+>", "", x[l]) for x, _ in a["points"]], "downloadUrl": a["tel"][0][0], "image": partage(a, l), "sameAs": a["depot"],
+               "isAccessibleForFree": True, "author": {"@id": BASE + "/#strez"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+        vue = a.get("large") or a.get("image") or a.get("vue2")
+        if vue:
+            n = vue[0] if isinstance(vue[0], str) else vue[0][l]
+            if n:
+                app["screenshot"] = {"@type": "ImageObject", "url": f"{BASE}/assets/images/{n}.webp", "width": vue[1], "height": vue[2], "caption": vue[3][l]}
+        g.append(app)
+    return {"@context": "https://schema.org", "@graph": g}
 
 
 import hashlib
@@ -373,7 +400,8 @@ VERSION_JS = hashlib.sha256((ICI / "site.js").read_bytes()).hexdigest()[:8]
 def html(a, l):
     titre, meta = (a["titre"][l], a["meta"][l]) if a else (t("home_titre", l), t("home_meta", l))
     u = BASE + chemin(a, l)
-    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a and a not in (GUILDE, INSCRIPTION) else "accueil"}.jpg'
+    og, ecriture = partage(a, l), "cyrillic" if LG[l] == "ru" else "latin"
+    autres = "".join(f'<meta property="og:locale:alternate" content="{OG[i]}">\n' for i in TOUTES if i != l)
     alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{chemin(a, i)}">\n' for h, i in [*((LG[i], i) for i in TOUTES), ("x-default", 1)])
     return f'''<!DOCTYPE html>
 <html lang="{LG[l]}">
@@ -382,6 +410,7 @@ def html(a, l):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(meta)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="google-site-verification" content="{GOOGLE}">
 <link rel="canonical" href="{u}">
 {alt}<meta property="og:type" content="website">
@@ -390,13 +419,19 @@ def html(a, l):
 <meta property="og:description" content="{escape(meta)}">
 <meta property="og:url" content="{u}">
 <meta property="og:locale" content="{OG[l]}">
-<meta property="og:image" content="{og}">
+{autres}<meta property="og:image" content="{og}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{escape(titre)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a2430">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/polices/philosopher-{"cyrillic" if LG[l] == "ru" else "latin"}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="/assets/icones/icone-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/polices/philosopher-{ecriture}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/polices/alegreya-sans-{ecriture}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={VERSION_CSS}">
 <script type="application/ld+json">{json.dumps(donnees(a, l), ensure_ascii=False)}</script>
 </head>
@@ -464,8 +499,10 @@ def site():
         x += f"<url><loc>{u}</loc><lastmod>{dates[u]}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in TOUTES)
         x += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{chemin(a, 1)}"/>' + "".join(f"<image:image><image:loc>{BASE}{i}</image:loc></image:image>" for i in images) + "</url>\n"
     plan.write_text(x + "</urlset>\n", "utf8")
-    interdits = "".join(f"Disallow: {chemin(COMPTE, l)}\n" for l in TOUTES)
-    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n{interdits}Disallow: /backoffice/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
+    # Les pages de compte ne sont pas bloquées ici : elles portent « noindex », que Google doit pouvoir lire pour les écarter.
+    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
+    (RACINE / "site.webmanifest").write_text(json.dumps({"name": "Addons CoA by Strez", "short_name": "Addons CoA", "start_url": "/", "display": "browser",
+        "background_color": "#0e131b", "theme_color": "#1a2430", "icons": [{"src": f"/assets/icones/icone-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)]}, ensure_ascii=False, indent=1), "utf8")
     (RACINE / ".nojekyll").write_text("")
     (RACINE / "404.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{UI["p404"][0]}</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>

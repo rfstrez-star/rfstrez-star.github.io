@@ -7,3 +7,5 @@ Après une modification, lancez `python3 source/build.py` à la racine du dépô
 Le numéro de version affiché vient tout seul du fichier `.toc` de chaque addon sur GitHub.
 
 Le plan du site (`sitemap.xml`) contient les adresses, les langues, les images et la date de chaque page. La date ne change que si la page a changé.
+
+Les titres et descriptions affichés par Google sont dans `source/referencement.py` : ils remplacent ceux de `contenu.py`.

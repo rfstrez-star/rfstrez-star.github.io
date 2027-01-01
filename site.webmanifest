@@ -1,0 +1,20 @@
+{
+ "name": "Addons CoA by Strez",
+ "short_name": "Addons CoA",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#0e131b",
+ "theme_color": "#1a2430",
+ "icons": [
+  {
+   "src": "/assets/icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -59,7 +59,7 @@ ADDONS = [
                "Quests, dialogue, spells, items and interface in French, German, Spanish, Russian and Portuguese. CoA's own content and the interface in Italian."),
         intro=("CoA Translate affiche les quêtes, les dialogues, les sorts, les objets et l'interface en français. Il reprend les textes officiels de Blizzard pour le contenu d'origine, et le contenu propre à CoA est traduit à la main.",
                "CoA Translate shows quests, dialogue, spells, items and the interface in French, German, Spanish, Russian, Italian or Portuguese. Original WoW content uses Blizzard's official texts where they exist, and CoA's own content is translated for the addon."),
-        version="1.5.25", toc=RAW + "CoA-Traduction-FR-By-Strez/main/CoA_FR/CoA_FR.toc", depot=TRAD,
+        version="1.5.31", toc=RAW + "CoA-Traduction-FR-By-Strez/main/CoA_FR/CoA_FR.toc", depot=TRAD,
         langues=("Français, allemand, espagnol, russe, italien, portugais", "French, German, Spanish, Russian, Italian, Portuguese"),
         tel=[(EXE, ("Télécharger l'installateur Windows", "Download the Windows installer")),
              (TRAD + "/raw/main/Telechargement/CoA_FR.zip", ("Zip, toutes les langues (53 Mo)", "Zip, all languages (53 MB)"))],
