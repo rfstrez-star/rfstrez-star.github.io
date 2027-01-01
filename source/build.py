@@ -113,7 +113,7 @@ def contact(l):
 JEU = "https://coa-core.org/"
 TJ = {
     "question": ("Pas encore le jeu ?", "Don't have the game yet?", "Noch kein Spiel?", "¿Aún no tienes el juego?", "Ещё нет игры?", "Non hai ancora il gioco?", "Ainda não tem o jogo?"),
-    "texte": ("Conquest of Azeroth se télécharge sur coa-core.org.", "Get Conquest of Azeroth on coa-core.org.", "Conquest of Azeroth gibt es auf coa-core.org.", "Conquest of Azeroth se descarga en coa-core.org.", "Conquest of Azeroth можно скачать на coa-core.org.", "Conquest of Azeroth si scarica da coa-core.org.", "Conquest of Azeroth pode ser baixado em coa-core.org."),
+    "texte": ("Conquest of Azeroth se télécharge gratuitement sur coa-core.org.", "Download Conquest of Azeroth for free on coa-core.org.", "Conquest of Azeroth gibt es kostenlos auf coa-core.org.", "Conquest of Azeroth se descarga gratis en coa-core.org.", "Conquest of Azeroth можно бесплатно скачать на coa-core.org.", "Conquest of Azeroth si scarica gratis da coa-core.org.", "Conquest of Azeroth pode ser baixado gratuitamente em coa-core.org."),
     "bouton": ("Télécharger le jeu", "Download the game", "Spiel herunterladen", "Descargar el juego", "Скачать игру", "Scarica il gioco", "Baixar o jogo"),
 }
 
