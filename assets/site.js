@@ -150,3 +150,11 @@ document.querySelectorAll("[data-contact]").forEach((form) => {
     bouton.disabled = false;
   });
 });
+
+// Téléchargements : +1 pour le fichier cliqué (launcher ou zip d'un addon). Anonyme : seul le nom du fichier est envoyé.
+addEventListener("click", (e) => {
+  const lien = e.target.closest?.('a[href*="/raw/"]');
+  const fichier = lien?.getAttribute("href").match(/\/([A-Za-z_]+)\.(?:zip|exe)$/)?.[1];
+  if (!fichier) return;
+  try { navigator.sendBeacon("https://coa-guildes.cartoparcours.workers.dev/api/telecharge", fichier === "CoA_Translate_Installateur" ? "launcher" : fichier); } catch {}
+});

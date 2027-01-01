@@ -12,12 +12,21 @@
 <button type="submit">Se connecter</button></form><div id="m-connexion"></div>
 </section>
 <section class="carte" data-connecte data-niveau="2" id="bo">
-<nav class="onglets"><button data-onglet="guildes">Inscriptions de guildes (<span id="n-attente">0</span> en attente)</button><button data-onglet="messages" data-niveau="3">Messages (<span id="n-messages">0</span> non lus)</button><button data-onglet="comptes" data-niveau="3">Comptes</button></nav>
+<nav class="onglets"><button data-onglet="guildes">Inscriptions de guildes (<span id="n-attente">0</span> en attente)</button><button data-onglet="messages" data-niveau="3">Messages (<span id="n-messages">0</span> non lus)</button><button data-onglet="comptes" data-niveau="3">Comptes</button><button data-onglet="stats" data-niveau="3">Statistiques</button></nav>
 <div data-panneau="guildes">
 <nav class="onglets"><button data-filtre="attente" class="ici">En attente</button><button data-filtre="ok">Validées</button><button data-filtre="refus">Refusées</button><button data-filtre="toutes">Toutes</button></nav>
 <div id="l-guildes"></div>
 </div>
 <div data-panneau="messages" class="cache"><div id="l-messages"></div></div>
+<div data-panneau="stats" class="cache">
+<div id="st-cartes" class="st-cartes"></div>
+<div class="st-choix"><nav class="onglets" aria-label="Période"><button data-grain="jour" class="ici">Par jour</button><button data-grain="semaine">Par semaine</button><button data-grain="mois">Par mois</button></nav>
+<label for="st-addon">Addon</label><select id="st-addon"><option value="">Tous les addons</option></select></div>
+<div id="st-graphe"></div>
+<h2>Par addon</h2>
+<nav class="onglets" aria-label="Ce qui est compté"><button data-mesure="tout" class="ici">Tout</button><button data-mesure="0">Installations</button><button data-mesure="1">Mises à jour</button><button data-mesure="2">Zips du site</button></nav>
+<div id="st-table" class="st-defile"></div><p class="aide" id="st-note"></p>
+</div>
 <div data-panneau="comptes" class="cache">
 <div id="m-reinit"></div><div id="l-comptes"></div>
 <h2 style="margin-top:1.6rem">Créer un compte</h2>

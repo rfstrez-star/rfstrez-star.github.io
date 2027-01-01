@@ -139,13 +139,14 @@
   let ongletActif = null;
   function ouvrirOnglet(nom) {
     ongletActif = nom;
-    document.querySelectorAll("nav.onglets button").forEach((b) => b.classList.toggle("ici", b.dataset.onglet === nom));
+    document.querySelectorAll("[data-onglet]").forEach((b) => b.classList.toggle("ici", b.dataset.onglet === nom));
     document.querySelectorAll("[data-panneau]").forEach((p) => p.classList.toggle("cache", p.dataset.panneau !== nom));
     if (nom === "guildes") chargerGuildes();
     if (nom === "comptes") chargerComptes();
     if (nom === "messages") chargerMessages();
+    if (nom === "stats") chargerStats();
   }
-  document.querySelectorAll("nav.onglets button").forEach((b) => b.addEventListener("click", () => ouvrirOnglet(b.dataset.onglet)));
+  document.querySelectorAll("[data-onglet]").forEach((b) => b.addEventListener("click", () => ouvrirOnglet(b.dataset.onglet)));
 
   const FACTION = { alliance: "Alliance", horde: "Horde", deux: "Les deux factions" };
   const STATUT = { attente: "En attente", ok: "Validée", refus: "Refusée" };
@@ -200,6 +201,55 @@
     if (!b || (b.dataset.msg === "suppr" && !confirm("Supprimer définitivement ce message ?"))) return;
     try { await appel("/messages", { id: Number(b.dataset.id), action: b.dataset.msg }); chargerMessages(); } catch (e) { alert(texteErreur(e)); }
   });
+
+  // Statistiques des addons (administrateurs) : ajouts par jour, semaine et mois.
+  let stats = null, grain = "jour", mesure = "tout";
+  const nb = (n) => n.toLocaleString("fr-FR");
+  const compte3 = (v, m = mesure) => !v ? 0 : m === "tout" ? v[0] + v[1] + v[2] : v[Number(m)];
+  async function chargerStats() {
+    const zone = $("#st-cartes");
+    if (!stats) zone.innerHTML = "<p>Chargement…</p>";
+    try { stats = await appel("/stats"); } catch (e) { if (!stats) message(zone, texteErreur(e), true); return; }
+    const choix = $("#st-addon");
+    if (choix.options.length === 1) stats.addons.forEach((a) => choix.add(new Option(a.nom, a.id)));
+    dessinerStats();
+  }
+  function dessinerStats() {
+    const s = stats, P = s.periodes, seul = $("#st-addon").value;
+    const dernier = (g) => P[g][P[g].length - 1].v;
+    // Le launcher n'est pas un addon : il a sa ligne, mais n'entre pas dans les totaux.
+    const ids = seul ? [seul] : s.addons.map((a) => a.id).filter((i) => i !== "launcher");
+    const somme = (v) => ids.reduce((t, i) => (v[i] || [0, 0, 0]).map((n, k) => n + t[k]), [0, 0, 0]);
+    const detail = (v) => seul === "launcher" ? `${nb(v[0])} premiers lancements · ${nb(v[2])} téléchargements` : `${nb(v[0])} installations · ${nb(v[1])} mises à jour · ${nb(v[2])} zips`;
+    $("#st-cartes").innerHTML = [["Aujourd'hui", dernier("jour")], ["Cette semaine", dernier("semaine")], ["Ce mois-ci", dernier("mois")], ["Depuis le début", s.total]].map(([nom, x]) => {
+      const v = somme(x);
+      return `<div><span>${nom}</span><b>${nb(v[0] + v[1] + v[2])}</b><small>${detail(v)}</small></div>`;
+    }).join("");
+    const date = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", o);
+    const court = (d) => grain === "mois" ? date(d, { month: "short" }) : date(d, { day: "numeric", month: "numeric" });
+    const long = (d) => grain === "mois" ? date(d, { month: "long", year: "numeric" }) : (grain === "semaine" ? "Semaine du " : "") + date(d, { weekday: grain === "jour" ? "long" : undefined, day: "numeric", month: "long" });
+    const L = P[grain].map((p) => ({ debut: p.debut, v: somme(p.v) }));
+    const max = Math.max(1, ...L.map((p) => p.v[0] + p.v[1] + p.v[2]));
+    const noms = seul === "launcher" ? ["Premiers lancements", "", "Téléchargements du site"] : ["Installations", "Mises à jour", "Zips du site"];
+    $("#st-graphe").innerHTML = `<p class="st-legende">${noms.map((n, k) => n ? `<span class="s${k}">${n}</span>` : "").join("")}</p><div class="st-barres">${L.map((p) => {
+      const t = p.v[0] + p.v[1] + p.v[2], txt = `${long(p.debut)} : ${nb(t)} (${detail(p.v)})`;
+      return `<div class="st-col" tabindex="0" role="img" aria-label="${esc(txt)}" title="${esc(txt)}"><em>${t ? nb(t) : ""}</em><div class="st-pile">${p.v.map((n, k) => n ? `<i class="s${k}" style="height:${(n / max * 100).toFixed(2)}%"></i>` : "").join("")}</div><small>${esc(court(p.debut))}</small></div>`;
+    }).join("")}</div>`;
+    const ligne = (nom, f, c = "") => `<tr${c}><th scope="row">${esc(nom)}</th>${[dernier("jour"), dernier("semaine"), dernier("mois"), s.total].map((v) => `<td>${nb(f(v))}</td>`).join("")}</tr>`;
+    const addons = s.addons.filter((a) => a.id !== "launcher");
+    $("#st-table").innerHTML = `<table class="st-t"><thead><tr><th>Addon</th><th>Jour</th><th>Semaine</th><th>Mois</th><th>Total</th></tr></thead><tbody>${addons.map((a) => ligne(a.nom, (v) => compte3(v[a.id]))).join("")}${ligne("Tous les addons", (v) => addons.reduce((t, a) => t + compte3(v[a.id]), 0), ' class="st-tot"')}${mesure === "1" ? "" : ligne("Launcher (à part)", (v) => compte3(v.launcher))}</tbody></table>`;
+    const jourFr = (d) => date(d, { day: "numeric", month: "long", year: "numeric" });
+    $("#st-note").textContent = (s.debut ? `Le détail par jour commence le ${jourFr(s.debut)} ; les chiffres d'avant sont seulement dans le total. ` : "")
+      + `Semaine : du lundi au dimanche. ` + (s.releve ? `Dernier relevé : ${new Date(s.releve).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}.` : "Aucun relevé pour l'instant.")
+      + (s.souci ? " Le relevé de maintenant a échoué (GitHub ne répond pas), il sera refait automatiquement." : "");
+  }
+  for (const [nom, pose] of [["grain", (v) => { grain = v; }], ["mesure", (v) => { mesure = v; }]])
+    document.querySelectorAll(`[data-${nom}]`).forEach((b) => b.addEventListener("click", () => {
+      pose(b.dataset[nom]);
+      document.querySelectorAll(`[data-${nom}]`).forEach((x) => x.classList.toggle("ici", x === b));
+      if (stats) dessinerStats();
+    }));
+  $("#st-addon")?.addEventListener("change", () => stats && dessinerStats());
 
   async function chargerComptes() {
     const zone = $("#l-comptes");
