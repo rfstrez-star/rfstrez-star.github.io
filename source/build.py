@@ -193,6 +193,10 @@ TF = {
     "desc": ("Présentation (500 caractères max.)", "Description (500 characters max.)", "Beschreibung (max. 500 Zeichen)", "Presentación (máx. 500 caracteres)", "Описание (до 500 символов)", "Presentazione (max 500 caratteri)", "Apresentação (máx. 500 caracteres)"),
     "recruteur": ("Personnage à contacter en jeu", "Character to contact in game", "Ansprechpartner im Spiel", "Personaje de contacto en el juego", "Персонаж для связи в игре", "Personaggio da contattare in gioco", "Personagem para contato no jogo"),
     "discord": ("Lien d'invitation Discord (facultatif)", "Discord invite link (optional)", "Discord-Einladungslink (optional)", "Enlace de invitación de Discord (opcional)", "Ссылка-приглашение в Discord (необязательно)", "Link di invito Discord (facoltativo)", "Link de convite do Discord (opcional)"),
+    "image": ("Image ou blason de la guilde (facultatif)", "Guild image or emblem (optional)", "Bild oder Wappen der Gilde (optional)", "Imagen o emblema de la hermandad (opcional)", "Изображение или герб гильдии (необязательно)", "Immagine o stemma della gilda (facoltativo)", "Imagem ou brasão da guilda (opcional)"),
+    "imageaide": ("JPEG, PNG ou WebP. L'image est recadrée en carré et réduite automatiquement.", "JPEG, PNG or WebP. The image is cropped to a square and resized automatically.", "JPEG, PNG oder WebP. Das Bild wird automatisch quadratisch zugeschnitten und verkleinert.", "JPEG, PNG o WebP. La imagen se recorta en cuadrado y se reduce automáticamente.", "JPEG, PNG или WebP. Изображение автоматически обрезается до квадрата и уменьшается.", "JPEG, PNG o WebP. L'immagine viene ritagliata a quadrato e ridotta automaticamente.", "JPEG, PNG ou WebP. A imagem é cortada em quadrado e reduzida automaticamente."),
+    "imageretirer": ("Retirer l'image", "Remove image", "Bild entfernen", "Quitar la imagen", "Убрать изображение", "Rimuovi immagine", "Remover imagem"),
+    "imageerreur": ("Cette image ne peut pas être lue. Essayez un autre fichier.", "This image can't be read. Try another file.", "Dieses Bild kann nicht gelesen werden. Versucht eine andere Datei.", "No se puede leer esta imagen. Prueba con otro archivo.", "Не удаётся прочитать изображение. Попробуйте другой файл.", "Impossibile leggere questa immagine. Prova un altro file.", "Não foi possível ler esta imagem. Tente outro arquivo."),
     "unstyle": ("(au moins un)", "(at least one)", "(mindestens einer)", "(al menos uno)", "(хотя бы один)", "(almeno uno)", "(pelo menos um)"),
     "envoyer": ("Envoyer l'inscription", "Send registration", "Eintrag senden", "Enviar inscripción", "Отправить заявку", "Invia iscrizione", "Enviar inscrição"),
     "merci": ("Merci ! Votre guilde apparaîtra dans la liste dès qu'elle aura été vérifiée.", "Thank you! Your guild will appear in the list as soon as it has been checked.", "Danke! Eure Gilde erscheint in der Liste, sobald sie geprüft wurde.", "¡Gracias! Tu hermandad aparecerá en la lista en cuanto se revise.", "Спасибо! Гильдия появится в списке сразу после проверки.", "Grazie! La tua gilda apparirà nell'elenco appena verificata.", "Obrigado! Sua guilda aparecerá na lista assim que for verificada."),
@@ -213,7 +217,7 @@ def page_inscription(l):
     g, f = (lambda k: escape(TG[k][l])), (lambda k: escape(TF[k][l]))
     styles = ("pve", "pvp", "rp", "raid", "detente", "hardcore")
     radio = lambda v, x, coche=False: f'<label><input type="radio" name="faction" value="{v}" required{" checked" if coche else ""}> {x}</label>'
-    js = {k: TF[k][l] for k in ("merci", "erreur", "trop", "reseau")}
+    js = {k: TF[k][l] for k in ("merci", "erreur", "trop", "reseau", "imageerreur")}
     return f'''<section class="b accueil"><div class="l guildes inscription"><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> › <a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a> › {g("inscrire")}</p>
 <h1>{g("inscrire")}</h1><p class="i">{f("intro")}</p>
 <form class="formguilde" data-inscription="{SERVICE_GUILDES}/api/inscrire" data-textes="{escape(json.dumps(js, ensure_ascii=False))}">
@@ -222,6 +226,8 @@ def page_inscription(l):
 <label>{g("langue")}<select name="langue" required>{"".join(f'<option value="{c}"{" selected" if c == LG[l] else ""}>{n}</option>' for c, n in NOMS_PARLEES.items())}</select></label>
 <fieldset><legend>{g("style")} <small>{f("unstyle")}</small></legend><div class="choix">{"".join(f'<label><input type="checkbox" name="styles" value="{s}"> {g("s_" + s)}</label>' for s in styles)}</div></fieldset>
 <label>{f("desc")}<textarea name="description" maxlength="500" rows="4"></textarea></label>
+<div class="champimage"><label>{f("image")}<input name="fichier" type="file" accept="image/jpeg,image/png,image/webp"></label><small>{f("imageaide")}</small>
+<div class="apercu" hidden><img alt=""><button type="button" class="btn s">{f("imageretirer")}</button></div></div>
 <label>{f("recruteur")}<input name="recruteur" maxlength="40" required autocomplete="off"></label>
 <label>{f("discord")}<input name="discord" type="url" maxlength="120" placeholder="https://discord.gg/…" autocomplete="off"></label>
 <label class="cache" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>

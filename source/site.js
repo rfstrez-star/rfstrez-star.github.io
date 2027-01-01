@@ -41,6 +41,7 @@ if (zone) {
     if (!vues.length) { zone.append(el("p", "vide", T.aucune)); return; }
     for (const g of vues) {
       const c = el("article", "guilde f-" + g.faction);
+      if (g.image) { const im = el("img", "blason"); im.src = g.image; im.alt = ""; im.loading = "lazy"; im.width = im.height = 96; c.append(im); c.classList.add("avec-image"); }
       const tete = el("div", "tete");
       tete.append(el("h2", null, g.nom), el("span", "fac", g.faction === "deux" ? T.deux : g.faction === "horde" ? "Horde" : "Alliance"));
       const puces = el("div", "puces");
@@ -80,16 +81,37 @@ if (formGuilde) {
   const msg = formGuilde.querySelector(".msg");
   const bouton = formGuilde.querySelector("button[type=submit]");
   const dire = (texte, ok) => { msg.textContent = texte; msg.hidden = false; msg.classList.toggle("err", !ok); };
+  // Image : recadrée en carré 256 × 256 et convertie en JPEG dans le navigateur avant l'envoi.
+  const fichier = formGuilde.querySelector("input[name=fichier]");
+  const apercu = formGuilde.querySelector(".apercu");
+  let image = "";
+  const retirer = () => { image = ""; fichier.value = ""; apercu.hidden = true; };
+  apercu.querySelector("button").addEventListener("click", retirer);
+  fichier.addEventListener("change", async () => {
+    const f = fichier.files[0];
+    if (!f) { retirer(); return; }
+    try {
+      const bmp = await createImageBitmap(f);
+      const cote = Math.min(bmp.width, bmp.height), c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#1a2430"; ctx.fillRect(0, 0, 256, 256);
+      ctx.drawImage(bmp, (bmp.width - cote) / 2, (bmp.height - cote) / 2, cote, cote, 0, 0, 256, 256);
+      image = c.toDataURL("image/jpeg", 0.85);
+      apercu.querySelector("img").src = image; apercu.hidden = false; msg.hidden = true;
+    } catch { retirer(); dire(T.imageerreur, false); }
+  });
   formGuilde.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = new FormData(formGuilde);
-    const d = { ...Object.fromEntries(f), styles: f.getAll("styles") };
+    f.delete("fichier");
+    const d = { ...Object.fromEntries(f), styles: f.getAll("styles"), image };
     if (!d.styles.length) { dire(T.erreur, false); return; }
     bouton.disabled = true;
     try {
       const r = await fetch(formGuilde.dataset.inscription, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { formGuilde.reset(); dire(T.merci, true); }
+      if (r.ok && j.ok) { formGuilde.reset(); retirer(); dire(T.merci, true); }
       else dire(j.erreur === "trop" ? T.trop : T.erreur, false);
     } catch { dire(T.reseau, false); }
     bouton.disabled = false;

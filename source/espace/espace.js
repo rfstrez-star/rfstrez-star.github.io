@@ -103,7 +103,7 @@
       const l = guildes.filter((g) => filtre === "toutes" || g.statut === filtre);
       const n = (s) => guildes.filter((g) => g.statut === s).length;
       $("#n-attente").textContent = n("attente");
-      zone.innerHTML = l.length ? l.map((g) => `<div class="g">
+      zone.innerHTML = l.length ? l.map((g) => `<div class="g">${/^[A-Za-z0-9+/=]+$/.test(g.image || "") ? `<img class="blason" src="data:image/jpeg;base64,${g.image}" alt="Image de la guilde" width="96" height="96">` : ""}
 <h3>${esc(g.nom)}<span class="tag ${esc(g.faction)}">${esc(FACTION[g.faction] || g.faction)}</span><span class="tag">${esc(g.langue.toUpperCase())}</span><span class="tag ${esc(g.statut)}">${esc(STATUT[g.statut] || g.statut)}</span></h3>
 <p>${esc(g.styles.split(",").join(" · "))}</p><p>${esc(g.description)}</p>
 <p>Contact : <b>${esc(g.recruteur)}</b>${g.discord ? ` — <a href="${esc(g.discord)}" target="_blank" rel="noopener">${esc(g.discord)}</a>` : ""} — <small>${esc(new Date(g.cree).toLocaleString("fr-FR"))}</small></p>

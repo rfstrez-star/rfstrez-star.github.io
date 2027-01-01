@@ -81,3 +81,8 @@ h1,h2,h3{overflow-wrap:break-word}
 .formguilde .choix label:has(input:checked){border-color:var(--jade);color:var(--jade);background:#123a33}.formguilde .choix input{accent-color:var(--jade);margin:0}
 .formguilde .cache{position:absolute;left:-9999px}.formguilde .msg{border:1px solid var(--jade);color:var(--jade);padding:.7rem 1rem;max-width:none}.formguilde .msg.err{border-color:#e2575d;color:#ffb3b5}
 .formguilde .bt{margin-top:.4rem}.formguilde button.btn{font:inherit;font-weight:700;cursor:pointer}.formguilde button:disabled{opacity:.6;cursor:wait}
+.guilde.avec-image{grid-template-columns:96px minmax(0,1fr);column-gap:1.1rem}.guilde.avec-image>*:not(.blason){grid-column:2}.guilde .blason{grid-row:1/span 4;width:96px;height:96px;object-fit:cover;border:1px solid var(--trait)}
+.champimage{display:grid;gap:.35rem}.champimage small{color:var(--doux);font-size:.92rem}.champimage input[type=file]{padding:.45rem!important;cursor:pointer}
+.apercu{display:flex;align-items:center;gap:1rem;margin-top:.4rem}.apercu img{width:96px;height:96px;border:1px solid var(--jade)}.apercu .btn{min-height:38px;font:inherit;font-size:.95rem;cursor:pointer}
+@media(max-width:560px){.guilde.avec-image{grid-template-columns:64px minmax(0,1fr)}.guilde .blason{width:64px;height:64px}}
+.apercu[hidden]{display:none}

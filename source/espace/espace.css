@@ -17,3 +17,4 @@
 .esp table{width:100%;border-collapse:collapse}.esp td,.esp th{text-align:left;padding:.5rem;border-top:1px solid #344656}
 .esp .entete{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 .esp .cache{display:none}
+.g .blason{float:right;width:96px;height:96px;margin:0 0 .6rem 1rem;border:1px solid #344656}
