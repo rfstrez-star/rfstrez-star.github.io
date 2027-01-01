@@ -12,11 +12,12 @@
 <button type="submit">Se connecter</button></form><div id="m-connexion"></div>
 </section>
 <section class="carte" data-connecte data-niveau="2" id="bo">
-<nav class="onglets"><button data-onglet="guildes">Inscriptions de guildes (<span id="n-attente">0</span> en attente)</button><button data-onglet="comptes" data-niveau="3">Comptes</button></nav>
+<nav class="onglets"><button data-onglet="guildes">Inscriptions de guildes (<span id="n-attente">0</span> en attente)</button><button data-onglet="messages" data-niveau="3">Messages (<span id="n-messages">0</span> non lus)</button><button data-onglet="comptes" data-niveau="3">Comptes</button></nav>
 <div data-panneau="guildes">
 <nav class="onglets"><button data-filtre="attente" class="ici">En attente</button><button data-filtre="ok">Validées</button><button data-filtre="refus">Refusées</button><button data-filtre="toutes">Toutes</button></nav>
 <div id="l-guildes"></div>
 </div>
+<div data-panneau="messages" class="cache"><div id="l-messages"></div></div>
 <div data-panneau="comptes" class="cache">
 <div id="m-reinit"></div><div id="l-comptes"></div>
 <h2 style="margin-top:1.6rem">Créer un compte</h2>

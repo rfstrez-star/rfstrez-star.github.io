@@ -130,3 +130,23 @@ if (formGuilde) {
     bouton.disabled = false;
   });
 }
+
+// Formulaire de contact : envoyé au service, qui garde le message et le transmet par e-mail à Strez.
+document.querySelectorAll("[data-contact]").forEach((form) => {
+  const T = JSON.parse(form.dataset.textes);
+  const msg = form.querySelector(".msg");
+  const bouton = form.querySelector("button[type=submit]");
+  const dire = (texte, ok) => { msg.textContent = texte; msg.hidden = false; msg.classList.toggle("err", !ok); };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = { ...Object.fromEntries(new FormData(form)), langue: form.dataset.lang, page: location.pathname };
+    bouton.disabled = true;
+    try {
+      const r = await fetch(form.dataset.contact, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { form.reset(); dire(T.ok, true); }
+      else dire(j.erreur === "tropmessages" ? T.trop : T.erreur, false);
+    } catch { dire(T.reseau, false); }
+    bouton.disabled = false;
+  });
+});

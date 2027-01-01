@@ -62,3 +62,4 @@
 .carte.secours{border:2px solid #f5b942;background:linear-gradient(180deg,#2e2712,#1a2430)}.secours h2{margin-top:0;color:#f5b942}
 .secours .code{font:700 clamp(1.3rem,4vw,2rem)/1.2 Consolas,"DejaVu Sans Mono",monospace;letter-spacing:.08em;color:#fff;background:#0e131b;border:1px dashed #f5b942;border-radius:6px;padding:.8rem 1rem;text-align:center;margin:1rem 0;user-select:all;overflow-wrap:anywhere}
 .secours .actions button{margin:.3rem .5rem 0 0}
+.esp .g.lu{opacity:.65}.esp .g .texte{white-space:pre-line;color:#eef3f6;background:#0e131b;border-left:3px solid #344656;padding:.6rem .8rem}

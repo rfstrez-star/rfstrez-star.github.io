@@ -76,8 +76,37 @@ def etapes(e, l):
     return '<ol class="et">' + "".join(f"<li>{x[l]}</li>" for x in e) + "</ol>"
 
 
+# Formulaire de contact (envoyé au service, qui le transmet par e-mail à Strez).
+TC = {
+    "nom": ("Votre nom ou pseudo", "Your name or nickname", "Euer Name oder Spielername", "Tu nombre o apodo", "Ваше имя или ник", "Il tuo nome o nickname", "Seu nome ou apelido"),
+    "email": ("Votre adresse e-mail (pour vous répondre)", "Your email address (so we can reply)", "Eure E-Mail-Adresse (für die Antwort)", "Tu correo electrónico (para responderte)", "Ваша почта (для ответа)", "Il tuo indirizzo e-mail (per risponderti)", "Seu e-mail (para responder)"),
+    "sujet": ("Sujet", "Subject", "Betreff", "Asunto", "Тема", "Oggetto", "Assunto"),
+    "s_question": ("Question", "Question", "Frage", "Pregunta", "Вопрос", "Domanda", "Pergunta"),
+    "s_traduction": ("Traduction ou bug", "Translation or bug", "Übersetzung oder Fehler", "Traducción o error", "Перевод или ошибка", "Traduzione o bug", "Tradução ou bug"),
+    "s_guilde": ("Recherche de guilde", "Guild search", "Gildensuche", "Búsqueda de hermandad", "Поиск гильдии", "Ricerca di gilde", "Busca de guildas"),
+    "s_autre": ("Autre", "Other", "Sonstiges", "Otro", "Другое", "Altro", "Outro"),
+    "message": ("Votre message", "Your message", "Eure Nachricht", "Tu mensaje", "Ваше сообщение", "Il tuo messaggio", "Sua mensagem"),
+    "envoyer": ("Envoyer", "Send", "Senden", "Enviar", "Отправить", "Invia", "Enviar"),
+    "ok": ("Merci ! Votre message a bien été envoyé. Strez vous répondra par e-mail.", "Thank you! Your message has been sent. Strez will reply by email.", "Danke! Eure Nachricht wurde gesendet. Strez antwortet per E-Mail.", "¡Gracias! Tu mensaje se ha enviado. Strez te responderá por correo.", "Спасибо! Сообщение отправлено. Strez ответит по почте.", "Grazie! Il tuo messaggio è stato inviato. Strez ti risponderà via e-mail.", "Obrigado! Sua mensagem foi enviada. O Strez responderá por e-mail."),
+    "erreur": ("Vérifiez les champs : nom, adresse e-mail valide et message d'au moins 10 caractères.", "Check the fields: name, a valid email address and a message of at least 10 characters.", "Prüft die Felder: Name, gültige E-Mail-Adresse und eine Nachricht mit mindestens 10 Zeichen.", "Revisa los campos: nombre, correo válido y un mensaje de al menos 10 caracteres.", "Проверьте поля: имя, правильная почта и сообщение не короче 10 символов.", "Controlla i campi: nome, indirizzo e-mail valido e messaggio di almeno 10 caratteri.", "Verifique os campos: nome, e-mail válido e mensagem com pelo menos 10 caracteres."),
+    "trop": ("Vous avez déjà envoyé plusieurs messages aujourd'hui. Réessayez demain ou écrivez directement à l'adresse ci-contre.", "You've already sent several messages today. Try again tomorrow or write directly to the address shown.", "Ihr habt heute schon mehrere Nachrichten gesendet. Versucht es morgen oder schreibt direkt an die angegebene Adresse.", "Ya has enviado varios mensajes hoy. Inténtalo mañana o escribe directamente a la dirección indicada.", "Сегодня вы уже отправили несколько сообщений. Попробуйте завтра или напишите прямо на указанный адрес.", "Hai già inviato diversi messaggi oggi. Riprova domani o scrivi direttamente all'indirizzo indicato.", "Você já enviou várias mensagens hoje. Tente amanhã ou escreva diretamente para o endereço indicado."),
+    "reseau": ("L'envoi n'a pas abouti. Réessayez, ou écrivez directement à l'adresse ci-contre.", "Sending failed. Try again, or write directly to the address shown.", "Das Senden ist fehlgeschlagen. Versucht es erneut oder schreibt direkt an die angegebene Adresse.", "El envío ha fallado. Inténtalo de nuevo o escribe directamente a la dirección indicada.", "Не удалось отправить. Попробуйте ещё раз или напишите прямо на указанный адрес.", "Invio non riuscito. Riprova o scrivi direttamente all'indirizzo indicato.", "O envio falhou. Tente novamente ou escreva diretamente para o endereço indicado."),
+    "ou": ("Ou écrivez directement à :", "Or write directly to:", "Oder schreibt direkt an:", "O escribe directamente a:", "Или напишите прямо на:", "Oppure scrivi direttamente a:", "Ou escreva diretamente para:"),
+}
+
+
 def contact(l):
-    return f'<section class="b jad"><div class="l"><h2>{t("contact", l)}</h2><p style="margin:.5rem 0 1rem">{t("contact_txt", l)}</p><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div></section>'
+    c = lambda k: escape(TC[k][l])
+    js = {k: TC[k][l] for k in ("ok", "erreur", "trop", "reseau")}
+    sujets = "".join(f'<option value="{k}">{c("s_" + k)}</option>' for k in ("question", "traduction", "guilde", "autre"))
+    return f'''<section class="b jad contact" id="contact"><div class="l"><div><h2>{t("contact", l)}</h2><p style="margin:.5rem 0 1rem">{t("contact_txt", l)}</p>
+<p class="ou">{c("ou")}</p><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div>
+<form class="formcontact" data-contact="{SERVICE_GUILDES}/api/contact" data-lang="{LG[l]}" data-textes="{escape(json.dumps(js, ensure_ascii=False))}">
+<div class="deuxc"><label>{c("nom")}<input name="nom" maxlength="60" required autocomplete="name"></label><label>{c("email")}<input name="email" type="email" maxlength="120" required autocomplete="email"></label></div>
+<label>{c("sujet")}<select name="sujet">{sujets}</select></label>
+<label>{c("message")}<textarea name="message" rows="5" minlength="10" maxlength="3000" required></textarea></label>
+<label class="cache" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<p class="msg" role="status" hidden></p><button class="btn" type="submit">{c("envoyer")}</button></form></div></section>'''
 
 
 def accueil(l):

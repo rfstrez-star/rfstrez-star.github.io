@@ -102,3 +102,10 @@ h1,h2,h3{overflow-wrap:break-word}
 .mc div{display:grid;gap:.4rem}.mc b,.mc u{display:block;height:.7rem;background:#3a4d5f;border-radius:2px;text-decoration:none}.mc b{height:.95rem;background:#eef3f6cc}.mc u{width:92%}
 @media(max-width:860px){.vitrine .l{grid-template-columns:minmax(0,1fr)}.maquette{transform:none}}
 @media(prefers-reduced-motion:reduce){.maquette,.maquette:hover{transform:none}}
+.contact .l{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}.contact .ou{color:var(--doux);font-size:1rem;margin-bottom:.3rem}
+.formcontact{display:grid;gap:.9rem}.formcontact label{display:grid;gap:.35rem;color:#cfe9e1;font-size:1rem}.formcontact .deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.formcontact input,.formcontact select,.formcontact textarea{font:inherit;font-size:1.05rem;color:var(--texte);background:#0a0e14;border:1px solid #2a6f63;padding:.55rem .7rem;width:100%}
+.formcontact textarea{resize:vertical}.formcontact input:focus,.formcontact select:focus,.formcontact textarea:focus{outline:2px solid var(--jade);outline-offset:0}
+.formcontact .cache{position:absolute;left:-9999px}.formcontact .btn{justify-self:start;font:inherit;font-weight:700;cursor:pointer}.formcontact .btn:disabled{opacity:.6;cursor:wait}
+.formcontact .msg{border:1px solid var(--jade);color:var(--jade);padding:.7rem 1rem;max-width:none;background:#0a0e14}.formcontact .msg.err{border-color:#e2575d;color:#ffb3b5}
+@media(max-width:860px){.contact .l,.formcontact .deuxc{grid-template-columns:minmax(0,1fr)}}

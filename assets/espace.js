@@ -132,6 +132,7 @@
     window.majCompteEntete?.();
     $("#qui") && ($("#qui").textContent = `${c.identifiant} — ${ROLE[c.role] || c.role}`);
     if ($("#bo") && NIVEAU[c.role] >= 2) ouvrirOnglet(ongletActif || "guildes");
+    if ($("#n-messages") && NIVEAU[c.role] >= 3) appel("/messages").then((r) => { $("#n-messages").textContent = r.messages.filter((m) => !m.lu).length; }).catch(() => { });
   }
 
   // ------------------------------------------------------------ Back-office
@@ -142,6 +143,7 @@
     document.querySelectorAll("[data-panneau]").forEach((p) => p.classList.toggle("cache", p.dataset.panneau !== nom));
     if (nom === "guildes") chargerGuildes();
     if (nom === "comptes") chargerComptes();
+    if (nom === "messages") chargerMessages();
   }
   document.querySelectorAll("nav.onglets button").forEach((b) => b.addEventListener("click", () => ouvrirOnglet(b.dataset.onglet)));
 
@@ -176,6 +178,27 @@
     b.disabled = true;
     try { await appel("/guildes/action", { id: Number(b.dataset.id), action: b.dataset.action }); chargerGuildes(); }
     catch (e) { b.disabled = false; alert(texteErreur(e)); }
+  });
+
+  // Messages du formulaire de contact (aussi envoyés par e-mail).
+  const SUJET = { question: "Question", traduction: "Traduction / bug", guilde: "Recherche de guilde", autre: "Autre" };
+  async function chargerMessages() {
+    const zone = $("#l-messages");
+    try {
+      const { messages } = await appel("/messages");
+      $("#n-messages").textContent = messages.filter((m) => !m.lu).length;
+      zone.innerHTML = messages.length ? messages.map((m) => `<div class="g${m.lu ? " lu" : ""}">
+<h3>${esc(m.nom)}<span class="tag">${esc(SUJET[m.sujet] || m.sujet)}</span><span class="tag">${esc((m.langue || "").toUpperCase())}</span>${m.lu ? "" : '<span class="tag attente">Non lu</span>'}</h3>
+<p><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent("Re: Addons CoA — " + (SUJET[m.sujet] || ""))}">${esc(m.email)}</a> — <small>${esc(new Date(m.cree).toLocaleString("fr-FR"))} — page ${esc(m.page)}</small></p>
+<p class="texte">${esc(m.message)}</p>
+<div class="actions"><button class="sec" data-id="${m.id}" data-msg="${m.lu ? "nonlu" : "lu"}">${m.lu ? "Marquer non lu" : "Marquer lu"}</button><button class="dang" data-id="${m.id}" data-msg="suppr">Supprimer</button></div></div>`).join("")
+        : "<p>Aucun message pour l'instant.</p>";
+    } catch (e) { message(zone, texteErreur(e), true); }
+  }
+  $("#l-messages")?.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button[data-msg]");
+    if (!b || (b.dataset.msg === "suppr" && !confirm("Supprimer définitivement ce message ?"))) return;
+    try { await appel("/messages", { id: Number(b.dataset.id), action: b.dataset.msg }); chargerMessages(); } catch (e) { alert(texteErreur(e)); }
   });
 
   async function chargerComptes() {
