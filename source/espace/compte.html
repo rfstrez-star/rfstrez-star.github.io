@@ -1,98 +1,98 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Mon compte — Addons CoA by Strez</title>
+<html lang="{{LANG}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>{{titre_compte}} — {{SITE}}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/espace.css">
 </head><body>
 <!--ENTETE-->
 <main class="esp">
-<h1>Espace <span>membre</span></h1><p class="sous">Votre compte sur le site des addons de Strez.</p>
+<h1>{{h1_compte}}</h1><p class="sous">{{sous_compte}}</p>
 <div class="accueil-compte" data-deconnecte>
 <section class="carte">
-<h2>Connexion</h2>
-<form id="f-connexion"><label for="c-id">Identifiant</label><input id="c-id" name="identifiant" autocomplete="username" required>
-<label for="c-mdp">Mot de passe</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
-<button type="submit">Se connecter</button></form><div id="m-connexion"></div>
-<p class="perdu"><button type="button" class="lien" id="b-perdu">Mot de passe perdu ?</button></p>
+<h2>{{connexion}}</h2>
+<form id="f-connexion"><label for="c-id">{{identifiant}}</label><input id="c-id" name="identifiant" autocomplete="username" required>
+<label for="c-mdp">{{motdepasse}}</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
+<button type="submit">{{seconnecter}}</button></form><div id="m-connexion"></div>
+<p class="perdu"><button type="button" class="lien" id="b-perdu">{{perdu}}</button></p>
 <form id="f-recuperer" class="cache">
-<p class="aide">Saisissez votre identifiant et le <b>code de secours</b> reçu à la création de votre compte (ou généré depuis votre espace). Sans code, contactez Strez : il peut vous donner un mot de passe provisoire.</p>
-<label>Identifiant</label><input name="identifiant" autocomplete="username" required>
-<label>Code de secours</label><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
-<label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
-<label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
-<button type="submit">Changer mon mot de passe</button></form><div id="m-recuperer"></div>
+<p class="aide">{{perdu_aide}}</p>
+<label>{{identifiant}}</label><input name="identifiant" autocomplete="username" required>
+<label>{{code}}</label><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+<label>{{nouveau_mdp}}</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>{{nouveau_mdp2}}</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">{{changer_mon_mdp}}</button></form><div id="m-recuperer"></div>
 </section>
 <section class="carte nouveau">
-<h2>Créer un compte</h2>
-<p class="aide">Gratuit. Créez votre fiche de joueur, choisissez un avatar et apparaissez dans la page des membres si vous le souhaitez.</p>
-<form id="f-creer"><label for="n-id">Identifiant <small>(3 à 24 caractères : lettres, chiffres, . _ -)</small></label><input id="n-id" name="identifiant" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]{3,24}" required>
-<label for="n-mdp">Mot de passe <small>(10 caractères minimum)</small></label><input id="n-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="10" required>
-<label for="n-mdp2">Mot de passe, encore une fois</label><input id="n-mdp2" name="confirme" type="password" autocomplete="new-password" minlength="10" required>
-<label for="n-mail">Adresse e-mail <small>(facultative, jamais affichée)</small></label><input id="n-mail" name="email" type="email" maxlength="120" autocomplete="email">
+<h2>{{creer}}</h2>
+<p class="aide">{{creer_aide}}</p>
+<form id="f-creer"><label for="n-id">{{identifiant}} <small>{{identifiant_aide}}</small></label><input id="n-id" name="identifiant" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]{3,24}" required>
+<label for="n-mdp">{{motdepasse}} <small>{{mdp_aide}}</small></label><input id="n-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mdp2">{{mdp2}}</label><input id="n-mdp2" name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mail">{{email}} <small>{{email_aide}}</small></label><input id="n-mail" name="email" type="email" maxlength="120" autocomplete="email">
 <label class="piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
-<button type="submit">Créer mon compte</button></form><div id="m-creer"></div>
+<button type="submit">{{creer_btn}}</button></form><div id="m-creer"></div>
 </section>
 </div>
 <section class="carte secours cache" id="boite-secours" role="alertdialog" aria-labelledby="t-secours">
-<h2 id="t-secours">🔑 Votre code de secours</h2>
-<p>Notez-le ou enregistrez-le maintenant : il ne sera <b>plus jamais affiché</b>. Avec votre identifiant, il permet de choisir un nouveau mot de passe si vous oubliez le vôtre.</p>
+<h2 id="t-secours">🔑 {{secours_titre}}</h2>
+<p>{{secours_texte}}</p>
 <p class="code" id="code-secours"></p>
-<div class="actions"><button type="button" id="b-copier">Copier</button><button type="button" class="sec" id="b-telecharger">Télécharger (.txt)</button><button type="button" class="sec" id="b-note">J'ai noté mon code</button></div>
+<div class="actions"><button type="button" id="b-copier">{{copier}}</button><button type="button" class="sec" id="b-telecharger">{{telecharger}}</button><button type="button" class="sec" id="b-note">{{note}}</button></div>
 </section>
 <section class="carte" data-connecte>
-<div class="entete"><div><h2 style="margin:0">Mon compte</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Se déconnecter</button></div>
-<p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
+<div class="entete"><div><h2 style="margin:0">{{moncompte}}</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">{{deconnexion}}</button></div>
+<p data-niveau="2"><a href="/backoffice/">{{backoffice}}</a></p>
 </section>
 
 <section class="profil" data-connecte>
 <div class="col-fiche">
-<p class="etiquette">Aperçu de votre fiche</p>
+<p class="etiquette">{{apercu}}</p>
 <div id="apercu-fiche"></div>
 <p class="lienpublic" id="lien-public"></p>
 </div>
 <form id="f-profil" class="carte">
-<h2>Mon profil</h2><div id="m-bienvenue"></div>
-<fieldset><legend>Identité</legend>
+<h2>{{monprofil}}</h2><div id="m-bienvenue"></div>
+<fieldset><legend>{{identite}}</legend>
 <div class="avatar-choix"><div class="avatar-zone" id="avatar-zone"></div>
-<div><label class="bouton-fichier">Choisir un avatar<input type="file" name="fichier" accept="image/jpeg,image/png,image/webp"></label>
-<button type="button" class="sec petit" id="b-avatar-retirer">Retirer</button>
-<p class="aide">Recadré en carré et réduit automatiquement.</p></div></div>
-<label>Pseudo en jeu</label><input name="pseudo" maxlength="40" placeholder="ex. Zerts">
-<label>Titre ou devise</label><input name="titre" maxlength="60" placeholder="ex. Fléau des murlocs">
-<label>Présentation <small>(400 caractères)</small></label><textarea name="bio" maxlength="400" rows="4" placeholder="Votre style de jeu, vos horaires, ce que vous cherchez…"></textarea>
+<div><label class="bouton-fichier">{{choisir_avatar}}<input type="file" name="fichier" accept="image/jpeg,image/png,image/webp"></label>
+<button type="button" class="sec petit" id="b-avatar-retirer">{{retirer}}</button>
+<p class="aide">{{avatar_aide}}</p></div></div>
+<label>{{pseudo}}</label><input name="pseudo" maxlength="40" placeholder="{{pseudo_ex}}">
+<label>{{titre}}</label><input name="titre" maxlength="60" placeholder="{{titre_ex}}">
+<label>{{bio}} <small>{{bio_aide}}</small></label><textarea name="bio" maxlength="400" rows="4" placeholder="{{bio_ex}}"></textarea>
 </fieldset>
-<fieldset><legend>En jeu</legend>
-<label>Faction</label><div class="puces" data-champ="faction" data-unique><button type="button" data-v="alliance">Alliance</button><button type="button" data-v="horde">Horde</button></div>
-<label>Classe favorite</label><select name="classe"><option value="">—</option><!--CLASSES--></select>
-<label>Rôles</label><div class="puces" data-champ="roles"><button type="button" data-v="tank">Tank</button><button type="button" data-v="soin">Soins</button><button type="button" data-v="degats">Dégâts</button><button type="button" data-v="soutien">Soutien</button></div>
-<label>Guilde</label><input name="guilde" maxlength="40" placeholder="ex. Les Gardiens d'Azeroth">
-<label>Langues parlées</label><div class="puces" data-champ="langues"><button type="button" data-v="fr">Français</button><button type="button" data-v="en">English</button><button type="button" data-v="de">Deutsch</button><button type="button" data-v="es">Español</button><button type="button" data-v="ru">Русский</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="pt">Português</button></div>
+<fieldset><legend>{{enjeu}}</legend>
+<label>{{faction}}</label><div class="puces" data-champ="faction" data-unique><button type="button" data-v="alliance">Alliance</button><button type="button" data-v="horde">Horde</button></div>
+<label>{{classe}}</label><select name="classe"><option value="">—</option><!--CLASSES--></select>
+<label>{{roles}}</label><div class="puces" data-champ="roles"><button type="button" data-v="tank">{{r_tank}}</button><button type="button" data-v="soin">{{r_soin}}</button><button type="button" data-v="degats">{{r_degats}}</button><button type="button" data-v="soutien">{{r_soutien}}</button></div>
+<label>{{guilde}}</label><input name="guilde" maxlength="40" placeholder="{{guilde_ex}}">
+<label>{{langues}}</label><div class="puces" data-champ="langues"><button type="button" data-v="fr">Français</button><button type="button" data-v="en">English</button><button type="button" data-v="de">Deutsch</button><button type="button" data-v="es">Español</button><button type="button" data-v="ru">Русский</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="pt">Português</button></div>
 </fieldset>
-<fieldset><legend>Liens</legend>
-<label>Site web ou chaîne</label><input name="site" type="url" maxlength="200" placeholder="https://…">
-<label>Pseudo Discord</label><input name="discord" maxlength="40" placeholder="ex. strez">
+<fieldset><legend>{{liens}}</legend>
+<label>{{site}}</label><input name="site" type="url" maxlength="200" placeholder="https://…">
+<label>{{discord}}</label><input name="discord" maxlength="40" placeholder="{{discord_ex}}">
 </fieldset>
-<fieldset><legend>Apparence</legend>
-<label>Couleur de la fiche</label><div class="couleurs" data-champ="couleur"><button type="button" data-v="jade" title="Jade"></button><button type="button" data-v="or" title="Or"></button><button type="button" data-v="azur" title="Azur"></button><button type="button" data-v="pourpre" title="Pourpre"></button><button type="button" data-v="braise" title="Braise"></button><button type="button" data-v="givre" title="Givre"></button></div>
+<fieldset><legend>{{apparence}}</legend>
+<label>{{couleur}}</label><div class="couleurs" data-champ="couleur"><button type="button" data-v="jade" title="{{c_jade}}"></button><button type="button" data-v="or" title="{{c_or}}"></button><button type="button" data-v="azur" title="{{c_azur}}"></button><button type="button" data-v="pourpre" title="{{c_pourpre}}"></button><button type="button" data-v="braise" title="{{c_braise}}"></button><button type="button" data-v="givre" title="{{c_givre}}"></button></div>
 </fieldset>
-<fieldset><legend>Visibilité</legend>
-<label class="interrupteur"><input type="checkbox" name="public"><span></span>Afficher ma fiche dans la page des membres</label>
-<p class="aide">Votre adresse e-mail n'est jamais affichée.</p>
-<label>Adresse e-mail (privée, facultative)</label><input name="email" type="email" maxlength="120">
+<fieldset><legend>{{visibilite}}</legend>
+<label class="interrupteur"><input type="checkbox" name="public"><span></span>{{public}}</label>
+<p class="aide">{{email_jamais}}</p>
+<label>{{email_prive}}</label><input name="email" type="email" maxlength="120">
 </fieldset>
-<button type="submit">Enregistrer mon profil</button><div id="m-profil"></div>
+<button type="submit">{{enregistrer}}</button><div id="m-profil"></div>
 </form>
 </section>
 
 <section class="carte" data-connecte>
-<h2>Code de secours</h2>
-<p class="aide">Il sert à récupérer votre compte si vous oubliez votre mot de passe. Générer un nouveau code remplace l'ancien, qui ne fonctionnera plus.</p>
-<button type="button" class="sec" id="b-secours">Générer un nouveau code de secours</button><div id="m-secours"></div>
+<h2>{{code}}</h2>
+<p class="aide">{{secours_carte_aide}}</p>
+<button type="button" class="sec" id="b-secours">{{secours_btn}}</button><div id="m-secours"></div>
 </section>
 <section class="carte" data-connecte>
-<h2>Changer de mot de passe</h2>
-<form id="f-motdepasse"><label>Mot de passe actuel</label><input name="ancien" type="password" autocomplete="current-password" required>
-<label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
-<label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
-<button type="submit">Changer</button></form><div id="m-motdepasse"></div>
+<h2>{{changer_titre}}</h2>
+<form id="f-motdepasse"><label>{{mdp_actuel}}</label><input name="ancien" type="password" autocomplete="current-password" required>
+<label>{{nouveau_mdp}}</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>{{nouveau_mdp2}}</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">{{changer_btn}}</button></form><div id="m-motdepasse"></div>
 </section>
-</main><script src="/assets/site.js" defer></script><script src="/assets/espace.js" defer></script></body></html>
+</main>{{ESP}}<script src="/assets/site.js" defer></script><script src="/assets/espace.js" defer></script></body></html>

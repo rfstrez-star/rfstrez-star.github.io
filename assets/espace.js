@@ -3,7 +3,10 @@
 (() => {
   const API = "https://coa-guildes.cartoparcours.workers.dev/api";
   const NIVEAU = { membre: 1, moderateur: 2, admin: 3 };
-  const ROLE = { membre: "Membre", moderateur: "Modérateur", admin: "Administrateur" };
+  // Textes dans la langue de la page (injectés par build.py ; le back-office reçoit le français).
+  const ESP = window.ESP || { t: {}, lang: "fr", classes: {}, membres: "/membres/", compte: "/compte/" };
+  const T = (k) => ESP.t[k] ?? k;
+  const ROLE = { membre: T("js_role_membre"), moderateur: T("js_role_moderateur"), admin: T("js_role_admin") };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let jeton = null;
@@ -31,11 +34,8 @@
   }
 
   // ------------------------------------------------------------ Connexion
-  const ERREURS = { identifiants: "Identifiant ou mot de passe incorrect.", trop: "Trop d'essais. Réessayez dans 15 minutes.",
-    ancien: "L'ancien mot de passe est incorrect.", court: "Le nouveau mot de passe doit faire au moins 10 caractères.",
-    champs: "Vérifiez les champs (identifiant de 3 à 24 caractères, mot de passe d'au moins 10).", existe: "Cet identifiant est déjà pris. Choisissez-en un autre.",
-    code: "Identifiant ou code de secours incorrect.", tropcomptes: "Trop de comptes créés depuis votre connexion aujourd'hui. Réessayez demain.", email: "Cette adresse e-mail n'est pas valide." };
-  const texteErreur = (e) => ERREURS[e.code] || "Le service ne répond pas, réessayez dans un instant.";
+  const ERREURS = Object.fromEntries(["identifiants", "trop", "ancien", "court", "champs", "existe", "tropcomptes", "email", "code"].map((k) => [k, T("js_e_" + k)]));
+  const texteErreur = (e) => ERREURS[e.code] || T("js_e_service");
 
   $("#f-connexion")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -51,7 +51,7 @@
   $("#f-creer")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target;
-    if (f.motdepasse.value !== f.confirme.value) return message($("#m-creer"), "Les deux mots de passe ne sont pas identiques.", true);
+    if (f.motdepasse.value !== f.confirme.value) return message($("#m-creer"), T("js_differents"), true);
     const b = f.querySelector("button"); b.disabled = true;
     try {
       const r = await appel("/creer", { identifiant: f.identifiant.value.trim(), motdepasse: f.motdepasse.value, email: f.email.value.trim(), site: f.site.value });
@@ -60,7 +60,7 @@
       f.reset(); message($("#m-creer"), "");
       afficher(r.compte);
       montrerCode(r.secours);
-      message($("#m-bienvenue"), "Bienvenue ! Votre compte est créé. Complétez votre fiche ci-dessous, puis enregistrez.");
+      message($("#m-bienvenue"), T("js_bienvenue"));
     } catch (e) { message($("#m-creer"), texteErreur(e), true); }
     b.disabled = false;
   });
@@ -73,15 +73,15 @@
     boite.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   $("#b-copier")?.addEventListener("click", async (ev) => {
-    try { await navigator.clipboard.writeText($("#code-secours").textContent); ev.target.textContent = "Copié ✓"; } catch { ev.target.textContent = "Copie impossible"; }
-    setTimeout(() => { ev.target.textContent = "Copier"; }, 2000);
+    try { await navigator.clipboard.writeText($("#code-secours").textContent); ev.target.textContent = T("js_copie"); } catch { ev.target.textContent = T("js_copie_ko"); }
+    setTimeout(() => { ev.target.textContent = T("copier"); }, 2000);
   });
   $("#b-telecharger")?.addEventListener("click", () => {
     const id = compte ? compte.identifiant : "";
-    const texte = `Addons CoA by Strez — code de secours\n\nIdentifiant : ${id}\nCode de secours : ${$("#code-secours").textContent}\n\nMot de passe perdu : https://rfstrez-star.github.io/compte/ → « Mot de passe perdu ? »\nGardez ce fichier en lieu sûr.\n`;
+    const texte = T("js_fichier").replace("{id}", id).replace("{code}", $("#code-secours").textContent).replace("{url}", location.origin + ESP.compte);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([texte], { type: "text/plain;charset=utf-8" }));
-    a.download = `code-secours-${id || "compte"}.txt`;
+    a.download = `${T("js_fichier_nom")}-${id || "compte"}.txt`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   $("#b-note")?.addEventListener("click", () => { $("#boite-secours").classList.add("cache"); $("#code-secours").textContent = ""; });
@@ -89,7 +89,7 @@
   $("#f-recuperer")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target;
-    if (f.nouveau.value !== f.confirme.value) return message($("#m-recuperer"), "Les deux mots de passe ne sont pas identiques.", true);
+    if (f.nouveau.value !== f.confirme.value) return message($("#m-recuperer"), T("js_differents"), true);
     try {
       const r = await appel("/recuperer", { identifiant: f.identifiant.value.trim(), code: f.code.value, nouveau: f.nouveau.value });
       jeton = r.jeton;
@@ -97,11 +97,11 @@
       f.reset(); f.classList.add("cache"); message($("#m-recuperer"), "");
       afficher(r.compte);
       montrerCode(r.secours);
-      message($("#m-bienvenue"), "Mot de passe changé, vous êtes connecté. Votre ancien code de secours est remplacé par le nouveau, affiché plus haut.");
+      message($("#m-bienvenue"), T("js_recupere"));
     } catch (e) { message($("#m-recuperer"), texteErreur(e), true); }
   });
   $("#b-secours")?.addEventListener("click", async () => {
-    if (!confirm("Générer un nouveau code ? L'ancien ne fonctionnera plus.")) return;
+    if (!confirm(T("js_confirme_code"))) return;
     try { const r = await appel("/secours", {}); montrerCode(r.secours); message($("#m-secours"), ""); }
     catch (e) { message($("#m-secours"), texteErreur(e), true); }
   });
@@ -109,8 +109,8 @@
   $("#f-motdepasse")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target;
-    if (f.nouveau.value !== f.confirme.value) return message($("#m-motdepasse"), "Les deux nouveaux mots de passe ne sont pas identiques.", true);
-    try { await appel("/motdepasse", { ancien: f.ancien.value, nouveau: f.nouveau.value }); f.reset(); message($("#m-motdepasse"), "Mot de passe changé."); }
+    if (f.nouveau.value !== f.confirme.value) return message($("#m-motdepasse"), T("js_differents"), true);
+    try { await appel("/motdepasse", { ancien: f.ancien.value, nouveau: f.nouveau.value }); f.reset(); message($("#m-motdepasse"), T("js_mdp_ok")); }
     catch (e) { message($("#m-motdepasse"), texteErreur(e), true); }
   });
 
@@ -207,13 +207,16 @@
 
   // ------------------------------------------------------------ Fiche de joueur (aperçu, page des membres)
   const COULEUR = { jade: "#35d0a5", or: "#f5b942", azur: "#5a9cff", pourpre: "#b07cff", braise: "#ff7a45", givre: "#8fd8ff" };
-  const NOM_ROLE = { tank: "Tank", soin: "Soins", degats: "Dégâts", soutien: "Soutien" };
+  const NOM_ROLE = { tank: T("r_tank"), soin: T("r_soin"), degats: T("r_degats"), soutien: T("r_soutien") };
   const ICONE_ROLE = {
     tank: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/>',
     soin: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
     degats: '<path d="M20 2 9 13l-2-2-2 2 2.5 2.5L4 19l1 1 3.5-3.5L11 19l2-2-2-2L22 4V2z"/>',
     soutien: '<path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>',
   };
+  // Classe : enregistrée sous son nom anglais, affichée dans la langue de la page (les anciens noms français sont reconnus).
+  const versAnglais = (c) => Object.keys(ESP.classes).find((en) => en === c || ESP.classesFr?.[en] === c) || c;
+  const nomClasse = (c) => ESP.classes[versAnglais(c)] || c;
   const NOM_LANGUE = { fr: "FR", en: "EN", de: "DE", es: "ES", ru: "RU", it: "IT", pt: "PT" };
   const initiales = (n) => (n || "?").trim().split(/\s+/).map((m) => m[0]).join("").slice(0, 2).toUpperCase();
   const siteSur = (u) => /^https?:\/\//i.test(u || "") ? u : "";
@@ -221,21 +224,21 @@
   window.ficheJoueur = function (m, { lien = false } = {}) {
     const nom = m.pseudo || m.identifiant;
     const c = COULEUR[m.couleur] || COULEUR.jade;
-    const depuis = m.cree ? new Date(m.cree).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) : "";
+    const depuis = m.cree ? new Date(m.cree).toLocaleDateString(ESP.lang, ESP.lang === "ru" ? { month: "2-digit", year: "numeric" } : { month: "long", year: "numeric" }) : "";
     const av = /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|https:\/\/[^"'<>\s]+)$/.test(m.avatar || "")
       ? `<img src="${esc(m.avatar)}" alt="">` : `<span>${esc(initiales(nom))}</span>`;
     const roles = (m.roles || []).map((r) => `<span class="role" title="${esc(NOM_ROLE[r] || r)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONE_ROLE[r] || ""}</svg>${esc(NOM_ROLE[r] || r)}</span>`).join("");
     const site = siteSur(m.site);
-    const titreNom = lien ? `<a href="/membres/?u=${encodeURIComponent(m.identifiant)}">${esc(nom)}</a>` : esc(nom);
+    const titreNom = lien ? `<a href="${ESP.membres}?u=${encodeURIComponent(m.identifiant)}">${esc(nom)}</a>` : esc(nom);
     return `<article class="fiche f-${esc(m.faction || "neutre")}" style="--c:${c}">
 <div class="bandeau"></div>
 <div class="ava">${av}</div>
 <h3>${titreNom}</h3>${m.titre ? `<p class="devise">« ${esc(m.titre)} »</p>` : ""}
-<div class="ligne">${m.faction ? `<span class="fac">${m.faction === "horde" ? "Horde" : "Alliance"}</span>` : ""}${m.classe ? `<span class="cls">${esc(m.classe)}</span>` : ""}${m.role && m.role !== "membre" ? `<span class="rang">${esc(ROLE[m.role] || m.role)}</span>` : ""}</div>
+<div class="ligne">${m.faction ? `<span class="fac">${m.faction === "horde" ? "Horde" : "Alliance"}</span>` : ""}${m.classe ? `<span class="cls">${esc(nomClasse(m.classe))}</span>` : ""}${m.role && m.role !== "membre" ? `<span class="rang">${esc(ROLE[m.role] || m.role)}</span>` : ""}</div>
 ${roles ? `<div class="roles">${roles}</div>` : ""}
 ${m.bio ? `<p class="bio">${esc(m.bio)}</p>` : ""}
-<dl>${m.guilde ? `<dt>Guilde</dt><dd>${esc(m.guilde)}</dd>` : ""}${(m.langues || []).length ? `<dt>Langues</dt><dd>${m.langues.map((l) => `<b>${esc(NOM_LANGUE[l] || l)}</b>`).join(" ")}</dd>` : ""}${m.discord ? `<dt>Discord</dt><dd>${esc(m.discord)}</dd>` : ""}${site ? `<dt>Site</dt><dd><a href="${esc(site)}" target="_blank" rel="noopener nofollow ugc">${esc(hote(site))}</a></dd>` : ""}</dl>
-${depuis ? `<p class="depuis">Membre depuis ${esc(depuis)}</p>` : ""}
+<dl>${m.guilde ? `<dt>${esc(T("guilde"))}</dt><dd>${esc(m.guilde)}</dd>` : ""}${(m.langues || []).length ? `<dt>${esc(T("js_langues_dt"))}</dt><dd>${m.langues.map((l) => `<b>${esc(NOM_LANGUE[l] || l)}</b>`).join(" ")}</dd>` : ""}${m.discord ? `<dt>Discord</dt><dd>${esc(m.discord)}</dd>` : ""}${site ? `<dt>${esc(T("js_site_dt"))}</dt><dd><a href="${esc(site)}" target="_blank" rel="noopener nofollow ugc">${esc(hote(site))}</a></dd>` : ""}</dl>
+${depuis ? `<p class="depuis">${esc(T("js_depuis").replace("{d}", depuis))}</p>` : ""}
 </article>`;
   };
 
@@ -256,16 +259,17 @@ ${depuis ? `<p class="depuis">Membre depuis ${esc(depuis)}</p>` : ""}
     const v = valeursProfil();
     const a = avatar === undefined ? avatarActuel : avatar;
     $("#apercu-fiche").innerHTML = ficheJoueur({ ...compte, ...v, avatar: a });
-    $("#avatar-zone").innerHTML = a ? `<img src="${esc(a)}" alt="Votre avatar">` : `<span>${esc(initiales(v.pseudo || compte.identifiant))}</span>`;
+    $("#avatar-zone").innerHTML = a ? `<img src="${esc(a)}" alt="${esc(T("js_votre_avatar"))}">` : `<span>${esc(initiales(v.pseudo || compte.identifiant))}</span>`;
     $("#avatar-zone").style.setProperty("--c", COULEUR[v.couleur]);
     $("#b-avatar-retirer").hidden = !a;
     $("#lien-public").innerHTML = v.public
-      ? `Votre fiche est visible par tous : <a href="/membres/?u=${encodeURIComponent(compte.identifiant)}">voir ma fiche publique →</a>`
-      : "Votre fiche est privée : elle n'apparaît pas dans la page des membres.";
+      ? `${esc(T("js_fiche_publique"))} <a href="${ESP.membres}?u=${encodeURIComponent(compte.identifiant)}">${esc(T("js_voir_fiche"))}</a>`
+      : esc(T("js_fiche_privee"));
   }
   function remplirProfil(c) {
     if (!fp) return;
-    for (const k of ["pseudo", "titre", "bio", "classe", "guilde", "site", "discord", "email"]) fp[k].value = c[k] || "";
+    for (const k of ["pseudo", "titre", "bio", "guilde", "site", "discord", "email"]) fp[k].value = c[k] || "";
+    fp.classe.value = c.classe ? versAnglais(c.classe) : "";
     fp.public.checked = !!c.public;
     const coche = (champ, vals) => fp.querySelectorAll(`[data-champ=${champ}] button`).forEach((b) => b.classList.toggle("ici", vals.includes(b.dataset.v)));
     coche("faction", [c.faction]); coche("roles", c.roles || []); coche("langues", c.langues || []); coche("couleur", [c.couleur || "jade"]);
@@ -293,7 +297,7 @@ ${depuis ? `<p class="depuis">Membre depuis ${esc(depuis)}</p>` : ""}
         ctx.drawImage(bmp, (bmp.width - cote) / 2, (bmp.height - cote) / 2, cote, cote, 0, 0, 256, 256);
         avatar = cv.toDataURL("image/jpeg", 0.85);
         message($("#m-profil"), "");
-      } catch { message($("#m-profil"), "Cette image ne peut pas être lue. Essayez un autre fichier.", true); }
+      } catch { message($("#m-profil"), T("js_image"), true); }
       fp.fichier.value = "";
       apercu();
     });
@@ -304,9 +308,9 @@ ${depuis ? `<p class="depuis">Membre depuis ${esc(depuis)}</p>` : ""}
       if (avatar !== undefined) d.avatar = avatar;
       const b = fp.querySelector("button[type=submit]");
       b.disabled = true;
-      try { const r = await appel("/profil", d); afficher(r.compte); message($("#m-profil"), "Profil enregistré."); }
+      try { const r = await appel("/profil", d); afficher(r.compte); message($("#m-profil"), T("js_profil_ok")); }
       catch (e) {
-        const t = { email: "Cette adresse e-mail n'est pas valide.", site: "L'adresse du site doit commencer par https:// ou http://.", avatar: "Cet avatar n'a pas pu être enregistré." }[e.code];
+        const t = { email: T("js_e_email"), site: T("js_e_site"), avatar: T("js_e_avatar") }[e.code];
         message($("#m-profil"), t || texteErreur(e), true);
       }
       b.disabled = false;
@@ -321,12 +325,12 @@ ${depuis ? `<p class="depuis">Membre depuis ${esc(depuis)}</p>` : ""}
     if (u) {
       galerie.classList.add("seule");
       appel("/membre?u=" + encodeURIComponent(u)).then((r) => {
-        galerie.innerHTML = ficheJoueur(r.membre) + `<p><a href="/membres/">← Tous les membres</a></p>`;
-        document.title = `${r.membre.pseudo || r.membre.identifiant} — Membres — Addons CoA by Strez`;
-      }).catch((e) => vide(e.code === "introuvable" ? "Cette fiche n'existe pas ou n'est pas publique." : texteErreur(e)));
+        galerie.innerHTML = ficheJoueur(r.membre) + `<p><a href="${ESP.membres}">${esc(T("js_tous"))}</a></p>`;
+        document.title = `${r.membre.pseudo || r.membre.identifiant} — ${document.title}`;
+      }).catch((e) => vide(e.code === "introuvable" ? T("js_introuvable") : texteErreur(e)));
     } else {
       appel("/membres").then((r) => {
-        if (!r.membres.length) return vide("Aucune fiche publique pour l'instant. Soyez le premier !");
+        if (!r.membres.length) return vide(T("js_aucune"));
         galerie.innerHTML = r.membres.map((m) => ficheJoueur(m, { lien: true })).join("");
       }).catch((e) => vide(texteErreur(e)));
     }

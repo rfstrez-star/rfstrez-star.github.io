@@ -2,6 +2,12 @@ User-agent: *
 Allow: /
 Disallow: /source/
 Disallow: /compte/
+Disallow: /en/account/
+Disallow: /de/konto/
+Disallow: /es/cuenta/
+Disallow: /ru/akkaunt/
+Disallow: /it/account/
+Disallow: /pt/conta/
 Disallow: /backoffice/
 
 Sitemap: https://rfstrez-star.github.io/sitemap.xml

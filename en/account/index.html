@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>My account — CoA addons by Strez</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=b1310006"><link rel="stylesheet" href="/assets/espace.css?v=07daf113">
+</head><body>
+<header class="site"><div class="l"><a class="marque" href="/en/">CoA addons by <i>Strez</i></a><div class="outils"><a class="rub" href="/en/guilds/">Guilds</a><nav aria-label="Addons"><details class="lang addons"><summary>Addons</summary><ul><li><a href="/en/coa-translate/">CoA Translate</a></li><li><a href="/en/coa-codex/">CoA Codex</a></li><li><a href="/en/coa-buff-tracker/">CoA Buff Tracker</a></li><li><a href="/en/bazaar-token/">Bazaar Token</a></li><li><a href="/en/stones-of-retreat/">Stones of Retreat</a></li><li><a href="/en/coa-stat-priority/">CoA Stat Priority</a></li><li><a href="/en/heirlooms/">Heirlooms</a></li></ul></details></nav><a class="compte" href="/en/account/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Account</span></a><details class="lang"><summary aria-label="Languages : English">EN</summary><ul><li><a href="/compte/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/account/" hreflang="en" lang="en" aria-current=true>English</a></li><li><a href="/de/konto/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/cuenta/" hreflang="es" lang="es">Español</a></li><li><a href="/ru/akkaunt/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/it/account/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/conta/" hreflang="pt" lang="pt">Português</a></li></ul></details></div></div></header>
+<main class="esp">
+<h1>Member <span>area</span></h1><p class="sous">Your account on Strez's addon site.</p>
+<div class="accueil-compte" data-deconnecte>
+<section class="carte">
+<h2>Sign in</h2>
+<form id="f-connexion"><label for="c-id">Username</label><input id="c-id" name="identifiant" autocomplete="username" required>
+<label for="c-mdp">Password</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button></form><div id="m-connexion"></div>
+<p class="perdu"><button type="button" class="lien" id="b-perdu">Forgot your password?</button></p>
+<form id="f-recuperer" class="cache">
+<p class="aide">Enter your username and the <b>recovery code</b> you got when you created your account (or generated in your account). No code? Contact Strez: he can give you a temporary password.</p>
+<label>Username</label><input name="identifiant" autocomplete="username" required>
+<label>Recovery code</label><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+<label>New password (at least 10 characters)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>New password, once more</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">Change my password</button></form><div id="m-recuperer"></div>
+</section>
+<section class="carte nouveau">
+<h2>Create an account</h2>
+<p class="aide">Free. Create your player card, pick an avatar and appear on the members page if you like.</p>
+<form id="f-creer"><label for="n-id">Username <small>(3 to 24 characters: letters, digits, . _ -)</small></label><input id="n-id" name="identifiant" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]{3,24}" required>
+<label for="n-mdp">Password <small>(at least 10 characters)</small></label><input id="n-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mdp2">Password, once more</label><input id="n-mdp2" name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<label for="n-mail">Email address <small>(optional, never shown)</small></label><input id="n-mail" name="email" type="email" maxlength="120" autocomplete="email">
+<label class="piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<button type="submit">Create my account</button></form><div id="m-creer"></div>
+</section>
+</div>
+<section class="carte secours cache" id="boite-secours" role="alertdialog" aria-labelledby="t-secours">
+<h2 id="t-secours">🔑 Your recovery code</h2>
+<p>Write it down or save it now: it will <b>never be shown again</b>. Together with your username, it lets you choose a new password if you forget yours.</p>
+<p class="code" id="code-secours"></p>
+<div class="actions"><button type="button" id="b-copier">Copy</button><button type="button" class="sec" id="b-telecharger">Download (.txt)</button><button type="button" class="sec" id="b-note">I've saved my code</button></div>
+</section>
+<section class="carte" data-connecte>
+<div class="entete"><div><h2 style="margin:0">My account</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Sign out</button></div>
+<p data-niveau="2"><a href="/backoffice/">Open the back office →</a></p>
+</section>
+
+<section class="profil" data-connecte>
+<div class="col-fiche">
+<p class="etiquette">Your card preview</p>
+<div id="apercu-fiche"></div>
+<p class="lienpublic" id="lien-public"></p>
+</div>
+<form id="f-profil" class="carte">
+<h2>My profile</h2><div id="m-bienvenue"></div>
+<fieldset><legend>Identity</legend>
+<div class="avatar-choix"><div class="avatar-zone" id="avatar-zone"></div>
+<div><label class="bouton-fichier">Choose an avatar<input type="file" name="fichier" accept="image/jpeg,image/png,image/webp"></label>
+<button type="button" class="sec petit" id="b-avatar-retirer">Remove</button>
+<p class="aide">Cropped to a square and resized automatically.</p></div></div>
+<label>In-game name</label><input name="pseudo" maxlength="40" placeholder="e.g. Zerts">
+<label>Title or motto</label><input name="titre" maxlength="60" placeholder="e.g. Bane of Murlocs">
+<label>About me <small>(400 characters)</small></label><textarea name="bio" maxlength="400" rows="4" placeholder="Your play style, when you play, what you're looking for…"></textarea>
+</fieldset>
+<fieldset><legend>In game</legend>
+<label>Faction</label><div class="puces" data-champ="faction" data-unique><button type="button" data-v="alliance">Alliance</button><button type="button" data-v="horde">Horde</button></div>
+<label>Favourite class</label><select name="classe"><option value="">—</option><option value="Barbarian">Barbarian</option><option value="Bloodmage">Bloodmage</option><option value="Chronomancer">Chronomancer</option><option value="Cultist">Cultist</option><option value="Felsworn">Felsworn</option><option value="Guardian">Guardian</option><option value="Knight of Xoroth">Knight of Xoroth</option><option value="Necromancer">Necromancer</option><option value="Primalist">Primalist</option><option value="Pyromancer">Pyromancer</option><option value="Ranger">Ranger</option><option value="Reaper">Reaper</option><option value="Runemaster">Runemaster</option><option value="Starcaller">Starcaller</option><option value="Stormbringer">Stormbringer</option><option value="Sun Cleric">Sun Cleric</option><option value="Templar">Templar</option><option value="Tinker">Tinker</option><option value="Venomancer">Venomancer</option><option value="Witch Doctor">Witch Doctor</option><option value="Witch Hunter">Witch Hunter</option></select>
+<label>Roles</label><div class="puces" data-champ="roles"><button type="button" data-v="tank">Tank</button><button type="button" data-v="soin">Healer</button><button type="button" data-v="degats">Damage</button><button type="button" data-v="soutien">Support</button></div>
+<label>Guild</label><input name="guilde" maxlength="40" placeholder="e.g. The Guardians of Azeroth">
+<label>Languages spoken</label><div class="puces" data-champ="langues"><button type="button" data-v="fr">Français</button><button type="button" data-v="en">English</button><button type="button" data-v="de">Deutsch</button><button type="button" data-v="es">Español</button><button type="button" data-v="ru">Русский</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="pt">Português</button></div>
+</fieldset>
+<fieldset><legend>Links</legend>
+<label>Website or channel</label><input name="site" type="url" maxlength="200" placeholder="https://…">
+<label>Discord name</label><input name="discord" maxlength="40" placeholder="e.g. strez">
+</fieldset>
+<fieldset><legend>Look</legend>
+<label>Card colour</label><div class="couleurs" data-champ="couleur"><button type="button" data-v="jade" title="Jade"></button><button type="button" data-v="or" title="Gold"></button><button type="button" data-v="azur" title="Azure"></button><button type="button" data-v="pourpre" title="Purple"></button><button type="button" data-v="braise" title="Ember"></button><button type="button" data-v="givre" title="Frost"></button></div>
+</fieldset>
+<fieldset><legend>Visibility</legend>
+<label class="interrupteur"><input type="checkbox" name="public"><span></span>Show my card on the members page</label>
+<p class="aide">Your email address is never shown.</p>
+<label>Email address (private, optional)</label><input name="email" type="email" maxlength="120">
+</fieldset>
+<button type="submit">Save my profile</button><div id="m-profil"></div>
+</form>
+</section>
+
+<section class="carte" data-connecte>
+<h2>Recovery code</h2>
+<p class="aide">It lets you recover your account if you forget your password. Generating a new code replaces the old one, which will stop working.</p>
+<button type="button" class="sec" id="b-secours">Generate a new recovery code</button><div id="m-secours"></div>
+</section>
+<section class="carte" data-connecte>
+<h2>Change password</h2>
+<form id="f-motdepasse"><label>Current password</label><input name="ancien" type="password" autocomplete="current-password" required>
+<label>New password (at least 10 characters)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>New password, once more</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">Change</button></form><div id="m-motdepasse"></div>
+</section>
+</main><script>window.ESP={"t": {"titre_compte": "My account", "h1_compte": "Member <span>area<\/span>", "sous_compte": "Your account on Strez's addon site.", "connexion": "Sign in", "identifiant": "Username", "motdepasse": "Password", "seconnecter": "Sign in", "perdu": "Forgot your password?", "perdu_aide": "Enter your username and the <b>recovery code<\/b> you got when you created your account (or generated in your account). No code? Contact Strez: he can give you a temporary password.", "code": "Recovery code", "nouveau_mdp": "New password (at least 10 characters)", "nouveau_mdp2": "New password, once more", "changer_mon_mdp": "Change my password", "creer": "Create an account", "creer_aide": "Free. Create your player card, pick an avatar and appear on the members page if you like.", "identifiant_aide": "(3 to 24 characters: letters, digits, . _ -)", "mdp_aide": "(at least 10 characters)", "mdp2": "Password, once more", "email": "Email address", "email_aide": "(optional, never shown)", "creer_btn": "Create my account", "secours_titre": "Your recovery code", "secours_texte": "Write it down or save it now: it will <b>never be shown again<\/b>. Together with your username, it lets you choose a new password if you forget yours.", "copier": "Copy", "telecharger": "Download (.txt)", "note": "I've saved my code", "moncompte": "My account", "deconnexion": "Sign out", "backoffice": "Open the back office →", "apercu": "Your card preview", "monprofil": "My profile", "identite": "Identity", "choisir_avatar": "Choose an avatar", "retirer": "Remove", "avatar_aide": "Cropped to a square and resized automatically.", "pseudo": "In-game name", "pseudo_ex": "e.g. Zerts", "titre": "Title or motto", "titre_ex": "e.g. Bane of Murlocs", "bio": "About me", "bio_aide": "(400 characters)", "bio_ex": "Your play style, when you play, what you're looking for…", "enjeu": "In game", "faction": "Faction", "classe": "Favourite class", "roles": "Roles", "r_tank": "Tank", "r_soin": "Healer", "r_degats": "Damage", "r_soutien": "Support", "guilde": "Guild", "guilde_ex": "e.g. The Guardians of Azeroth", "langues": "Languages spoken", "liens": "Links", "site": "Website or channel", "discord": "Discord name", "discord_ex": "e.g. strez", "apparence": "Look", "couleur": "Card colour", "c_jade": "Jade", "c_or": "Gold", "c_azur": "Azure", "c_pourpre": "Purple", "c_braise": "Ember", "c_givre": "Frost", "visibilite": "Visibility", "public": "Show my card on the members page", "email_jamais": "Your email address is never shown.", "email_prive": "Email address (private, optional)", "enregistrer": "Save my profile", "secours_carte_aide": "It lets you recover your account if you forget your password. Generating a new code replaces the old one, which will stop working.", "secours_btn": "Generate a new recovery code", "changer_titre": "Change password", "mdp_actuel": "Current password", "changer_btn": "Change", "titre_membres": "Members", "meta_membres": "Conquest of Azeroth players registered on Strez's addon site: classes, roles, guilds and languages spoken.", "h1_membres": "The <span>members<\/span>", "sous_membres": "Players who chose to show their card.", "lien_compte": "Create or edit yours →", "chargement": "Loading cards…", "js_role_membre": "Member", "js_role_moderateur": "Moderator", "js_role_admin": "Administrator", "js_e_identifiants": "Wrong username or password.", "js_e_trop": "Too many attempts. Try again in 15 minutes.", "js_e_ancien": "The current password is wrong.", "js_e_court": "The new password must be at least 10 characters long.", "js_e_champs": "Check the fields (username of 3 to 24 characters, password of at least 10).", "js_e_existe": "This username is taken. Please choose another one.", "js_e_tropcomptes": "Too many accounts created from your connection today. Try again tomorrow.", "js_e_email": "This email address is not valid.", "js_e_code": "Wrong username or recovery code.", "js_e_site": "The website address must start with https:// or http://.", "js_e_avatar": "This avatar could not be saved.", "js_e_service": "The service is not responding, try again in a moment.", "js_image": "This image can't be read. Try another file.", "js_differents": "The two passwords don't match.", "js_bienvenue": "Welcome! Your account has been created. Fill in your card below, then save.", "js_recupere": "Password changed, you are signed in. Your old recovery code has been replaced by the new one shown above.", "js_copie": "Copied ✓", "js_copie_ko": "Copy failed", "js_confirme_code": "Generate a new code? The old one will stop working.", "js_profil_ok": "Profile saved.", "js_mdp_ok": "Password changed.", "js_fiche_publique": "Your card is visible to everyone:", "js_voir_fiche": "see my public card →", "js_fiche_privee": "Your card is private: it doesn't appear on the members page.", "js_votre_avatar": "Your avatar", "js_depuis": "Member since {d}", "js_langues_dt": "Languages", "js_site_dt": "Website", "js_tous": "← All members", "js_introuvable": "This card doesn't exist or isn't public.", "js_aucune": "No public cards yet. Be the first!", "js_fichier": "CoA Addons by Strez — recovery code\n\nUsername: {id}\nRecovery code: {code}\n\nForgot your password: {url} → “Forgot your password?”\nKeep this file somewhere safe.\n", "js_fichier_nom": "recovery-code"}, "lang": "en", "membres": "/en/members/", "compte": "/en/account/", "classes": {"Barbarian": "Barbarian", "Chronomancer": "Chronomancer", "Cultist": "Cultist", "Felsworn": "Felsworn", "Guardian": "Guardian", "Knight of Xoroth": "Knight of Xoroth", "Templar": "Templar", "Necromancer": "Necromancer", "Primalist": "Primalist", "Pyromancer": "Pyromancer", "Ranger": "Ranger", "Reaper": "Reaper", "Runemaster": "Runemaster", "Bloodmage": "Bloodmage", "Starcaller": "Starcaller", "Stormbringer": "Stormbringer", "Sun Cleric": "Sun Cleric", "Tinker": "Tinker", "Venomancer": "Venomancer", "Witch Doctor": "Witch Doctor", "Witch Hunter": "Witch Hunter"}, "classesFr": {"Barbarian": "Barbare", "Chronomancer": "Chronomancien", "Cultist": "Cultiste", "Felsworn": "Gangrelié", "Guardian": "Gardien", "Knight of Xoroth": "Chevalier de Xoroth", "Templar": "Templier", "Necromancer": "Nécromancien", "Primalist": "Primaliste", "Pyromancer": "Pyromancien", "Ranger": "Rôdeur", "Reaper": "Faucheur", "Runemaster": "Maître des runes", "Bloodmage": "Mage de sang", "Starcaller": "Astromancien", "Stormbringer": "Porte-foudre", "Sun Cleric": "Clerc du soleil", "Tinker": "Bricoleur", "Venomancer": "Venimancien", "Witch Doctor": "Féticheur", "Witch Hunter": "Chasseur de sorcières"}}</script><script src="/assets/site.js?v=5d8b50b3" defer></script><script src="/assets/espace.js?v=5bd32a09" defer></script></body></html>

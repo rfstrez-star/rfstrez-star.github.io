@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from contenu import *
 from dessins import medaillon, minimap, symboles
+sys.path.insert(0, str(Path(__file__).resolve().parent / "espace"))
+from textes import T as TE, COMPTE, MEMBRES
 
 BASE = "https://rfstrez-star.github.io"
 GOOGLE = "-RAC4kMC3Vtgqbz3Pczw_GjWkUYKaE8n0fF6MWDYagg"  # validation Google Search Console, à garder en place
@@ -260,12 +262,12 @@ def entete(a, l):
     nav = f'<details class="lang addons"><summary>{t("addons", l)}</summary><ul>' + "".join(f'<li><a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a></li>' for x in ADDONS) + "</ul></details>"
     marque = t("site", l).replace("Strez", "<i>Strez</i>")
     menu = f'<details class="lang"><summary aria-label="{t("langues", l)} : {NOMS[l]}">{LG[l].upper()}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
-    compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
+    compte = f'<a class="compte" href="{chemin(COMPTE, l)}" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
     return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><a class="rub" href="{url(GUILDE, l)}"{" aria-current=page" if a in (GUILDE, INSCRIPTION) else ""}>{GUILDE["nom"][l]}</a><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
 
 
 def pied(l):
-    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="/membres/">{t("membres", l)}</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="{chemin(MEMBRES, l)}">{t("membres", l)}</a><a href="{chemin(COMPTE, l)}">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
 
 
 def corps(a, l):
@@ -354,16 +356,32 @@ def site():
     # Espace membre et back-office (pages fixes, en français, non référencées).
     for n in ("espace.css", "espace.js"):
         shutil.copy(ICI / "espace" / n, RACINE / "assets" / n)
-    classes = "".join(f'<option value="{escape(CLASSES_FR[c["en"]])}">{escape(CLASSES_FR[c["en"]])}</option>' for c in sorted(CL, key=lambda c: CLASSES_FR[c["en"]]))
-    for n in ("compte", "backoffice", "membres"):
-        (RACINE / n).mkdir(exist_ok=True)
-        v = {f: hashlib.sha256((ICI / d / f).read_bytes()).hexdigest()[:8] for d, f in (("", "style.css"), ("espace", "espace.css"), ("espace", "espace.js"))}
-        page = (ICI / "espace" / (n + ".html")).read_text("utf8")
-        v["site.js"] = VERSION_JS
+    # Espace membre : pages du compte et des membres dans chaque langue ; back-office en français.
+    v = {f: hashlib.sha256((ICI / d / f).read_bytes()).hexdigest()[:8] for d, f in (("", "style.css"), ("espace", "espace.css"), ("espace", "espace.js"))}
+    v["site.js"] = VERSION_JS
+    nom_classe = lambda c, l: CLASSES_FR[c["en"]] if l == 0 else c["en"]
+
+    def espace(modele, a, l):
+        page = (ICI / "espace" / modele).read_text("utf8")
         for f, h in v.items():
             page = page.replace(f'/assets/{f}"', f'/assets/{f}?v={h}"')
-        page = page.replace("<!--ENTETE-->", entete(None, 0)).replace("<!--CLASSES-->", classes)
-        (RACINE / n / "index.html").write_text(page, "utf8")
+        rang = sorted(CL, key=lambda c: nom_classe(c, l))
+        classes = "".join(f'<option value="{escape(c["en"])}">{escape(nom_classe(c, l))}</option>' for c in rang)
+        esp = {"t": {k: x[l] for k, x in TE.items()}, "lang": LG[l], "membres": chemin(MEMBRES, l), "compte": chemin(COMPTE, l),
+               "classes": {c["en"]: nom_classe(c, l) for c in CL}, "classesFr": {c["en"]: CLASSES_FR[c["en"]] for c in CL}}
+        page = page.replace("<!--ENTETE-->", entete(a, l)).replace("<!--CLASSES-->", classes)
+        page = page.replace("{{ESP}}", "<script>window.ESP=" + json.dumps(esp, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+        page = page.replace("{{LANG}}", LG[l]).replace("{{SITE}}", t("site", l)).replace("{{URL_COMPTE}}", chemin(COMPTE, l))
+        page = re.sub(r"\{\{(\w+)\}\}", lambda m: TE[m.group(1)][l], page)
+        return page
+
+    for l in TOUTES:
+        for a, modele in ((COMPTE, "compte.html"), (MEMBRES, "membres.html")):
+            d = RACINE / chemin(a, l).strip("/")
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(espace(modele, a, l), "utf8")
+    (RACINE / "backoffice").mkdir(exist_ok=True)
+    (RACINE / "backoffice" / "index.html").write_text(espace("backoffice.html", None, 0), "utf8")
     from dessins import GLYPHES
     s = symboles()
     un = s.split('<symbol id="m-codex" viewBox="0 0 64 64">')[1].split("</symbol>")[0]
@@ -373,7 +391,8 @@ def site():
         x += f"<url><loc>{u}</loc><lastmod>{dates[u]}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{LG[i]}" href="{BASE}{chemin(a, i)}"/>' for i in TOUTES)
         x += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{chemin(a, 1)}"/>' + "".join(f"<image:image><image:loc>{BASE}{i}</image:loc></image:image>" for i in images) + "</url>\n"
     plan.write_text(x + "</urlset>\n", "utf8")
-    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\nDisallow: /compte/\nDisallow: /backoffice/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
+    interdits = "".join(f"Disallow: {chemin(COMPTE, l)}\n" for l in TOUTES)
+    (RACINE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /source/\n{interdits}Disallow: /backoffice/\n\nSitemap: {BASE}/sitemap.xml\n", "utf8")
     (RACINE / ".nojekyll").write_text("")
     (RACINE / "404.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{UI["p404"][0]}</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/style.css"></head>
