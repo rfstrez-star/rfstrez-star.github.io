@@ -265,7 +265,7 @@ def entete(a, l):
 
 
 def pied(l):
-    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="/membres/">{t("membres", l)}</a><a href="/compte/">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
 
 
 def corps(a, l):
@@ -354,12 +354,15 @@ def site():
     # Espace membre et back-office (pages fixes, en français, non référencées).
     for n in ("espace.css", "espace.js"):
         shutil.copy(ICI / "espace" / n, RACINE / "assets" / n)
-    for n in ("compte", "backoffice"):
+    classes = "".join(f'<option value="{escape(CLASSES_FR[c["en"]])}">{escape(CLASSES_FR[c["en"]])}</option>' for c in sorted(CL, key=lambda c: CLASSES_FR[c["en"]]))
+    for n in ("compte", "backoffice", "membres"):
         (RACINE / n).mkdir(exist_ok=True)
         v = {f: hashlib.sha256((ICI / d / f).read_bytes()).hexdigest()[:8] for d, f in (("", "style.css"), ("espace", "espace.css"), ("espace", "espace.js"))}
         page = (ICI / "espace" / (n + ".html")).read_text("utf8")
+        v["site.js"] = VERSION_JS
         for f, h in v.items():
             page = page.replace(f'/assets/{f}"', f'/assets/{f}?v={h}"')
+        page = page.replace("<!--ENTETE-->", entete(None, 0)).replace("<!--CLASSES-->", classes)
         (RACINE / n / "index.html").write_text(page, "utf8")
     from dessins import GLYPHES
     s = symboles()

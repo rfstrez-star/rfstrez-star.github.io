@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Mon compte — Addons CoA by Strez</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=cd1ced00"><link rel="stylesheet" href="/assets/espace.css?v=21485bc3">
-</head><body><main class="esp">
-<p><a href="/">← Addons CoA by Strez</a></p>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=b1310006"><link rel="stylesheet" href="/assets/espace.css?v=70684a29">
+</head><body>
+<header class="site"><div class="l"><a class="marque" href="/">Addons CoA by <i>Strez</i></a><div class="outils"><a class="rub" href="/guildes/">Guildes</a><nav aria-label="Les addons"><details class="lang addons"><summary>Les addons</summary><ul><li><a href="/coa-translate/">CoA Translate</a></li><li><a href="/coa-codex/">CoA Codex</a></li><li><a href="/coa-buff-tracker/">CoA Buff Tracker</a></li><li><a href="/jetons-du-bazar/">Jetons du Bazar</a></li><li><a href="/pierres-de-retraite/">Pierres de retraite</a></li><li><a href="/coa-stat-priority/">CoA Stat Priority</a></li><li><a href="/equipements-heritage/">Équipements Héritage</a></li></ul></details></nav><a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Compte</span></a><details class="lang"><summary aria-label="Langues : Français">FR</summary><ul><li><a href="/" hreflang="fr" lang="fr" aria-current=true>Français</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li></ul></details></div></div></header>
+<main class="esp">
 <h1>Espace <span>membre</span></h1><p class="sous">Votre compte sur le site des addons de Strez.</p>
 <section class="carte" data-deconnecte>
 <h2>Connexion</h2>
@@ -15,12 +16,47 @@
 <div class="entete"><div><h2 style="margin:0">Mon compte</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Se déconnecter</button></div>
 <p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
 </section>
-<section class="carte" data-connecte>
+
+<section class="profil" data-connecte>
+<div class="col-fiche">
+<p class="etiquette">Aperçu de votre fiche</p>
+<div id="apercu-fiche"></div>
+<p class="lienpublic" id="lien-public"></p>
+</div>
+<form id="f-profil" class="carte">
 <h2>Mon profil</h2>
-<form id="f-profil"><label>Pseudo en jeu (affiché sur le site)</label><input name="pseudo" maxlength="40" placeholder="ex. Zerts Strez">
-<label>Adresse e-mail (facultative)</label><input name="email" type="email" maxlength="120">
-<button type="submit">Enregistrer</button></form><div id="m-profil"></div>
+<fieldset><legend>Identité</legend>
+<div class="avatar-choix"><div class="avatar-zone" id="avatar-zone"></div>
+<div><label class="bouton-fichier">Choisir un avatar<input type="file" name="fichier" accept="image/jpeg,image/png,image/webp"></label>
+<button type="button" class="sec petit" id="b-avatar-retirer">Retirer</button>
+<p class="aide">Recadré en carré et réduit automatiquement.</p></div></div>
+<label>Pseudo en jeu</label><input name="pseudo" maxlength="40" placeholder="ex. Zerts">
+<label>Titre ou devise</label><input name="titre" maxlength="60" placeholder="ex. Fléau des murlocs">
+<label>Présentation <small>(400 caractères)</small></label><textarea name="bio" maxlength="400" rows="4" placeholder="Votre style de jeu, vos horaires, ce que vous cherchez…"></textarea>
+</fieldset>
+<fieldset><legend>En jeu</legend>
+<label>Faction</label><div class="puces" data-champ="faction" data-unique><button type="button" data-v="alliance">Alliance</button><button type="button" data-v="horde">Horde</button></div>
+<label>Classe favorite</label><select name="classe"><option value="">—</option><option value="Astromancien">Astromancien</option><option value="Barbare">Barbare</option><option value="Bricoleur">Bricoleur</option><option value="Chasseur de sorcières">Chasseur de sorcières</option><option value="Chevalier de Xoroth">Chevalier de Xoroth</option><option value="Chronomancien">Chronomancien</option><option value="Clerc du soleil">Clerc du soleil</option><option value="Cultiste">Cultiste</option><option value="Faucheur">Faucheur</option><option value="Féticheur">Féticheur</option><option value="Gangrelié">Gangrelié</option><option value="Gardien">Gardien</option><option value="Mage de sang">Mage de sang</option><option value="Maître des runes">Maître des runes</option><option value="Nécromancien">Nécromancien</option><option value="Porte-foudre">Porte-foudre</option><option value="Primaliste">Primaliste</option><option value="Pyromancien">Pyromancien</option><option value="Rôdeur">Rôdeur</option><option value="Templier">Templier</option><option value="Venimancien">Venimancien</option></select>
+<label>Rôles</label><div class="puces" data-champ="roles"><button type="button" data-v="tank">Tank</button><button type="button" data-v="soin">Soins</button><button type="button" data-v="degats">Dégâts</button><button type="button" data-v="soutien">Soutien</button></div>
+<label>Guilde</label><input name="guilde" maxlength="40" placeholder="ex. Les Gardiens d'Azeroth">
+<label>Langues parlées</label><div class="puces" data-champ="langues"><button type="button" data-v="fr">Français</button><button type="button" data-v="en">English</button><button type="button" data-v="de">Deutsch</button><button type="button" data-v="es">Español</button><button type="button" data-v="ru">Русский</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="pt">Português</button></div>
+</fieldset>
+<fieldset><legend>Liens</legend>
+<label>Site web ou chaîne</label><input name="site" type="url" maxlength="200" placeholder="https://…">
+<label>Pseudo Discord</label><input name="discord" maxlength="40" placeholder="ex. strez">
+</fieldset>
+<fieldset><legend>Apparence</legend>
+<label>Couleur de la fiche</label><div class="couleurs" data-champ="couleur"><button type="button" data-v="jade" title="Jade"></button><button type="button" data-v="or" title="Or"></button><button type="button" data-v="azur" title="Azur"></button><button type="button" data-v="pourpre" title="Pourpre"></button><button type="button" data-v="braise" title="Braise"></button><button type="button" data-v="givre" title="Givre"></button></div>
+</fieldset>
+<fieldset><legend>Visibilité</legend>
+<label class="interrupteur"><input type="checkbox" name="public"><span></span>Afficher ma fiche dans la page des membres</label>
+<p class="aide">Votre adresse e-mail n'est jamais affichée.</p>
+<label>Adresse e-mail (privée, facultative)</label><input name="email" type="email" maxlength="120">
+</fieldset>
+<button type="submit">Enregistrer mon profil</button><div id="m-profil"></div>
+</form>
 </section>
+
 <section class="carte" data-connecte>
 <h2>Changer de mot de passe</h2>
 <form id="f-motdepasse"><label>Mot de passe actuel</label><input name="ancien" type="password" autocomplete="current-password" required>
@@ -28,4 +64,4 @@
 <label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
 <button type="submit">Changer</button></form><div id="m-motdepasse"></div>
 </section>
-</main><script src="/assets/espace.js?v=cb67b3c4" defer></script></body></html>
+</main><script src="/assets/site.js?v=5d8b50b3" defer></script><script src="/assets/espace.js?v=9c74e3c5" defer></script></body></html>

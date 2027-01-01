@@ -15,12 +15,25 @@ document.querySelectorAll("details.lang").forEach((menu) => {
   });
 });
 
-// Bouton Compte du bandeau : affiche le nom de la personne connectée (gardé par l'espace membre).
-const compte = document.querySelector("[data-compte]");
-try {
-  const nom = localStorage.getItem("strez_jeton") && localStorage.getItem("strez_nom");
-  if (compte && nom) { compte.querySelector("span").textContent = nom; compte.classList.add("connecte"); }
-} catch {}
+// Bouton Compte du bandeau : nom et avatar de la personne connectée (gardés par l'espace membre).
+window.majCompteEntete = () => {
+  const compte = document.querySelector("[data-compte]");
+  if (!compte) return;
+  let nom = null, av = null, coul = null;
+  try { nom = localStorage.getItem("strez_jeton") && localStorage.getItem("strez_nom"); av = localStorage.getItem("strez_avatar"); coul = localStorage.getItem("strez_couleur"); } catch {}
+  compte.classList.toggle("connecte", !!nom);
+  compte.querySelector("span").textContent = nom || compte.dataset.libelle;
+  compte.querySelector("img.mini")?.remove();
+  const icone = compte.querySelector("svg");
+  if (nom && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(av || "")) {
+    const im = document.createElement("img");
+    im.className = "mini"; im.src = av; im.alt = "";
+    const c = { jade: "#35d0a5", or: "#f5b942", azur: "#5a9cff", pourpre: "#b07cff", braise: "#ff7a45", givre: "#8fd8ff" }[coul];
+    if (c) im.style.setProperty("--c", c);
+    icone.style.display = "none"; icone.after(im);
+  } else icone.style.display = "";
+};
+(() => { const c = document.querySelector("[data-compte]"); if (c) c.dataset.libelle = c.querySelector("span").textContent; window.majCompteEntete(); })();
 
 // Recherche de guilde : liste des guildes validées, filtrée par faction, langue et style (comme dans le lanceur).
 const zone = document.querySelector("[data-guildes]");

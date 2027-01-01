@@ -86,3 +86,4 @@ h1,h2,h3{overflow-wrap:break-word}
 .apercu{display:flex;align-items:center;gap:1rem;margin-top:.4rem}.apercu img{width:96px;height:96px;border:1px solid var(--jade)}.apercu .btn{min-height:38px;font:inherit;font-size:.95rem;cursor:pointer}
 @media(max-width:560px){.guilde.avec-image{grid-template-columns:64px minmax(0,1fr)}.guilde .blason{width:64px;height:64px}}
 .apercu[hidden]{display:none}
+.compte .mini{width:1.35rem;height:1.35rem;border-radius:50%;object-fit:cover;border:2px solid var(--c,#35d0a5);margin:-.15rem 0}
