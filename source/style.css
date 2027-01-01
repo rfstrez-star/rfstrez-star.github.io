@@ -23,7 +23,8 @@ header nav a:hover,.lang summary:hover,header nav a[aria-current]{color:var(--ja
 .hero p.i{font-size:1.25rem;color:var(--doux);margin-top:1.1rem}.accueil{background:radial-gradient(circle at 74% 50%,#143c40 0,#0e131b 58%)}
 .bt{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:.55rem 1.25rem;background:var(--jade);color:#06231c;font-weight:700;text-decoration:none;border:1px solid var(--jade)}
-.btn:hover{background:#5be3bd}.btn.s{background:none;color:var(--texte);border-color:var(--trait)}.btn.s:hover{border-color:var(--jade);color:var(--jade)}
+.btn:hover{background:#5be3bd}.btn.s{background:none;color:var(--texte);border-color:var(--trait)}.btn.s:hover{border-color:var(--jade);color:var(--jade)}.btn.or{background:var(--or);border-color:var(--or);color:#2a1c00}.btn.or:hover{background:#ffcb66}
+.jeu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin-top:1.5rem;padding:1rem 1.2rem;background:var(--ardoise);border:1px solid var(--or)}.jeu p{flex:1 1 15rem;margin:0;color:var(--doux)}.jeu span{white-space:nowrap}.jeu b{display:block;color:var(--texte);font-size:1.15rem}
 .carte a{text-decoration:none}.carte text{font:700 23px "Alegreya Sans","Segoe UI",sans-serif;fill:#eef3f6;paint-order:stroke;stroke:#0e131b;stroke-width:6px;stroke-linejoin:round}
 .carte a .m{transition:transform .2s;transform-box:fill-box;transform-origin:center}.carte a:hover .m{transform:scale(1.1)}.carte a:hover text{fill:var(--jade)}
 .phare .l{display:grid;gap:1.6rem}.phare img{width:100%;border:1px solid var(--trait)}

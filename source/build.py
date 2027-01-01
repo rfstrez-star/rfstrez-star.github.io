@@ -109,11 +109,25 @@ def contact(l):
 <p class="msg" role="status" hidden></p><button class="btn" type="submit">{c("envoyer")}</button></form></div></section>'''
 
 
+# Lien vers le jeu lui-même (client de Conquest of Azeroth).
+JEU = "https://coa-core.org/"
+TJ = {
+    "question": ("Pas encore le jeu ?", "Don't have the game yet?", "Noch kein Spiel?", "¿Aún no tienes el juego?", "Ещё нет игры?", "Non hai ancora il gioco?", "Ainda não tem o jogo?"),
+    "texte": ("Conquest of Azeroth se télécharge sur coa-core.org.", "Get Conquest of Azeroth on coa-core.org.", "Conquest of Azeroth gibt es auf coa-core.org.", "Conquest of Azeroth se descarga en coa-core.org.", "Conquest of Azeroth можно скачать на coa-core.org.", "Conquest of Azeroth si scarica da coa-core.org.", "Conquest of Azeroth pode ser baixado em coa-core.org."),
+    "bouton": ("Télécharger le jeu", "Download the game", "Spiel herunterladen", "Descargar el juego", "Скачать игру", "Scarica il gioco", "Baixar o jogo"),
+}
+
+
+def lien_jeu(l, classe=""):
+    return f'<a{classe} href="{JEU}" target="_blank" rel="noopener">{TJ["bouton"][l]}</a>'
+
+
 def accueil(l):
     ordre = [ADDONS[i] for i in (0, 1, 2, 5, 6, 4, 3)]
     tr = ADDONS[0]
     return f'''<section class="hero accueil b"><div class="l"><div><h1>{t("home_h1", l)}</h1><p class="i">{t("home_intro", l)}</p>
-<div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div></div>
+<div class="bt"><a class="btn" href="{EXE}">{t("telech_exe", l)}</a><a class="btn s" href="{url(tr, l)}">{t("voir_trad", l)}</a></div>
+<div class="jeu"><p><b>{TJ["question"][l]}</b> {TJ["texte"][l].replace("coa-core.org", "<span>coa-core.org</span>")}</p>{lien_jeu(l, ' class="btn or"')}</div></div>
 {minimap([(a["icone"], a["nom"][l], url(a, l)) for a in ordre], t("carte", l))}</div></section>
 {vitrine_guildes(l)}
 <section class="b ard phare"><div class="l"><div class="duo">{medaillon("traduction")}<div><h2>{tr["h1"][l]}</h2><p>{tr["court"][l]}</p></div><a class="btn" href="{url(tr, l)}">{t("voir", l)}</a></div><div class="defile" tabindex="0">{img(tr["large"], l)}</div></div></section>
@@ -143,7 +157,7 @@ def classes(l):
 def page_addon(a, l):
     vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, "")}</figure>'
     bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
-    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
+    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)<br>{lien_jeu(l)}</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
     blocs = []
     if "large" in a:
         blocs.append(f'<h2>{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div>')
@@ -326,7 +340,7 @@ def entete(a, l):
 
 
 def pied(l):
-    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a><a href="{GH.rstrip("/")}">GitHub</a><a href="{chemin(MEMBRES, l)}">{t("membres", l)}</a><a href="{chemin(COMPTE, l)}">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
+    return f'<footer><div class="l"><nav>{"".join(f"""<a href="{url(x, l)}">{x["nom"][l]}</a>""" for x in ADDONS)}<a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a>{lien_jeu(l)}<a href="{GH.rstrip("/")}">GitHub</a><a href="{chemin(MEMBRES, l)}">{t("membres", l)}</a><a href="{chemin(COMPTE, l)}">{t("espace", l)}</a></nav><p>{t("legal", l)}</p></div></footer>'
 
 
 def corps(a, l):

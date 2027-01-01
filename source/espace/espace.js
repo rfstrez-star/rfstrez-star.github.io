@@ -238,6 +238,13 @@
     const ligne = (nom, f, c = "") => `<tr${c}><th scope="row">${esc(nom)}</th>${[dernier("jour"), dernier("semaine"), dernier("mois"), s.total].map((v) => `<td>${nb(f(v))}</td>`).join("")}</tr>`;
     const addons = s.addons.filter((a) => a.id !== "launcher");
     $("#st-table").innerHTML = `<table class="st-t"><thead><tr><th>Addon</th><th>Jour</th><th>Semaine</th><th>Mois</th><th>Total</th></tr></thead><tbody>${addons.map((a) => ligne(a.nom, (v) => compte3(v[a.id]))).join("")}${ligne("Tous les addons", (v) => addons.reduce((t, a) => t + compte3(v[a.id]), 0), ' class="st-tot"')}${mesure === "1" ? "" : ligne("Launcher (à part)", (v) => compte3(v.launcher))}</tbody></table>`;
+    // Langue choisie à l'installation de CoA Translate, de la plus installée à la moins installée.
+    const LANGUES = { fr: "Français", de: "Allemand", es: "Espagnol", ru: "Russe", it: "Italien", pt: "Portugais" };
+    const lg = (g) => P[g][P[g].length - 1].lg || {}, colonnes = [lg("jour"), lg("semaine"), lg("mois"), s.langues];
+    const tot = (v) => Object.values(v).reduce((a, n) => a + n, 0), total = tot(s.langues);
+    const rang = (nom, f, part, c = "") => `<tr${c}><th scope="row">${esc(nom)}</th>${colonnes.map((v) => `<td>${nb(f(v))}</td>`).join("")}<td>${part}</td></tr>`;
+    $("#st-langues").innerHTML = `<table class="st-t"><thead><tr><th>Langue</th><th>Jour</th><th>Semaine</th><th>Mois</th><th>Total</th><th>Part</th></tr></thead><tbody>${[...new Set([...Object.keys(LANGUES), ...Object.keys(s.langues)])]
+      .sort((a, b) => (s.langues[b] || 0) - (s.langues[a] || 0)).map((c) => rang(LANGUES[c] || c.toUpperCase(), (v) => v[c] || 0, total ? Math.round((s.langues[c] || 0) / total * 100) + " %" : "—")).join("")}${rang("Toutes les langues", tot, total ? "100 %" : "—", ' class="st-tot"')}</tbody></table>`;
     const jourFr = (d) => date(d, { day: "numeric", month: "long", year: "numeric" });
     $("#st-note").textContent = (s.debut ? `Le détail par jour commence le ${jourFr(s.debut)} ; les chiffres d'avant sont seulement dans le total. ` : "")
       + `Semaine : du lundi au dimanche. ` + (s.releve ? `Dernier relevé : ${new Date(s.releve).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}.` : "Aucun relevé pour l'instant.")
