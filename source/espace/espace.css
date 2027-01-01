@@ -57,3 +57,8 @@
 .accueil-compte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:0 0 1.2rem}.accueil-compte .carte{margin:0}.accueil-compte.cache{display:none}
 .carte.nouveau{border-color:#2a9c7f;background:linear-gradient(180deg,#173130,#1a2430)}.esp .piege{position:absolute;left:-9999px}
 @media(max-width:760px){.accueil-compte{grid-template-columns:minmax(0,1fr)}}
+.esp button.lien{background:none;border:0;color:#35d0a5;padding:0;margin:0;font-weight:400;text-decoration:underline;text-underline-offset:3px}.perdu{margin:.9rem 0 0}
+#f-recuperer{border-top:1px solid #344656;margin-top:.9rem;padding-top:.4rem}
+.carte.secours{border:2px solid #f5b942;background:linear-gradient(180deg,#2e2712,#1a2430)}.secours h2{margin-top:0;color:#f5b942}
+.secours .code{font:700 clamp(1.3rem,4vw,2rem)/1.2 Consolas,"DejaVu Sans Mono",monospace;letter-spacing:.08em;color:#fff;background:#0e131b;border:1px dashed #f5b942;border-radius:6px;padding:.8rem 1rem;text-align:center;margin:1rem 0;user-select:all;overflow-wrap:anywhere}
+.secours .actions button{margin:.3rem .5rem 0 0}

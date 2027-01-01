@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Mon compte — Addons CoA by Strez</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=b1310006"><link rel="stylesheet" href="/assets/espace.css?v=1d07f170">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=b1310006"><link rel="stylesheet" href="/assets/espace.css?v=07daf113">
 </head><body>
 <header class="site"><div class="l"><a class="marque" href="/">Addons CoA by <i>Strez</i></a><div class="outils"><a class="rub" href="/guildes/">Guildes</a><nav aria-label="Les addons"><details class="lang addons"><summary>Les addons</summary><ul><li><a href="/coa-translate/">CoA Translate</a></li><li><a href="/coa-codex/">CoA Codex</a></li><li><a href="/coa-buff-tracker/">CoA Buff Tracker</a></li><li><a href="/jetons-du-bazar/">Jetons du Bazar</a></li><li><a href="/pierres-de-retraite/">Pierres de retraite</a></li><li><a href="/coa-stat-priority/">CoA Stat Priority</a></li><li><a href="/equipements-heritage/">Équipements Héritage</a></li></ul></details></nav><a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Compte</span></a><details class="lang"><summary aria-label="Langues : Français">FR</summary><ul><li><a href="/" hreflang="fr" lang="fr" aria-current=true>Français</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li></ul></details></div></div></header>
 <main class="esp">
@@ -12,6 +12,14 @@
 <form id="f-connexion"><label for="c-id">Identifiant</label><input id="c-id" name="identifiant" autocomplete="username" required>
 <label for="c-mdp">Mot de passe</label><input id="c-mdp" name="motdepasse" type="password" autocomplete="current-password" required>
 <button type="submit">Se connecter</button></form><div id="m-connexion"></div>
+<p class="perdu"><button type="button" class="lien" id="b-perdu">Mot de passe perdu ?</button></p>
+<form id="f-recuperer" class="cache">
+<p class="aide">Saisissez votre identifiant et le <b>code de secours</b> reçu à la création de votre compte (ou généré depuis votre espace). Sans code, contactez Strez : il peut vous donner un mot de passe provisoire.</p>
+<label>Identifiant</label><input name="identifiant" autocomplete="username" required>
+<label>Code de secours</label><input name="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+<label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
+<label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">Changer mon mot de passe</button></form><div id="m-recuperer"></div>
 </section>
 <section class="carte nouveau">
 <h2>Créer un compte</h2>
@@ -24,6 +32,12 @@
 <button type="submit">Créer mon compte</button></form><div id="m-creer"></div>
 </section>
 </div>
+<section class="carte secours cache" id="boite-secours" role="alertdialog" aria-labelledby="t-secours">
+<h2 id="t-secours">🔑 Votre code de secours</h2>
+<p>Notez-le ou enregistrez-le maintenant : il ne sera <b>plus jamais affiché</b>. Avec votre identifiant, il permet de choisir un nouveau mot de passe si vous oubliez le vôtre.</p>
+<p class="code" id="code-secours"></p>
+<div class="actions"><button type="button" id="b-copier">Copier</button><button type="button" class="sec" id="b-telecharger">Télécharger (.txt)</button><button type="button" class="sec" id="b-note">J'ai noté mon code</button></div>
+</section>
 <section class="carte" data-connecte>
 <div class="entete"><div><h2 style="margin:0">Mon compte</h2><p id="qui" style="margin:.3rem 0 0;color:#b3c2ce"></p></div><button class="sec" id="b-deconnexion">Se déconnecter</button></div>
 <p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
@@ -70,10 +84,15 @@
 </section>
 
 <section class="carte" data-connecte>
+<h2>Code de secours</h2>
+<p class="aide">Il sert à récupérer votre compte si vous oubliez votre mot de passe. Générer un nouveau code remplace l'ancien, qui ne fonctionnera plus.</p>
+<button type="button" class="sec" id="b-secours">Générer un nouveau code de secours</button><div id="m-secours"></div>
+</section>
+<section class="carte" data-connecte>
 <h2>Changer de mot de passe</h2>
 <form id="f-motdepasse"><label>Mot de passe actuel</label><input name="ancien" type="password" autocomplete="current-password" required>
 <label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>
 <label>Nouveau mot de passe, encore une fois</label><input name="confirme" type="password" autocomplete="new-password" minlength="10" required>
 <button type="submit">Changer</button></form><div id="m-motdepasse"></div>
 </section>
-</main><script src="/assets/site.js?v=5d8b50b3" defer></script><script src="/assets/espace.js?v=51016191" defer></script></body></html>
+</main><script src="/assets/site.js?v=5d8b50b3" defer></script><script src="/assets/espace.js?v=2afb4db4" defer></script></body></html>

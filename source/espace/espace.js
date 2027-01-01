@@ -25,6 +25,7 @@
     if (serveur && jeton) appel("/deconnexion", {}).catch(() => { });
     jeton = null;
     try { ["strez_jeton", "strez_nom", "strez_avatar", "strez_couleur"].forEach((k) => localStorage.removeItem(k)); } catch { }
+    $("#boite-secours")?.classList.add("cache");
     afficher(null);
     window.majCompteEntete?.();
   }
@@ -33,7 +34,7 @@
   const ERREURS = { identifiants: "Identifiant ou mot de passe incorrect.", trop: "Trop d'essais. Réessayez dans 15 minutes.",
     ancien: "L'ancien mot de passe est incorrect.", court: "Le nouveau mot de passe doit faire au moins 10 caractères.",
     champs: "Vérifiez les champs (identifiant de 3 à 24 caractères, mot de passe d'au moins 10).", existe: "Cet identifiant est déjà pris. Choisissez-en un autre.",
-    tropcomptes: "Trop de comptes créés depuis votre connexion aujourd'hui. Réessayez demain.", email: "Cette adresse e-mail n'est pas valide." };
+    code: "Identifiant ou code de secours incorrect.", tropcomptes: "Trop de comptes créés depuis votre connexion aujourd'hui. Réessayez demain.", email: "Cette adresse e-mail n'est pas valide." };
   const texteErreur = (e) => ERREURS[e.code] || "Le service ne répond pas, réessayez dans un instant.";
 
   $("#f-connexion")?.addEventListener("submit", async (ev) => {
@@ -58,10 +59,51 @@
       try { localStorage.setItem("strez_jeton", jeton); } catch { }
       f.reset(); message($("#m-creer"), "");
       afficher(r.compte);
+      montrerCode(r.secours);
       message($("#m-bienvenue"), "Bienvenue ! Votre compte est créé. Complétez votre fiche ci-dessous, puis enregistrez.");
-      $("#f-profil")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) { message($("#m-creer"), texteErreur(e), true); }
     b.disabled = false;
+  });
+  // ------------------------------------------------------------ Code de secours et mot de passe perdu
+  function montrerCode(code) {
+    const boite = $("#boite-secours");
+    if (!boite || !code) return;
+    $("#code-secours").textContent = code;
+    boite.classList.remove("cache");
+    boite.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("#b-copier")?.addEventListener("click", async (ev) => {
+    try { await navigator.clipboard.writeText($("#code-secours").textContent); ev.target.textContent = "Copié ✓"; } catch { ev.target.textContent = "Copie impossible"; }
+    setTimeout(() => { ev.target.textContent = "Copier"; }, 2000);
+  });
+  $("#b-telecharger")?.addEventListener("click", () => {
+    const id = compte ? compte.identifiant : "";
+    const texte = `Addons CoA by Strez — code de secours\n\nIdentifiant : ${id}\nCode de secours : ${$("#code-secours").textContent}\n\nMot de passe perdu : https://rfstrez-star.github.io/compte/ → « Mot de passe perdu ? »\nGardez ce fichier en lieu sûr.\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texte], { type: "text/plain;charset=utf-8" }));
+    a.download = `code-secours-${id || "compte"}.txt`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("#b-note")?.addEventListener("click", () => { $("#boite-secours").classList.add("cache"); $("#code-secours").textContent = ""; });
+  $("#b-perdu")?.addEventListener("click", () => { $("#f-recuperer").classList.toggle("cache"); });
+  $("#f-recuperer")?.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    if (f.nouveau.value !== f.confirme.value) return message($("#m-recuperer"), "Les deux mots de passe ne sont pas identiques.", true);
+    try {
+      const r = await appel("/recuperer", { identifiant: f.identifiant.value.trim(), code: f.code.value, nouveau: f.nouveau.value });
+      jeton = r.jeton;
+      try { localStorage.setItem("strez_jeton", jeton); } catch { }
+      f.reset(); f.classList.add("cache"); message($("#m-recuperer"), "");
+      afficher(r.compte);
+      montrerCode(r.secours);
+      message($("#m-bienvenue"), "Mot de passe changé, vous êtes connecté. Votre ancien code de secours est remplacé par le nouveau, affiché plus haut.");
+    } catch (e) { message($("#m-recuperer"), texteErreur(e), true); }
+  });
+  $("#b-secours")?.addEventListener("click", async () => {
+    if (!confirm("Générer un nouveau code ? L'ancien ne fonctionnera plus.")) return;
+    try { const r = await appel("/secours", {}); montrerCode(r.secours); message($("#m-secours"), ""); }
+    catch (e) { message($("#m-secours"), texteErreur(e), true); }
   });
   $("#b-deconnexion")?.addEventListener("click", () => deconnecter());
   $("#f-motdepasse")?.addEventListener("submit", async (ev) => {
@@ -140,10 +182,18 @@
     const zone = $("#l-comptes");
     try {
       const { comptes } = await appel("/comptes");
-      zone.innerHTML = `<table><tr><th>Identifiant</th><th>Rôle</th><th>E-mail</th><th>Créé le</th></tr>${comptes.map((c) =>
-        `<tr><td>${esc(c.identifiant)}</td><td>${esc(ROLE[c.role] || c.role)}</td><td>${esc(c.email)}</td><td>${esc(new Date(c.cree).toLocaleDateString("fr-FR"))}</td></tr>`).join("")}</table>`;
+      zone.innerHTML = `<table><tr><th>Identifiant</th><th>Rôle</th><th>E-mail</th><th>Créé le</th><th></th></tr>${comptes.map((c) =>
+        `<tr><td>${esc(c.identifiant)}</td><td>${esc(ROLE[c.role] || c.role)}</td><td>${esc(c.email)}</td><td>${esc(new Date(c.cree).toLocaleDateString("fr-FR"))}</td><td><button class="sec petit" data-reinit="${c.id}" data-nom="${esc(c.identifiant)}">Mot de passe provisoire</button></td></tr>`).join("")}</table>`;
     } catch (e) { message(zone, texteErreur(e), true); }
   }
+  $("#l-comptes")?.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button[data-reinit]");
+    if (!b || !confirm(`Donner un mot de passe provisoire à ${b.dataset.nom} ? Son mot de passe actuel ne fonctionnera plus et ses connexions en cours seront fermées.`)) return;
+    try {
+      const r = await appel("/comptes/reinitialiser", { id: Number(b.dataset.reinit) });
+      message($("#m-reinit"), `Mot de passe provisoire de ${b.dataset.nom} : ${r.provisoire} — transmettez-le à la personne, elle pourra le changer dans son espace.`);
+    } catch (e) { message($("#m-reinit"), texteErreur(e), true); }
+  });
   $("#f-compte")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target;
