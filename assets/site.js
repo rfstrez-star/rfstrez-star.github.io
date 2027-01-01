@@ -26,13 +26,14 @@ try {
 const zone = document.querySelector("[data-guildes]");
 if (zone) {
   const T = JSON.parse(zone.dataset.textes);
-  const filtres = { faction: "", langue: "", style: "" };
+  // Choix multiples : dans un même filtre, la guilde passe si elle correspond à l'un des choix (aucun choix = toutes).
+  const filtres = { faction: new Set(), langue: new Set(), style: new Set() };
   const compteur = document.querySelector(".compteur");
   let toutes = [];
   const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
-  const garde = (g) => (!filtres.faction || g.faction === filtres.faction || g.faction === "deux")
-    && (!filtres.langue || g.langue === filtres.langue)
-    && (!filtres.style || (g.styles || []).includes(filtres.style));
+  const garde = (g) => (!filtres.faction.size || filtres.faction.has(g.faction) || g.faction === "deux")
+    && (!filtres.langue.size || filtres.langue.has(g.langue))
+    && (!filtres.style.size || (g.styles || []).some((s) => filtres.style.has(s)));
   const afficher = () => {
     const vues = toutes.filter(garde);
     zone.replaceChildren();
@@ -57,8 +58,11 @@ if (zone) {
     }
   };
   document.querySelectorAll(".filtre button").forEach((b) => b.addEventListener("click", () => {
-    filtres[b.dataset.f] = b.dataset.v;
-    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const choix = filtres[b.dataset.f];
+    if (!b.dataset.v) choix.clear();
+    else if (choix.has(b.dataset.v)) choix.delete(b.dataset.v);
+    else choix.add(b.dataset.v);
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v ? choix.has(x.dataset.v) : !choix.size));
     afficher();
   }));
   fetch(zone.dataset.guildes).then((r) => r.ok ? r.json() : Promise.reject())
