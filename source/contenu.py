@@ -32,8 +32,8 @@ MOTS = {  # dans l'ordre de LG
 }
 
 EXE_NOTE = (
-    "Programme Windows de 10 Mo, sans installation. Windows peut afficher « Windows a protégé votre ordinateur », car le programme n'est pas signé : cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Rangez-le en dehors du dossier du jeu, sur le Bureau par exemple, sinon le launcher d'Ascension le refuse. Il compte les installations de façon anonyme.",
-    "10 MB Windows program, nothing to install. Windows may show “Windows protected your PC” because the program is not signed: click <b>More info</b>, then <b>Run anyway</b>. Keep it outside the game folder, on your Desktop for example, or the Ascension launcher will reject it. It counts installs anonymously.")
+    "Programme Windows de 10 Mo, sans installation. Windows peut afficher « Windows a protégé votre ordinateur », car le programme n'est pas signé : cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Rangez-le en dehors du dossier du jeu, sur le Bureau par exemple, sinon le launcher du jeu le refuse. Il compte les installations de façon anonyme.",
+    "10 MB Windows program, nothing to install. Windows may show “Windows protected your PC” because the program is not signed: click <b>More info</b>, then <b>Run anyway</b>. Keep it outside the game folder, on your Desktop for example, or the game launcher will reject it. It counts installs anonymously.")
 
 
 def etapes_zip(zip_, dossier, nom_fr, nom_en, cmd):
@@ -54,7 +54,7 @@ ADDONS = [
         titre=("Conquest of Azeroth en français : l'addon CoA Translate", "CoA Translate: Conquest of Azeroth in 6 languages"),
         h1=("Conquest of Azeroth en français", "Conquest of Azeroth in your language"),
         meta=("Jouez à Conquest of Azeroth en français avec l'addon gratuit CoA Translate : quêtes, dialogues, sorts, objets et interface. Aussi en allemand, espagnol, russe, italien et portugais.",
-              "Free addon that translates Conquest of Azeroth (WoW Ascension) into French, German, Spanish, Russian, Italian and Portuguese: quests, dialogue, spells, items and interface."),
+              "Free addon that translates Conquest of Azeroth (CoA Core) into French, German, Spanish, Russian, Italian and Portuguese: quests, dialogue, spells, items and interface."),
         court=("Le jeu en français : quêtes, dialogues, sorts, objets et interface. Aussi en allemand, espagnol, russe, italien et portugais.",
                "Quests, dialogue, spells, items and interface in French, German, Spanish, Russian and Portuguese. CoA's own content and the interface in Italian."),
         intro=("CoA Translate affiche les quêtes, les dialogues, les sorts, les objets et l'interface en français. Il reprend les textes officiels de Blizzard pour le contenu d'origine, et le contenu propre à CoA est traduit à la main.",
@@ -336,11 +336,11 @@ ADDONS = [
 UI = dict(
     site=("Addons CoA by Strez", "CoA addons by Strez"),
     home_titre=("Addons Conquest of Azeroth gratuits | by Strez", "Free Conquest of Azeroth addons | by Strez"),
-    home_meta=("Sept addons gratuits pour WoW Ascension, Conquest of Azeroth : traduction en français, classes, buffs, jetons du Bazar, pierres de retraite, stats et objets d'héritage.",
-        "Seven free addons for WoW Ascension, Conquest of Azeroth: game translation, classes, buffs, Bazaar Tokens, Stones of Retreat, stat priorities and heirlooms."),
+    home_meta=("Sept addons gratuits pour Conquest of Azeroth (CoA Core) : traduction en français, classes, buffs, jetons du Bazar, pierres de retraite, stats et objets d'héritage.",
+        "Seven free addons for Conquest of Azeroth (CoA Core): game translation, classes, buffs, Bazaar Tokens, Stones of Retreat, stat priorities and heirlooms."),
     home_h1=("Des addons gratuits pour Conquest of Azeroth", "Free addons for Conquest of Azeroth"),
-    home_intro=("Sept addons pour le client 3.3.5a d'Ascension : jouer en français, connaître les classes, suivre ses buffs, compter ses jetons, voyager plus vite, choisir son équipement et réunir ses héritages.",
-        "Seven addons for Ascension's 3.3.5a client: play in your language, look up classes, track buffs, count tokens, travel faster, choose your gear and collect heirlooms."),
+    home_intro=("Sept addons pour Conquest of AzerothCore (CoA Core, client 3.3.5a) : jouer en français, connaître les classes, suivre ses buffs, compter ses jetons, voyager plus vite, choisir son équipement et réunir ses héritages.",
+        "Seven addons for Conquest of AzerothCore (CoA Core, 3.3.5a client): play in your language, look up classes, track buffs, count tokens, travel faster, choose your gear and collect heirlooms."),
     carte=("Les sept addons, posés autour de la minimap comme leurs boutons en jeu",
         "The seven addons, set around the minimap like their in-game buttons"),
     voir=("Voir l'addon", "View the addon"),
@@ -375,8 +375,8 @@ UI = dict(
     contact_txt=("Écrivez en français ou en anglais.", "Write in English or French."),
     espace=("Espace membre", "Member area"), membres=("Les membres", "Members"),
     compte=("Compte", "Account"),
-    legal=("Addons gratuits et non officiels, sans lien avec Blizzard Entertainment ni avec l'équipe d'Ascension. World of Warcraft et Warcraft sont des marques de Blizzard Entertainment.",
-           "Free, unofficial addons, not affiliated with Blizzard Entertainment or the Ascension team. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment."),
+    legal=("Addons gratuits et non officiels, sans lien avec Blizzard Entertainment ni avec l'équipe de Conquest of AzerothCore. World of Warcraft et Warcraft sont des marques de Blizzard Entertainment.",
+           "Free, unofficial addons, not affiliated with Blizzard Entertainment or the Conquest of AzerothCore team. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment."),
     aller=("Aller au contenu", "Skip to content"), accueil=("Accueil", "Home"),
     p404=("Cette page n'existe pas", "This page does not exist"),
 )

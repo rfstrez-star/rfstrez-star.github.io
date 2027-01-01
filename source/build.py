@@ -164,7 +164,7 @@ def classes(l):
 def page_addon(a, l):
     vue = dessin(a, l) if "dessin" in a else f'<figure class="vue">{img(a["image"], l, 'fetchpriority="high"')}</figure>'
     bt = "".join(f'<a class="btn{" s" if i else ""}" href="{u}">{n[l]}</a>' for i, (u, n) in enumerate(a["tel"]))
-    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Ascension, Conquest of Azeroth (3.3.5a)<br>{lien_jeu(l)}</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
+    fiche = f'<dl class="f"><dt>{t("version", l)}</dt><dd><span data-toc="{a["toc"]}">{a["version"]}</span>{" (Alpha)" if a.get("alpha") else ""}</dd><dt>{t("langues", l)}</dt><dd>{a["langues"][l]}</dd><dt>{t("jeu", l)}</dt><dd>Conquest of AzerothCore (CoA Core, WoW 3.3.5a)<br>{lien_jeu(l)}</dd><dt>{t("prix", l)}</dt><dd>{t("gratuit", l)}</dd></dl>'
     blocs = []
     if "large" in a:
         blocs.append(f'<h2>{a["large_titre"][l]}</h2><div class="phare"><div class="defile" tabindex="0">{img(a["large"], l)}</div></div>')
@@ -187,13 +187,13 @@ GUILDE = {
     "slug": ("guildes", "guilds", "gilden", "hermandades", "gildii", "gilde", "guildas"),
     "nom": ("Guildes", "Guilds", "Gilden", "Hermandades", "Гильдии", "Gilde", "Guildas"),
     "titre": ("Recherche de guilde sur Conquest of Azeroth", "Find a guild on Conquest of Azeroth", "Gildensuche für Conquest of Azeroth", "Buscar hermandad en Conquest of Azeroth", "Поиск гильдии на Conquest of Azeroth", "Cerca una gilda su Conquest of Azeroth", "Buscar guilda no Conquest of Azeroth"),
-    "meta": ("Trouvez une guilde sur Conquest of Azeroth (Ascension) : filtrez par faction, langue et style de jeu, puis contactez son recruteur.",
-             "Find a guild on Conquest of Azeroth (Ascension): filter by faction, language and play style, then contact its recruiter.",
-             "Findet eine Gilde auf Conquest of Azeroth (Ascension): nach Fraktion, Sprache und Spielstil filtern und den Rekrutierer anschreiben.",
-             "Encuentra una hermandad en Conquest of Azeroth (Ascension): filtra por facción, idioma y estilo de juego y contacta con su reclutador.",
-             "Найдите гильдию на Conquest of Azeroth (Ascension): фильтр по фракции, языку и стилю игры, затем напишите рекрутеру.",
-             "Trova una gilda su Conquest of Azeroth (Ascension): filtra per fazione, lingua e stile di gioco, poi contatta il reclutatore.",
-             "Encontre uma guilda no Conquest of Azeroth (Ascension): filtre por facção, idioma e estilo de jogo e fale com o recrutador."),
+    "meta": ("Trouvez une guilde sur Conquest of Azeroth (CoA Core) : filtrez par faction, langue et style de jeu, puis contactez son recruteur.",
+             "Find a guild on Conquest of Azeroth (CoA Core): filter by faction, language and play style, then contact its recruiter.",
+             "Findet eine Gilde auf Conquest of Azeroth (CoA Core): nach Fraktion, Sprache und Spielstil filtern und den Rekrutierer anschreiben.",
+             "Encuentra una hermandad en Conquest of Azeroth (CoA Core): filtra por facción, idioma y estilo de juego y contacta con su reclutador.",
+             "Найдите гильдию на Conquest of Azeroth (CoA Core): фильтр по фракции, языку и стилю игры, затем напишите рекрутеру.",
+             "Trova una gilda su Conquest of Azeroth (CoA Core): filtra per fazione, lingua e stile di gioco, poi contatta il reclutatore.",
+             "Encontre uma guilda no Conquest of Azeroth (CoA Core): filtre por facção, idioma e estilo de jogo e fale com o recrutador."),
 }
 TG = {
     "intro": ("Les guildes s'inscrivent elles-mêmes avec le formulaire ; chaque inscription est vérifiée avant d'apparaître ici et dans le lanceur CoA Translate.",
@@ -380,7 +380,7 @@ def donnees(a, l):
     if a not in (GUILDE, INSCRIPTION):
         page["mainEntity"] = {"@id": u + "#addon"}
         app = {"@type": "SoftwareApplication", "@id": u + "#addon", "name": a["nom"][l] + " by Strez", "url": u, "description": meta, "inLanguage": LG[l],
-               "applicationCategory": "GameApplication", "operatingSystem": "Windows", "softwareRequirements": "World of Warcraft 3.3.5a (Ascension, Conquest of Azeroth)",
+               "applicationCategory": "GameApplication", "operatingSystem": "Windows", "softwareRequirements": "World of Warcraft 3.3.5a (Conquest of AzerothCore)",
                "featureList": [re.sub("<[^>]+>", "", x[l]) for x, _ in a["points"]], "downloadUrl": a["tel"][0][0], "image": partage(a, l), "sameAs": a["depot"],
                "isAccessibleForFree": True, "author": {"@id": BASE + "/#strez"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
         vue = a.get("large") or a.get("image") or a.get("vue2")
@@ -523,7 +523,7 @@ def apercu(d):
     pages = pages[0] + "".join('<svg class="carte"' + (p.replace('id="rond"', f'id="rond{i}"').replace("#rond)", f"#rond{i})").replace('id="mer"', f'id="mer{i}"').replace("#mer)", f"#mer{i})").replace('id="terre"', f'id="terre{i}"').replace("#terre)", f"#terre{i})").replace('id="ombre"', f'id="ombre{i}"').replace("#ombre)", f"#ombre{i})")) for i, p in enumerate(pages[1:]))
     (d / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Aperçu du site Addons CoA</title>
-<meta name="claude:search" content="Preview of a French and English website that promotes seven free World of Warcraft Ascension, Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
+<meta name="claude:search" content="Preview of a French and English website that promotes seven free Conquest of Azeroth addons. Browse the home page and one page per addon with screenshots, installation steps and commands. Dark slate and jade look with an illustrated minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head>
 <body>{symboles()}{pages}
 <script>{{
