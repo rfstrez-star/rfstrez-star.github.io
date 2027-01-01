@@ -68,3 +68,26 @@ if (zone) {
     })
     .catch(() => zone.replaceChildren(el("p", "vide", T.erreur)));
 }
+
+// Inscription d'une guilde : envoi au service des guildes, réponse affichée sous le formulaire.
+const formGuilde = document.querySelector("[data-inscription]");
+if (formGuilde) {
+  const T = JSON.parse(formGuilde.dataset.textes);
+  const msg = formGuilde.querySelector(".msg");
+  const bouton = formGuilde.querySelector("button[type=submit]");
+  const dire = (texte, ok) => { msg.textContent = texte; msg.hidden = false; msg.classList.toggle("err", !ok); };
+  formGuilde.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(formGuilde);
+    const d = { ...Object.fromEntries(f), styles: f.getAll("styles") };
+    if (!d.styles.length) { dire(T.erreur, false); return; }
+    bouton.disabled = true;
+    try {
+      const r = await fetch(formGuilde.dataset.inscription, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { formGuilde.reset(); dire(T.merci, true); }
+      else dire(j.erreur === "trop" ? T.trop : T.erreur, false);
+    } catch { dire(T.reseau, false); }
+    bouton.disabled = false;
+  });
+}

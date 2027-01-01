@@ -168,6 +168,68 @@ TG = {
     "n": ("{a} guilde(s) affichée(s) sur {b}", "{a} of {b} guilds shown", "{a} von {b} Gilden angezeigt", "{a} de {b} hermandades mostradas", "Показано гильдий: {a} из {b}", "{a} gilde mostrate su {b}", "{a} de {b} guildas exibidas"),
     "inscrire": ("Inscrire ma guilde", "Register my guild", "Meine Gilde eintragen", "Inscribir mi hermandad", "Добавить мою гильдию", "Iscrivi la mia gilda", "Inscrever minha guilda"),
 }
+INSCRIPTION = {
+    "id": "inscription",
+    "slug": ("guildes/inscription", "guilds/register", "gilden/eintragen", "hermandades/inscripcion", "gildii/zayavka", "gilde/iscrizione", "guildas/inscricao"),
+    "nom": TG["inscrire"],
+    "titre": ("Inscrire ma guilde – Conquest of Azeroth", "Register my guild – Conquest of Azeroth", "Meine Gilde eintragen – Conquest of Azeroth", "Inscribir mi hermandad – Conquest of Azeroth", "Добавить мою гильдию – Conquest of Azeroth", "Iscrivi la mia gilda – Conquest of Azeroth", "Inscrever minha guilda – Conquest of Azeroth"),
+    "meta": ("Inscrivez votre guilde de Conquest of Azeroth : elle apparaîtra sur le site et dans le lanceur CoA Translate après vérification.",
+             "Register your Conquest of Azeroth guild: it will appear on the site and in the CoA Translate launcher once checked.",
+             "Tragt Eure Gilde für Conquest of Azeroth ein: Nach der Prüfung erscheint sie auf der Website und im CoA-Translate-Starter.",
+             "Inscribe tu hermandad de Conquest of Azeroth: aparecerá en el sitio y en el lanzador de CoA Translate tras la revisión.",
+             "Добавьте свою гильдию Conquest of Azeroth: после проверки она появится на сайте и в лаунчере CoA Translate.",
+             "Iscrivi la tua gilda di Conquest of Azeroth: apparirà sul sito e nel launcher di CoA Translate dopo la verifica.",
+             "Inscreva sua guilda do Conquest of Azeroth: ela aparecerá no site e no lançador do CoA Translate após a verificação."),
+}
+TF = {
+    "intro": ("Remplissez ce formulaire : votre guilde apparaîtra dans la liste du site et dans le lanceur CoA Translate dès qu'elle aura été vérifiée.",
+              "Fill in this form: your guild will appear in the site's list and in the CoA Translate launcher as soon as it has been checked.",
+              "Füllt dieses Formular aus: Eure Gilde erscheint in der Liste der Website und im CoA-Translate-Starter, sobald sie geprüft wurde.",
+              "Rellena este formulario: tu hermandad aparecerá en la lista del sitio y en el lanzador de CoA Translate en cuanto se revise.",
+              "Заполните форму: гильдия появится в списке на сайте и в лаунчере CoA Translate сразу после проверки.",
+              "Compila questo modulo: la tua gilda apparirà nell'elenco del sito e nel launcher di CoA Translate appena verificata.",
+              "Preencha este formulário: sua guilda aparecerá na lista do site e no lançador do CoA Translate assim que for verificada."),
+    "nom": ("Nom de la guilde", "Guild name", "Name der Gilde", "Nombre de la hermandad", "Название гильдии", "Nome della gilda", "Nome da guilda"),
+    "desc": ("Présentation (500 caractères max.)", "Description (500 characters max.)", "Beschreibung (max. 500 Zeichen)", "Presentación (máx. 500 caracteres)", "Описание (до 500 символов)", "Presentazione (max 500 caratteri)", "Apresentação (máx. 500 caracteres)"),
+    "recruteur": ("Personnage à contacter en jeu", "Character to contact in game", "Ansprechpartner im Spiel", "Personaje de contacto en el juego", "Персонаж для связи в игре", "Personaggio da contattare in gioco", "Personagem para contato no jogo"),
+    "discord": ("Lien d'invitation Discord (facultatif)", "Discord invite link (optional)", "Discord-Einladungslink (optional)", "Enlace de invitación de Discord (opcional)", "Ссылка-приглашение в Discord (необязательно)", "Link di invito Discord (facoltativo)", "Link de convite do Discord (opcional)"),
+    "unstyle": ("(au moins un)", "(at least one)", "(mindestens einer)", "(al menos uno)", "(хотя бы один)", "(almeno uno)", "(pelo menos um)"),
+    "envoyer": ("Envoyer l'inscription", "Send registration", "Eintrag senden", "Enviar inscripción", "Отправить заявку", "Invia iscrizione", "Enviar inscrição"),
+    "merci": ("Merci ! Votre guilde apparaîtra dans la liste dès qu'elle aura été vérifiée.", "Thank you! Your guild will appear in the list as soon as it has been checked.", "Danke! Eure Gilde erscheint in der Liste, sobald sie geprüft wurde.", "¡Gracias! Tu hermandad aparecerá en la lista en cuanto se revise.", "Спасибо! Гильдия появится в списке сразу после проверки.", "Grazie! La tua gilda apparirà nell'elenco appena verificata.", "Obrigado! Sua guilda aparecerá na lista assim que for verificada."),
+    "erreur": ("Il manque une information (nom, faction, langue, au moins un style, contact), un champ est trop long ou le lien Discord n'est pas une invitation valide.",
+               "Something is missing (name, faction, language, at least one style, contact), a field is too long or the Discord link is not a valid invite.",
+               "Es fehlt eine Angabe (Name, Fraktion, Sprache, mindestens ein Stil, Kontakt), ein Feld ist zu lang oder der Discord-Link ist keine gültige Einladung.",
+               "Falta un dato (nombre, facción, idioma, al menos un estilo, contacto), un campo es demasiado largo o el enlace de Discord no es una invitación válida.",
+               "Не хватает данных (название, фракция, язык, хотя бы один стиль, контакт), поле слишком длинное или ссылка Discord не является приглашением.",
+               "Manca un'informazione (nome, fazione, lingua, almeno uno stile, contatto), un campo è troppo lungo o il link Discord non è un invito valido.",
+               "Falta uma informação (nome, facção, idioma, pelo menos um estilo, contato), um campo é longo demais ou o link do Discord não é um convite válido."),
+    "trop": ("Trop d'inscriptions envoyées depuis votre connexion aujourd'hui. Réessayez demain.", "Too many registrations sent from your connection today. Try again tomorrow.", "Heute wurden zu viele Einträge von Eurer Verbindung gesendet. Versucht es morgen erneut.", "Se han enviado demasiadas inscripciones desde tu conexión hoy. Inténtalo mañana.", "Сегодня с вашего подключения отправлено слишком много заявок. Попробуйте завтра.", "Troppe iscrizioni inviate oggi dalla tua connessione. Riprova domani.", "Muitas inscrições enviadas da sua conexão hoje. Tente amanhã."),
+    "reseau": ("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.", "Sending failed. Check your connection and try again.", "Das Senden ist fehlgeschlagen. Prüft Eure Verbindung und versucht es erneut.", "El envío ha fallado. Comprueba tu conexión e inténtalo de nuevo.", "Не удалось отправить. Проверьте подключение и попробуйте снова.", "Invio non riuscito. Controlla la connessione e riprova.", "O envio falhou. Verifique sua conexão e tente novamente."),
+    "retour": ("Voir la liste des guildes", "See the guild list", "Zur Gildenliste", "Ver la lista de hermandades", "К списку гильдий", "Vedi l'elenco delle gilde", "Ver a lista de guildas"),
+}
+
+
+def page_inscription(l):
+    g, f = (lambda k: escape(TG[k][l])), (lambda k: escape(TF[k][l]))
+    styles = ("pve", "pvp", "rp", "raid", "detente", "hardcore")
+    radio = lambda v, x, coche=False: f'<label><input type="radio" name="faction" value="{v}" required{" checked" if coche else ""}> {x}</label>'
+    js = {k: TF[k][l] for k in ("merci", "erreur", "trop", "reseau")}
+    return f'''<section class="b accueil"><div class="l guildes inscription"><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> › <a href="{url(GUILDE, l)}">{GUILDE["nom"][l]}</a> › {g("inscrire")}</p>
+<h1>{g("inscrire")}</h1><p class="i">{f("intro")}</p>
+<form class="formguilde" data-inscription="{SERVICE_GUILDES}/api/inscrire" data-textes="{escape(json.dumps(js, ensure_ascii=False))}">
+<label>{f("nom")}<input name="nom" maxlength="40" required autocomplete="off"></label>
+<fieldset><legend>{g("faction")}</legend><div class="choix">{radio("alliance", "Alliance")}{radio("horde", "Horde")}{radio("deux", g("deux"))}</div></fieldset>
+<label>{g("langue")}<select name="langue" required>{"".join(f'<option value="{c}"{" selected" if c == LG[l] else ""}>{n}</option>' for c, n in NOMS_PARLEES.items())}</select></label>
+<fieldset><legend>{g("style")} <small>{f("unstyle")}</small></legend><div class="choix">{"".join(f'<label><input type="checkbox" name="styles" value="{s}"> {g("s_" + s)}</label>' for s in styles)}</div></fieldset>
+<label>{f("desc")}<textarea name="description" maxlength="500" rows="4"></textarea></label>
+<label>{f("recruteur")}<input name="recruteur" maxlength="40" required autocomplete="off"></label>
+<label>{f("discord")}<input name="discord" type="url" maxlength="120" placeholder="https://discord.gg/…" autocomplete="off"></label>
+<label class="cache" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<p class="msg" role="status" hidden></p>
+<div class="bt"><button class="btn" type="submit">{f("envoyer")}</button><a class="btn s" href="{url(GUILDE, l)}">{f("retour")}</a></div>
+</form></div></section>'''
+
+
 NOMS_PARLEES = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "ru": "Русский", "it": "Italiano", "pt": "Português"}
 
 
@@ -178,10 +240,10 @@ def page_guildes(l):
     styles = ("pve", "pvp", "rp", "raid", "detente", "hardcore")
     js = {"deux": g("deux"), "contact": g("contact"), "aucune": g("aucune"), "erreur": g("erreur"), "n": g("n"),
           "styles": {s: g("s_" + s) for s in styles}, "langues": NOMS_PARLEES}
-    form = f'{SERVICE_GUILDES}/formulaire?l={LG[l]}'
+    form = url(INSCRIPTION, l)
     return f'''<section class="b accueil"><div class="l guildes"><p class="fil"><a href="{url(None, l)}">{t("accueil", l)}</a> › {GUILDE["nom"][l]}</p>
 <h1>{GUILDE["titre"][l]}</h1><p class="i">{escape(g("intro"))}</p>
-<div class="bt"><a class="btn" href="{form}" target="_blank" rel="noopener">{escape(g("inscrire"))}</a></div>
+<div class="bt"><a class="btn" href="{form}">{escape(g("inscrire"))}</a></div>
 <div class="filtres">{ligne("faction", g("faction"), [("alliance", "Alliance"), ("horde", "Horde")])}{ligne("langue", g("langue"), list(NOMS_PARLEES.items()))}{ligne("style", g("style"), [(s, g("s_" + s)) for s in styles])}</div>
 <p class="compteur" aria-live="polite"></p>
 <div class="cartes-guildes" data-guildes="{SERVICE_GUILDES}/guildes" data-textes="{escape(json.dumps(js, ensure_ascii=False))}"><p class="vide">{escape(g("charge"))}</p></div>
@@ -193,7 +255,7 @@ def entete(a, l):
     marque = t("site", l).replace("Strez", "<i>Strez</i>")
     menu = f'<details class="lang"><summary aria-label="{t("langues", l)} : {NOMS[l]}">{LG[l].upper()}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
     compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
-    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><a class="rub" href="{url(GUILDE, l)}"{" aria-current=page" if a is GUILDE else ""}>{GUILDE["nom"][l]}</a><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
+    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><a class="rub" href="{url(GUILDE, l)}"{" aria-current=page" if a in (GUILDE, INSCRIPTION) else ""}>{GUILDE["nom"][l]}</a><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
 
 
 def pied(l):
@@ -201,7 +263,7 @@ def pied(l):
 
 
 def corps(a, l):
-    return entete(a, l) + '<main id="contenu">' + (page_guildes(l) if a is GUILDE else page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
+    return entete(a, l) + '<main id="contenu">' + (page_guildes(l) if a is GUILDE else page_inscription(l) if a is INSCRIPTION else page_addon(a, l) if a else accueil(l)) + "</main>" + pied(l)
 
 
 def donnees(a, l):
@@ -209,7 +271,7 @@ def donnees(a, l):
     if not a:
         d = {"@type": "WebSite", "name": t("site", l), "url": u, "inLanguage": LG[l], "description": t("home_meta", l)}
         return {"@context": "https://schema.org", **d}
-    if a is GUILDE:
+    if a in (GUILDE, INSCRIPTION):
         return {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": a["titre"][l], "url": u, "description": a["meta"][l], "inLanguage": LG[l]},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": t("accueil", l), "item": BASE + chemin(None, l)},
                 {"@type": "ListItem", "position": 2, "name": a["nom"][l], "item": u}]}]}
@@ -230,7 +292,7 @@ VERSION_JS = hashlib.sha256((ICI / "site.js").read_bytes()).hexdigest()[:8]
 def html(a, l):
     titre, meta = (a["titre"][l], a["meta"][l]) if a else (t("home_titre", l), t("home_meta", l))
     u = BASE + chemin(a, l)
-    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a and a is not GUILDE else "accueil"}.jpg'
+    og = f'{BASE}/assets/partage/{LG[l]}-{a["id"] if a and a not in (GUILDE, INSCRIPTION) else "accueil"}.jpg'
     alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{chemin(a, i)}">\n' for h, i in [*((LG[i], i) for i in TOUTES), ("x-default", 1)])
     return f'''<!DOCTYPE html>
 <html lang="{LG[l]}">
@@ -273,7 +335,7 @@ def site():
     plan = RACINE / "sitemap.xml"
     dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", plan.read_text("utf8"))) if plan.exists() else {}
     for l in TOUTES:
-        for a in [None, *ADDONS, GUILDE]:
+        for a in [None, *ADDONS, GUILDE, INSCRIPTION]:
             f = RACINE / chemin(a, l).strip("/") / "index.html"
             f.parent.mkdir(parents=True, exist_ok=True)
             page, u = html(a, l), BASE + chemin(a, l)
