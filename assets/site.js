@@ -7,11 +7,17 @@ document.querySelectorAll("[data-toc]").forEach(async (e) => {
   } catch {}
 });
 
-// Referme le menu des langues au clic en dehors ou avec Échap.
-const menu = document.querySelector("details.lang");
-if (menu) {
+// Referme les menus déroulants (addons, langues) au clic en dehors ou avec Échap.
+document.querySelectorAll("details.lang").forEach((menu) => {
   addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
   });
-}
+});
+
+// Bouton Compte du bandeau : affiche le nom de la personne connectée (gardé par l'espace membre).
+const compte = document.querySelector("[data-compte]");
+try {
+  const nom = localStorage.getItem("strez_jeton") && localStorage.getItem("strez_nom");
+  if (compte && nom) { compte.querySelector("span").textContent = nom; compte.classList.add("connecte"); }
+} catch {}

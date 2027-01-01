@@ -16,6 +16,12 @@
 <p data-niveau="2"><a href="/backoffice/">Ouvrir le back-office →</a></p>
 </section>
 <section class="carte" data-connecte>
+<h2>Mon profil</h2>
+<form id="f-profil"><label>Pseudo en jeu (affiché sur le site)</label><input name="pseudo" maxlength="40" placeholder="ex. Zerts Strez">
+<label>Adresse e-mail (facultative)</label><input name="email" type="email" maxlength="120">
+<button type="submit">Enregistrer</button></form><div id="m-profil"></div>
+</section>
+<section class="carte" data-connecte>
 <h2>Changer de mot de passe</h2>
 <form id="f-motdepasse"><label>Mot de passe actuel</label><input name="ancien" type="password" autocomplete="current-password" required>
 <label>Nouveau mot de passe (10 caractères minimum)</label><input name="nouveau" type="password" autocomplete="new-password" minlength="10" required>

@@ -24,7 +24,7 @@
   function deconnecter(serveur = true) {
     if (serveur && jeton) appel("/deconnexion", {}).catch(() => { });
     jeton = null;
-    try { localStorage.removeItem("strez_jeton"); } catch { }
+    try { localStorage.removeItem("strez_jeton"); localStorage.removeItem("strez_nom"); } catch { }
     afficher(null);
   }
 
@@ -46,6 +46,12 @@
     } catch (e) { message($("#m-connexion"), texteErreur(e), true); }
   });
   $("#b-deconnexion")?.addEventListener("click", () => deconnecter());
+  $("#f-profil")?.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    try { const r = await appel("/profil", { pseudo: f.pseudo.value, email: f.email.value }); afficher(r.compte); message($("#m-profil"), "Profil enregistré."); }
+    catch (e) { message($("#m-profil"), e.code === "email" ? "Cette adresse e-mail n'est pas valide." : texteErreur(e), true); }
+  });
   $("#f-motdepasse")?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const f = ev.target;
@@ -63,6 +69,9 @@
     document.querySelectorAll("[data-niveau]").forEach((el) => el.classList.toggle("cache", !c || NIVEAU[c.role] < Number(el.dataset.niveau)));
     document.querySelectorAll("[data-sous]").forEach((el) => el.classList.toggle("cache", !c || NIVEAU[c.role] >= Number(el.dataset.sous)));
     if (!c) return;
+    try { localStorage.setItem("strez_nom", c.pseudo || c.identifiant); } catch { }
+    const f = $("#f-profil");
+    if (f) { f.pseudo.value = c.pseudo || ""; f.email.value = c.email || ""; }
     $("#qui") && ($("#qui").textContent = `${c.identifiant} — ${ROLE[c.role] || c.role}`);
     if ($("#bo") && NIVEAU[c.role] >= 2) ouvrirOnglet(ongletActif || "guildes");
   }

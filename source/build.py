@@ -128,10 +128,11 @@ def page_addon(a, l):
 
 
 def entete(a, l):
-    nav = "".join(f'<a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a>' for x in ADDONS)
+    nav = f'<details class="lang addons"><summary>{t("addons", l)}</summary><ul>' + "".join(f'<li><a href="{url(x, l)}"{" aria-current=page" if x is a else ""}>{x["nom"][l]}</a></li>' for x in ADDONS) + "</ul></details>"
     marque = t("site", l).replace("Strez", "<i>Strez</i>")
-    menu = f'<details class="lang"><summary aria-label="{t("langues", l)}">{NOMS[l]}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
-    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><nav aria-label="{t("addons", l)}">{nav}</nav>{menu}</div></header>'
+    menu = f'<details class="lang"><summary aria-label="{t("langues", l)} : {NOMS[l]}">{LG[l].upper()}</summary><ul>' + "".join(f'<li><a href="{url(a, i)}" hreflang="{LG[i]}" lang="{LG[i]}"{" aria-current=true" if i == l else ""}>{NOMS[i]}</a></li>' for i in TOUTES) + "</ul></details>"
+    compte = f'<a class="compte" href="/compte/" data-compte><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>{t("compte", l)}</span></a>'
+    return f'<header class="site"><div class="l"><a class="marque" href="{url(None, l)}">{marque}</a><div class="outils"><nav aria-label="{t("addons", l)}">{nav}</nav>{compte}{menu}</div></div></header>'
 
 
 def pied(l):
